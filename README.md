@@ -1,48 +1,52 @@
-Archive: https://doi.org/10.5281/zenodo.25680492 (Concept DOI: https://doi.org/10.5281/zenodo.25680491)
+# The KPZ fixed point for totally asymmetric zero-range processes and finite-range exclusion
 
-# From stationary currents to the KPZ fixed point for totally asymmetric zero-range processes
+**Peiwei Wu and Qian Peng** · December 27, 2026 · 2.0.0  
+Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)  
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation file](CITATION.cff)
 
-**Peiwei Wu and Qian Peng** · December 27, 2026  
-Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+The [existing Zenodo deposit](https://doi.org/10.5281/zenodo.25680492) is the archive identifier retained in the citation file. This local revision has no new version DOI.
 
-[Read the manuscript](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py) · [Citation metadata](CITATION.cff)
+A single large queue and several adjacent large queues can have the same limiting height profile. If a departing customer can skip a server, their currents can already differ at the scale of the law of large numbers. For exclusion with overtaking, the difficulty is different. A jump can reverse the order of two heights driven by the same clocks. A logarithmic bound on that order error suffices to identify their joint limiting field.
 
-We study a totally asymmetric zero-range process at a fixed rate and a fixed interior fugacity. Along a characteristic, time of order $n$, space of order $n^{2/3}$ and height of order $n^{1/3}$ give the KPZ fixed point. The limit includes an initially empty half-line fed by a reservoir, where the rescaled initial height is finite at just one point.
+## Guide to the manuscript
 
-## Main results
-
-| Location | Conclusion and hypotheses |
+| Location | Result |
 | --- | --- |
-| Theorem 1 and Section 13 | Under a common linear upper bound, local hypograph convergence gives locally uniform convergence in law of the height field at positive times. Hypograph convergence extends to time zero. Locally uniform convergence to continuous initial data gives height convergence down to time zero. |
-| Section 13.2 | For random inputs independent of the future clocks, with tight upper constants, the conditional output laws converge jointly with the inputs. |
-| Theorem 2 and Section 14 | Conditions (34) and (35) allow positive curvature up to a separated characteristic. For a twice differentiable macroscopic profile the initial trace is `λ F″(0) x²`. A uniform subquadratic upper bound suffices on every finite horizon. |
-| Theorems 3 and 4 | The rate conditions extend from geometric decay of increments to (36) and (38). They include `g(k) = k/(k+1)`. The local comparison fails for `g(k) = min(k,2)`, leaving convergence for this rate undecided. |
-| Theorem 5 | With a common linear upper bound, finitely many inputs driven by the same clocks converge jointly at one common endpoint. Each fixed shifted maximum also converges as a field. The full coupled transition map remains open. |
+| Part I, Theorems S.1–S.5 | The scalar nearest-neighbor zero-range limit includes singular starts, conditional laws, separated characteristics, the service classes (S36) and (S38), and several inputs observed at one endpoint. |
+| Part II, Theorems 1–3 and Appendix B | The four-argument kernel converges locally uniformly off the diagonal. For nearest-neighbor exclusion with changing bias, a cell average on the exponential scale describes the effective trace. |
+| Theorems 4–6 | The all-time criterion combines local hypograph convergence and upper tail control. The positive-time field determines the initial law. Cumulative priority fields share a landscape up to a shear within one group of velocities. Separated groups have independent landscapes. |
+| Theorem 7 | Weak communication between residue classes can leave a centering error even for kernels that generate the lattice at every size. |
+| Appendices L and F, Theorems L and F | The pairwise order criterion leads to an equilibrium comparison. For every fixed finite-range exclusion kernel of nonzero drift whose support generates the integers, reflection and time normalization give the unshifted kernel and ordinary-cut trace theorem. No nearest-neighbor arrow is required. |
+| Appendix Q, Theorem Q | With the first moment of the jump rates normalized to one, the ordinary-cut theorem for every interior density and every admissible start under (S38) holds exactly for unit jumps. A zero Euler error for a particular stack does not settle its fluctuations. |
+| Appendix I, Theorem I | At several observed stopping times, the past kernel at the last start controls joint convergence. The conditional-law criterion uses the random law of that past given the microscopic list. Section I3 records the external mathematical inputs. |
 
-Sections 1–8 establish stationary tightness, a comparison of evolving maxima and a weak current identity. Section 9 develops the positive-viscosity comparison of Gräfner, Gubinelli and Perkowski and proves the selection step used here. Section 10 recovers the vertical coordinate. Sections 11–13 pass from equilibrium to general inputs by cutting profiles into intervals and propagating a lower bound from one cut.
+## Dependence on the clocks
+
+The full-kernel assertion for a random list assumes joint independence of the list from the two-sided clocks. For a single input independent only of its future, the assertion concerns the future kernel. The stopping-time theorem allows later starts to depend on earlier increments.
+
+In Section F6 the upper comparison runs first from the greatest integer height satisfying deterministic caps. The pre-existing cylinder can be paired with that height at the actual start time. A separate global comparison (F2) transfers the bound to each admissible initial state. This preserves the shared trial probability estimate.
 
 ## Reproduction
 
-Run these commands in the directory containing the five files. The Python program uses the standard library only. Tectonic needs its TeX resources in the local cache for offline compilation.
+Use Python 3.9 or later with the standard library, and a TeX distribution with pdfLaTeX, Latin Modern, AMS packages, geometry, microtype, hyperref and bookmark. Run the following commands in this directory. The PDF build writes temporary files to a separate directory.
 
-```sh
-python3 -I -B verify.py
-tectonic --only-cached main.tex
-```
+~~~sh
+OMP_NUM_THREADS=1 python3 -I -B verify.py
+build_dir="$(mktemp -d)"
+for pass in 1 2 3; do
+  pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$build_dir" main.tex || exit 1
+done
+~~~
 
-The program prints a JSON summary followed by `PASS | finite algebra and diagnostics only` on success. A failed check raises an exception. It uses no external datasets or random samples.
+The 39 suites comprise 15 scalar checks, 13 kernel and changing-rate checks, three for L, four for F, three for Q and stopped information, and one for I2. They check exact finite examples of couplings, identities, comparisons and exponents. The infinite-volume arguments, independence at stopping times, tightness and convergence to the directed landscape are proved analytically.
 
-| Part of the argument | Selected exact finite checks |
-| --- | --- |
-| Discrepancies and mixed sites | 882 crossings including 94 mixed sites, 4,862 coupled color updates and 4,725 tag cases |
-| Joining intervals | 53,760 tail comparisons for prescribed schedules, including 2,145 nonzero tails |
-| Conditional block laws | 8,517 bridge states, 32 split laws, 768 coupled quantiles and the degree-40 differentiation formula |
-| Gaussian and viscous calculations | 495 Hermite products in four modes, 4,096 multiplier arrays and 25 conditional product examples |
-| Propagation and separated characteristics | 360 flux comparisons, 153 annulus inequalities and 9,006 bounded-slope majorants |
-| Rate extensions | 25,926 local tests for the rational rate and 13,530 comparisons using the last red increment |
+Check the staged files before rebuilding. Compilers may embed different timestamps in rebuilt PDFs.
 
-These computations test identities and examples. Tightness, the infinite-dimensional trace estimates, the selection argument and the stochastic limits are proved analytically. The program does not verify the cited theorems.
+~~~sh
+shasum -a 256 -c SHA256SUMS.txt
+~~~
 
-## Citation
+## Authors
 
-Please use the manuscript entry under `preferred-citation` in [CITATION.cff](CITATION.cff). The [prospective repository](https://github.com/zxcipo753/unconditional-kpz-fixed-point-tazrp-general-initial-data) is listed for citation metadata. All files needed for the finite checks are included here.
+- [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)
+- [Qian Peng](https://orcid.org/0009-0009-2486-2485), corresponding author
