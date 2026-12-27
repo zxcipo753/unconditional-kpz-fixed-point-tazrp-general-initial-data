@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using these results or the verification program."
+title: "From stationary currents to the KPZ fixed point for totally asymmetric zero-range processes"
+type: software
+version: 1.0.0
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: qianpeng@student.unimelb.edu.au
+repository-code: "https://github.com/zxcipo753/unconditional-kpz-fixed-point-tazrp-general-initial-data"
+preferred-citation:
+  type: unpublished
+  title: "From stationary currents to the KPZ fixed point for totally asymmetric zero-range processes"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+      email: qianpeng@student.unimelb.edu.au
+  year: 2026
+  month: 12
+  notes: "Manuscript dated December 27, 2026."
+keywords:
+  - KPZ fixed point
+  - zero-range processes
+  - directed landscape
+  - second-class particles
+  - stochastic Burgers equation

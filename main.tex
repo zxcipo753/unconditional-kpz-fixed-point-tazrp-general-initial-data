@@ -1,0 +1,1926 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in,top=1.03in,bottom=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,65,94}
+\usepackage[unicode,colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={From stationary currents to the KPZ fixed point for totally asymmetric zero-range processes},pdfauthor={Peiwei Wu and Qian Peng}}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.35em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\title{\Large\bfseries From stationary currents to the KPZ fixed point\\[3pt]
+for totally asymmetric zero-range processes}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove convergence to the KPZ fixed point for totally asymmetric zero-range
+processes with bounded concave rates satisfying quantitative decay conditions
+on their increments. The rate and the interior density are fixed. For upper
+semicontinuous initial data of at most linear upper growth, convergence of
+the initial hypographs implies locally uniform convergence in law of the
+height fields at positive times. We also treat random initial data, separated
+macroscopic characteristics and several evolutions observed at a common
+endpoint. At equilibrium we identify the current by tilting conditional
+particle counts on disjoint intervals and comparing the resulting weak
+equation with stochastic Burgers dynamics at positive viscosity. A bound
+on the error in evolving a maximum and a lower estimate from one initial
+site allow us to pass from equilibrium to singular initial data.
+\end{abstract}
+
+\section*{Introduction}
+\pdfbookmark[1]{Introduction}{intro}
+Consider a line of queues in which each customer leaving a queue joins the
+next one to its right. A constant service rate at nonempty queues gives the
+gap process of totally asymmetric simple exclusion. When the service rate
+depends on the queue length, the corresponding exclusion jump depends on the
+entire gap ahead. We ask how this dependence affects height fluctuations
+along a characteristic.
+
+For totally asymmetric simple exclusion, Matetski, Quastel and Remenik
+\cite[Theorem~3.13]{MQR} obtained the KPZ fixed point for general initial
+data. Aggarwal, Corwin and Hegde \cite[Theorem~2.10]{ACH} proved convergence
+for asymmetric exclusion and the stochastic six-vertex model. In the
+geometric example below, the stationary one-particle fluctuations of
+\(q\)-TASEP were determined by Imamura and Sasamoto \cite[Theorem~1.2]{IS}.
+For a class of zero-range rates, Balázs, Komjáthy and Seppäläinen
+\cite{BKS} controlled the displacement of a second-class particle. Their
+estimates locate the fluctuation scale but leave open how to identify the
+space-time law from the microscopic current. A second difficulty arises
+for a reservoir feeding an empty half-line. Its limiting initial profile
+is finite at just one point, so no finite continuous profile can bound it
+from below.
+
+\subsection*{Model and main result}
+At occupation \(k\) a site sends one particle to its right neighbor at rate \(g(k)\). Fix
+\[
+ g(0)=0<g(1),\quad d_k=g(k)-g(k-1)\ge0,\quad d_{k+1}\le r d_k\quad(k\ge1),\quad 0\le r<1.
+\]
+We begin with the geometric increment condition of \cite{BKS}. It includes constant service at occupied sites and the \(q\)-boson rates \(g(k)=1-q^k\), \(0<q<1\). Section~\ref{sec:15} extends the results first to \eqref{eq:36}, which includes \(g(k)=k/(k+1)\), and then to the more general condition \eqref{eq:38}.
+
+Let \(0<z<g_\infty=\lim_k g(k)\). Write \(\rho,\chi\) for the mean and variance under
+\[
+ p_z(k)=\frac{z^k}{Z(z)g(1)\cdots g(k)},\qquad k\ge0.
+\]
+Here \(Z(z)\) normalizes the weights and the empty product is one. Define the flux and scaling constants by
+\[
+ j(\rho)=z,\quad v=j'(\rho),\quad \lambda=-j''(\rho),\quad
+ c=(\lambda\chi^2/2)^{1/3},\quad b=2c^2/\chi .
+\]
+
+An initial height is any nondecreasing integer function on the lattice. Its increments are the occupations. Decrease \(H(i)\) by one at a jump out of \(i\). We also allow a left ray of values \(-\infty\), with the first finite cut serving at rate \(g_\infty\) forever. This includes a reservoir at the origin with an empty right half-line. We assume throughout that the initial data are independent of the future clocks. The initial height \(H_0\) may depend on \(n\).
+
+\begin{theorem}[General initial data]\label{thm:main}
+Put \(N=bn^{2/3},\ a_n=cn^{1/3}\). Write \(f_n(i/N)=(H_0(i)-\rho i)/a_n\). Suppose that the lattice hypographs of \(f_n\) converge locally to that of an upper semicontinuous function \(f:\mathbb R\to[-\infty,\infty)\) finite somewhere and that, with one fixed finite \(C\),
+\[
+ f_n(i/N)\le C(1+|i|/N)\quad\text{for all }i,n.
+\]
+Specifically, along every subsequence and every \(i_n/N\to y\) the limsup is at most \(f(y)\), and every finite \(f(y)\) admits a sequence with \(i_n/N\to y,\ f_n(i_n/N)\to f(y)\). Let \(\mathcal L\) be the directed landscape \cite{DOV} with parabolic term \(-(x-y)^2/t\) from \((y,0)\) to \((x,t)\). Put
+\[
+ X_n(t,x)=\frac{H_{nt}(vnt+Nx)-\rho(vnt+Nx)+znt}{a_n},
+\]
+and use the KPZ fixed point normalization of \cite{MQR,NQR},
+\[
+ \mathcal H(f)(t,x)=\sup_{y\in\mathbb R}\{f(y)+\mathcal L(y,0;x,t)\}.
+\]
+Then \(X_n\Longrightarrow\mathcal H(f)\) in distribution for the topology of locally uniform convergence on \((0,\infty)\times\mathbb R\).
+Use spatial linear interpolation followed, for each \(x\), by linear interpolation along the moving frame between integer microscopic times.
+For reservoir data this convention is applied on the finite part, which contains every fixed positive-time compact eventually.
+Equivalently one can give the missing values any continuous extension from that part, with interpolation at its boundary.
+If \(f\) is finite continuous and the initial profiles converge locally uniformly, convergence holds also at time zero with \(\mathcal H(f)(0,x)=f(x)\).
+
+The same conclusions hold jointly with random inputs converging in distribution in the respective topology, with tight random upper-bound constants. The landscape in the limit is independent of the input. More precisely, if \(K_n\) denotes the conditional law of \(X_n\) given \(H_0\), then
+\[
+ (f_n,K_n)\Longrightarrow (f,\operatorname{Law}_{\mathcal L}(\mathcal H(f)))
+\]
+with the weak topology on probability measures. In the hypograph topology of Section~13.2 the convergence extends to time zero even for singular inputs.
+\end{theorem}
+
+Section~\ref{sec:14} admits uniform subquadratic upper growth and gives a finite-horizon theorem for deterministic macroscopic profiles, including positive curvature before competing characteristics arrive. Section~\ref{sec:16} identifies the joint limit for finitely many inputs driven by the same clocks and observed at one common endpoint, even with different starting times.
+
+\subsection*{Outline of the proof}
+We start from independent \(p_z\) occupations pinned by \(H_0(0)=0\), so \(H_a(0)=-J_{0\to1}(a)\).
+The limiting field starts from \(\sqrt2 B\) for a standard two-sided Brownian motion pinned at zero.
+Sections~\ref{sec:1}--8 prove the microscopic estimates, including the summable weak-current replacement \eqref{eq:20}.
+Sections~\ref{sec:9}--10 identify this stationary field.
+The comparison with positive viscosity takes its strategy from Gräfner, Gubinelli and Perkowski \cite{GGP}, including the one-sided comparison, Gaussian regularization and dyadic trace argument.
+We prove the needed comparison here from published inputs, without assuming their selection theorem.
+An independent-increments argument recovers the vertical coordinate without a landscape mixing theorem.
+
+The key comparison concerns two initial heights that cross once.
+Evolution under common clocks preserves order but can separate the evolution of their maximum from the maximum of their evolutions.
+Section~\ref{sec:4} bounds this difference by counting inversions in a word of two colors.
+In reverse time the same estimate controls the effect of an exterior height perturbation on the conditional law of the past.
+This control gives a sign in the comparison with the viscous transition operators.
+
+The current estimate has a different source. Conditional on the particle total of a block, we tilt the split of that total between its two halves. Perturbing every block at once leaves the height unchanged at all block boundaries. The resulting displacement is bounded by the largest displacement within a single block. Section~\ref{sec:7} uses this observation to sum the replacement errors over scales.
+
+To leave equilibrium, Section~\ref{sec:11} cuts profiles into intervals and localizes their evolutions.
+Section~\ref{sec:12} uses tilted stationary profiles on successively shorter time intervals to propagate a lower bound from a single site.
+Section~\ref{sec:13} bounds the field between continuous evolutions whose marginal laws have the same limit.
+In particular \eqref{eq:20} is used only under the stationary law.
+Applying it directly after deterministic initialization would lose the conditional product splits.
+
+\section{Basic facts and units}\label{sec:1}
+
+The rates are bounded by \(g(1)/(1-r)\), and \(p_z\) has an exponential moment, locally uniformly in \(z\).
+Use rate \(g_\infty\) clocks with uniform marks to implement all initial configurations simultaneously.
+The update at cut \(i\) can only depend on cuts \(i-1,i\).
+It preserves height order since, at contact, the upper height has the smaller or equal incoming slope.
+It commutes with vertical integer translations, hence contracts uniform distance.
+The basic coupling also preserves coordinatewise order of \emph{occupations}, since departures from the smaller occupation are common.
+Bounded clock rates give a construction on the line.
+Influence across a distance \(D\) up to a fixed microscopic time \(a\) requires ordered clocks, with probability bounded per destination by \(\sum_{k\ge D}(C a)^k/k!\).
+
+The product law \(\pi\) is stationary, and reversing the stationary occupations gives the left-moving process with the same rates.
+Indeed \(p_z(k)g(k)=zp_z(k-1)\) gives the adjoint jump on a ring, with identical total outgoing rate.
+Passing to the line uses the preceding clock bound.
+In reverse time, heights increase by one at \(i\) for a jump from \(i+1\) to \(i\).
+Under \(H(i)\mapsto-H(-i)\) this becomes the forward height evolution.
+All past heights relative to a cut at the conditioning time can be recovered from this reversed path.
+Both directions contract uniform height distance.
+
+Differentiation in \(\log z\) gives \(d\rho/d\log z=\chi\), \(v=z/\chi\). Strict concavity follows also from the following calculation. Set
+\[
+ D(k)=g(k)-z-v(k-\rho),\qquad
+ E D=E[(\eta-\rho)D]=0,\qquad
+ E[(\eta-\rho)^2 D]=\chi^2 j''(\rho).
+\]
+The identities follow by varying the product parameter with \(D\) fixed. The indices \(k\) for which \(D(k)>0\) form a nonempty finite interval by concavity, boundedness of \(g\), and the two cancellations. Here \(D\) is not identically zero. Choose a quadratic with leading coefficient one and roots just outside that interval, halfway to the neighboring integers. Its product with \(D\) is nonpositive and sometimes negative. The last identity gives \(\lambda>0\).
+
+Put
+\[
+ N=bn^{2/3},\qquad A=\sqrt{\chi N}=\sqrt2\,cn^{1/3},\qquad
+ T=\frac{2N^{3/2}}{\lambda\sqrt\chi}=2\sqrt2\,n .
+\]
+There is no need for \(N\) to be integral. Use
+\[
+ Y^N_\tau(x)= A^{-1}[H_{T\tau}(vT\tau+Nx)-\rho(vT\tau+Nx)+zT\tau].
+\]
+We distinguish its actual-time values from the continuous interpolation when necessary. The required field is \(\sqrt2\,Y^N_{t/(2\sqrt2)}(x)\). Equivalently \(\chi b/c^2=2\) and \(\lambda c/(2b^2)=1/4\).
+
+\section{From two-point functions to continuous-field tightness}\label{sec:2}
+
+For \(a\ge1\), \(k=\lfloor va\rfloor\), let
+\[
+ X_i=H_a(i+k)-H_0(i)-\rho k+za,\qquad \sigma=a^{1/3}.
+\]
+These variables are centered and spatially stationary. In the second-class coupling of \cite[(2.18)]{BKS} the lower configuration is product except at the origin where it has probability weights
+\(\chi^{-1}\sum_{l>j}(l-\rho)p_z(l)\) at \(j\), and the upper has one extra particle at zero. Write \(Q=Q(a)\) for the discrepancy position. By \cite[Assumption 2.8, Theorems 2.9 and 2.3]{BKS}, for \(1\le m<3\),
+\[
+ E|Q-k|^m\le C_m\sigma^{2m}. \tag{1}\label{eq:1}
+\]
+Bounded times follow by Poisson domination. A flat tail is allowed, and for \(r=0\) one can use any larger \(r<1\) in that assumption. We keep the rate fixed.
+
+\paragraph{Uniformity for the comparisons below.} We record the local uniform version of \eqref{eq:1}, since the constants in the statement of \cite[Theorem 2.3]{BKS} are density-dependent.
+Here is the upper-bound argument from \cite[\S\S~2, 3, 6]{BKS} with this point explicit.
+Write \(d\) for a density in a compact interior interval and \(\psi_d=E|Q_d(a)-v_d a|\).
+Enlarge the interval a little.
+The product and biased single-site laws on it have uniformly bounded second moments by the exponential tails, and the flux derivatives and susceptibilities are bounded there.
+
+For densities \(d_-<d_+\) in that larger interval use the ordered background pair \((\eta,\omega)\) of \cite[(2.22)--(2.27)]{BKS}, with lower and upper biased laws at zero (add one to the upper biased variable) and ordered products elsewhere. Label the discrepancies in increasing order with label 0 the last at or left of zero initially. Their positions are \(X_j(a)\). The construction and Lemmas 6.1--6.3 there give
+\[
+ Q_{d_+}=X_{y(a)}\le X_{z_0(a)}=Q_{d_-},\qquad
+ P(y(a)\ge k)\vee P(z_0(a)\le-k)\le q^k,\quad k\ge1,
+\]
+where \(q=(1+r)/2\). Indeed the initial couplings exist for any ordered densities by \cite[Appendix B]{BKS}, and the geometric label bound uses only the increment ratio, independently of the densities. The mean of each \(Q_d\) is \(v_d a\) by (2.20) there. Consequently the mean absolute difference in this coupling is \(a(v_{d_-}-v_{d_+})\).
+
+For precision, one can implement the \cite{BKS} label comparison by choosing labels \emph{at departure}, including the very first departure from a multiply occupied site.
+Here is a direct verification of the facts just used.
+At an outer discrepancy jump from lower occupancy \(l\) with \(m\) discrepancies, write \([a,b]\) for that site's label block.
+The index \(b\) moves right.
+For a tag \(y\) in this block send it with probability \(d_{l+m}/(g(l+m)-g(l))\), otherwise leave it at index \(a\).
+For a tag \(z_0\) in the block send it with probability \(d_{l+1}/(g(l+m)-g(l))\), otherwise leave it at \(b-1\).
+For \(m=1\) both send probabilities are one.
+Use a common uniform when both are present, so order holds, and leave indices outside the block unchanged.
+Both tags start at index zero.
+Removing the particle at \(X_y\) from the upper process gives a basic pair with it.
+The rate of an upper-only jump at the tag is exactly \(d_{l+m}\).
+Adding one at \(X_{z_0}\) to the lower process gives its basic pair since the extra rate is \(d_{l+1}\).
+Common jumps cause no tag motion.
+This proves the required marginals and site order.
+
+Condition on the outer schedule.
+For the upper bound on \(y\) use a reference index on \(j\ge0\) with masses \((1-q)q^j\).
+If it belongs to the departing block, resample it from these masses restricted to the block.
+This preserves its law.
+When the reference and tag are both in the block, the reference probability of index \(b\) is at least \(q^{m-1}/\sum_{j=0}^{m-1}q^j\), since restriction to nonnegative indices can only increase that probability.
+The ratio assumption bounds the send probability of \(y\) by this reference probability.
+When it does not move to the next site, \(y\) is assigned the first index.
+Hence it can be kept below the reference.
+
+For \(z_0\) use the reflected geometric reference on \(j\le0\). Its probability of the last index is zero if \(b>0\) and otherwise \(1/\sum_{j=0}^{m-1}q^j\), bounded above by the send probability of \(z_0\). A nonsending \(z_0\) occupies the last remaining index. These two marginal comparisons can be made separately. Ordered indices in different blocks cannot reverse under a block update.
+
+For the infinite schedule one may first use only departures at sites in a finite box.
+Given the outer schedule, each such reference update preserves the index law.
+A tag or reference starting at any fixed label moves in space only to the right along ordered rings, hence encounters finitely many relevant updates up to a fixed time almost surely.
+Exhaustion gives the same comparison on the line.
+This departure implementation requires no assumption about an initial random rank at the origin.
+
+For \(a^{2/3}\le u\le c_0 a\), first take \(d_+=d,\ d_-=d-\beta u/a\) and \(i=\lfloor v_d a+u\rfloor\). Take small fixed \(\beta,c_0>0\). Pin both heights at 0 initially. The last label at or left of \(i\) at time \(a\) is \(D_i=H_a^\omega(i)-H_a^\eta(i)\), by conservation with the largest label departing. Its deterministic comparison value
+\[
+ m_i=(d_+-d_-)i-a[j(d_+)-j(d_-)]
+\]
+is at least \(c u^2/a\) for large \(a\), by Taylor expansion with a uniform second derivative bound and sufficiently small \(\beta\). Replacing the two initial origin variables by ordinary marginals costs a bounded \(L^2\) height error by contraction. The stationary variance identity \cite[(2.19)]{BKS} and the mean absolute difference above give
+\[
+ E|D_i-m_i|^2\le C(1+\psi_d+u).
+\]
+On \(Q_d>i\) one has \(y>D_i\). For the other tail use \(d_-=d,\ d_+=d+\beta u/a\) and \(i=\lfloor v_d a-u\rfloor\). Now \(m_i\le-c u^2/a\) and \(Q_d\le i\) implies \(z_0\le D_i\). Thus, by Chebyshev and the geometric bounds,
+\[
+ P(|Q_d-v_d a|>u)\le C a^2 u^{-4}(\psi_d+u).
+\]
+The geometric error is absorbed since \(e^{-c u^2/a}\le C a^2/u^4\).
+Up to a large fixed multiple of \(a\) extend by monotonicity at \(c_0a\), changing the constant.
+Beyond that multiple use rate-\(g_\infty\) Poisson domination.
+Integrate above \(L a^{2/3}\) for \(L\) large.
+For the first moment the coefficient on \(\psi_d\) is at most \(C/L^3<1/2\), giving \(\psi_d\le C'a^{2/3}\).
+Reinserting this proves \eqref{eq:1} uniformly for every fixed \(m<3\) in its stated range.
+Bounded times and rounding cost only fixed constants.
+This also gives local uniformity of the moment estimates \eqref{eq:2}--\eqref{eq:4} below.
+
+\paragraph{Truncation inequality.} If \(F\) is increasing and 1-Lipschitz and \(d\ge0\) is an integer, then
+\[
+ 0\le E[F(X_0)X_d]\le E[X_0X_d]=\chi E[(|Q-k|-d)_+]. \tag{2}\label{eq:2}
+\]
+To see the inequalities, telescope from \(d\) to \(M>d\) using
+\(X_{i-1}-X_i=\eta_0(i)-\eta_a(i+k)\).
+For \(i>0\), conditioning on the initial occupations makes the expected \(F(X_0)\) increasing in \(\eta_0(i)\).
+Adding a particle there raises the initial height on a right half-line, leaving the pin unchanged.
+Conditioning instead on the final occupations, pin the final height at \(k\) and evolve backwards.
+Increasing \(\eta_a(k+i)\) raises the reversed initial profile to the right of the pin and increases the reconstructed height at time zero, so the expected \(F(X_0)\) is decreasing in this variable.
+Coordinate independence at each end gives the two covariance signs.
+The limit term \(E[F(X_0)X_M]\) vanishes by spatial mixing of the underlying iid site data and clocks at fixed \(a\), using square integrability.
+Apply the same argument to \({\rm id}-F\).
+
+For the equality, single-site summation by parts with the displayed discrepancy weights gives
+\(\operatorname{Cov}(\eta_0(i),\eta_a(j))=\chi P(Q=j-i)\). Indeed the occupation difference under insertion of one particle is the indicator of its position. Expanding the variance of \(X_d-X_0\) using the two sums of length \(d\) gives
+\(2\chi(d-E[(d-|Q-k|)_+])\). Now use \cite[(2.19)]{BKS} for \(\operatorname{Var}X_0=\chi E|Q-k|\). Alternatively the variance follows by letting \(d\to\infty\) and using the same mixing.
+
+\paragraph{Tail upgrade.} For every \(p<6\), \(p\ge1\),
+\[
+ \|X_0\|_p\le C_p\sigma . \tag{3}\label{eq:3}
+\]
+Take \(L=w\sigma,\ w\ge2\), \(d=\lfloor w^{2-\gamma}\sigma^2\rfloor\) with \(0<\gamma<1\). Write \(D_*=X_d-X_0\). The two centered spatial sums have exponential single-site moments, so
+\[
+ P(|D_*|>L/4)\le C e^{-c_0 w^\gamma},\qquad \|D_*\|_4\le C\sqrt d .
+\]
+These bounds use only the separate fixed-time product laws and the Bernstein bound with exponent \(c_0\min(L^2/d,L)\). In \eqref{eq:2} use the increasing odd function
+\(F(x)={\rm sgn}(x)\min\{(|x|-L/2)_+,L/2\}\).
+When \(|D_*|\le L/4\), the product \(F(X_0)X_d\) is nonnegative and at least \(3L^2/8\) on \(|X_0|\ge L\). Any negative contribution is bounded in magnitude by \(D_*^2\) on the exceptional event. Thus \eqref{eq:1} and \eqref{eq:2} yield
+\[
+ P(|X_0|\ge w\sigma)\le C_m w^{-2-(2-\gamma)(m-1)}
+                         +C e^{-c_1 w^\gamma}.
+\]
+The polynomial exponent tends to 6 as \(m\uparrow3,\gamma\downarrow0\), proving \eqref{eq:3}.
+
+For fixed \(5<p<6\), stationarity, \eqref{eq:3}, and the spatial random walk estimate give for the interpolated fields
+\[
+ \|Y^N_t(x)-Y^N_s(y)\|_p\le C_p(|t-s|^{1/3}+|x-y|^{1/2}). \tag{4}\label{eq:4}
+\]
+At integer microscopic times round the starting cut and the characteristic displacement, paying at most a bounded number of single-site \(L^p\) norms for a time increment of at least one microscopic unit.
+Within a single time mesh interval use linearity, then split general increments at the first and last mesh points.
+The spatial estimate at submesh distances follows likewise, using linearity on each lattice edge.
+On a compact rectangle take nested grids of temporal mesh \(2^{-3l}\) and spatial mesh \(2^{-2l}\).
+The \(L^p\) norm of the largest edge increment is at most \(C2^{-l(1-5/p)}\).
+Joining a finer point to its parent costs a bounded number of edges.
+The summable bound and pinning give tightness, including time zero, and bounded \(p\)-moments for the supremum on compact rectangles.
+
+Actual-time evaluations differ from the interpolation by \(o(1)\) in probability uniformly on each compact rectangle.
+Over one microscopic time unit the moving cut traverses at most \(\lceil v\rceil+2\) edges.
+Occupations at the start and clock counts during the unit on the relevant sites have exponential tails.
+A union bound over polynomially many site-time pairs gives an \(O_{\mathbb P}(\log(2+N))/A\) error, also in every fixed \(L^p\).
+This separates the moving observation from the random current.
+
+\section{The weak equation and the comparison to be proved}\label{sec:3}
+
+Fix any subsequential limit \(Y\) and set \(u_\tau=\partial_xY_\tau\).
+This is a continuous distribution-valued process.
+One can use tempered distributions as well.
+The supremum estimate on unit spatial intervals, applied after subtracting the height at their left endpoint at time zero, is translation uniform by \eqref{eq:4}.
+Adding that initial value costs \(O(1+\sqrt{|i|})\) in \(L^p\) on the interval starting at \(i\).
+Thus almost surely there is a polynomial spatial bound on each compact time interval.
+Each \(u_\tau\) has standard white noise law \(\mu\), by the product central limit theorem at actual times.
+For smooth compactly supported real \(f\), put
+\[
+ x_i=x_i(\tau)=(i-vT\tau)/N,\qquad
+ u^N_\tau(f)= A^{-1}\sum_i f(x_i)(\eta_{T\tau}(i)-\rho).
+\]
+Jointly with the heights these converge to \(u_\tau(f)\) for finitely many tests and times, by summation by parts. Replacing edge averages of \(f\) by its endpoint values costs \(O(N^{-1/2})\) in \(L^1\). Each fixed-time test has uniformly bounded moments of every finite order, by independence and the exponential tails. The same holds for the normalized sum on any deterministic interval of at most \(C N\) sites, including an interval moving with \(\tau\).
+
+We use the following tests, as in \cite[\S~5]{GGP}. Choose \(0\le s_1\le\cdots\le s_m\le s\le t\). Let \(\Psi\) be a product of bounded smooth cylinder functions with bounded derivatives of all orders at the times \(s_i\), built from smooth compactly supported spatial tests. Write
+\[
+ F_\tau(w)=E[\Psi\mid u_\tau=w],\qquad F(w)=\int_s^t F_\tau(w)\,d\tau .
+\]
+Equivalently \(E_\mu[F G]=\int_s^t E[\Psi G(u_\tau)]d\tau\). This definition avoids any choice of exceptional sets in \(\tau\). Take \(V(w)=P(w(f_1),\ldots,w(f_d))\) with \(P\) polynomial and \(f_j\in C_c^\infty\). Write \(P_j=\partial_jP\), evaluated at this vector when applied to \(w\). Let \(\varphi\) be a smooth even nonnegative unit-mass mollifier supported in \([-1,1]\), and \(\varphi_{\epsilon,x}(y)=\epsilon^{-1}\varphi((y-x)/\epsilon)\).
+
+We shall prove two properties of this limit.
+
+\paragraph{Weak current.} For all the tests above,
+\[
+ E[\Psi(V(u_t)-V(u_s))]
+ =-\lim_{\epsilon\downarrow0}\sum_j E_\mu\left[
+ F P_j \int f_j'(x)w(\varphi_{\epsilon,x})^2\,dx\right]. \tag{5}\label{eq:5}
+\]
+
+\paragraph{Response to height perturbations.} For every such past product and interval, \(F\) is bounded,
+\[
+ \|F(\cdot+h')-F\|_\infty\le C\|h\|_\infty\qquad (h\in C_c^\infty),
+ \tag{6}\label{eq:6}
+\]
+and for each nonnegative smooth compactly supported \(a\) there is a simultaneous majorant \(M_a\), linear in \(a\), satisfying
+\[
+ |D_{a'}F|\le M_a,\quad 0\le M_a\le D_0\|a\|_\infty,\quad
+ M_a(w-b_0')\le M_a(w) . \tag{7}\label{eq:7}
+\]
+Here \(D\) is Gaussian directional differentiation, \(D_0\) is finite, and \(b_0\ge0\) is smooth with compact support outside a closed interval containing the support of \(a\).
+For each fixed choice of the shifts the inequalities hold almost surely.
+Thus the measure bounding the derivative increases when the exterior height is raised.
+In Section~\ref{sec:9} we first intersect the full-measure sets for countably many shifts and then use approximation.
+Equations \eqref{eq:5}--\eqref{eq:7} suffice to identify the slope law.
+
+In these units write \(\mathfrak h_t(x)=\mathcal H(\sqrt2 B)(t,x)\) for the stationary fixed point in the convention of \cite{MQR,NQR}. The selected law is the spatial derivative of
+\[
+ Y^\star_\tau(x)=2^{-1/2}\mathfrak h_{2\sqrt2\,\tau}(x). \tag{8}\label{eq:8}
+\]
+In particular the comparison uses arbitrary products of past tests, without assuming the subsequential limit is Markov. The distinction matters since the formal weak current by itself need not select a semigroup.
+
+\section{A time-uniform estimate for the maximum of two profiles}\label{sec:4}
+
+For deterministic nondecreasing integer height profiles on the line, denote the common-clock evolution by \(S_a\). Suppose that \(U\ge V_0\) to the left of a cut \(m\) (including \(m\)), \(U\le V_0\) to the right, and \(\|U-V_0\|_\infty<\infty\). Then for \(C=U\vee V_0\), at every site and time,
+\[
+ 0\le E[S_a C-\max(S_a U,S_a V_0)]\le C_q,\qquad r\le q<1,\quad q>0 . \tag{9}\label{eq:9}
+\]
+All maxima and minima of heights are pointwise. A useful choice is \(q=(1+r)/2\).
+
+For example, take a rate with \(d_2>0\). If the two adjacent heights are \((0,2)\) and \((1,1)\), a departure mark that requires at least two particles leaves both evolved right heights at 1. Their initial maximum \((1,2)\) has right height 2 even after the mark. This is why the bound in \eqref{eq:9} must allow an error.
+
+\paragraph{Reduction to ordered occupations.} Let
+\[
+ R_i=\sup_{j\le i}(C_j-U_j),\qquad B_i=\sup_{j\ge i}(C_j-(V_0)_j),
+ \qquad U'=C-R,\quad V'=C-B .
+\]
+Then \(R\) is nondecreasing, zero on the left, and \(B\) nonincreasing, zero on the right. They have finitely many unit increments or decrements counted with multiplicity. Moreover \(\Delta R_i\le\Delta C_i\), since a new running maximum can increase by at most \(\Delta C_i\). Here \(\Delta H_i=H_i-H_{i-1}\). Thus
+\[
+ 0\le\Delta U'\le\Delta C\le\Delta V',\qquad U'\le U,\quad V'\le V_0.
+\]
+It suffices to bound the error with \(U',V'\).
+Mark the differences \(\Delta C-\Delta U'\) red and \(\Delta V'-\Delta C\) blue.
+Initially red discrepancies have sites at least \(m+1\) and blue discrepancies have sites at most \(m+1\).
+Both colors may occur at \(m+1\).
+Order blue before red within that initial tie.
+If the first \(p\) uncolored discrepancies end at a site cut and there are \(b\) blues in total, the true red count in that prefix is \((p-b)_+\).
+This is the smallest possible count for any word with these totals.
+The total numbers of each are conserved.
+At any later time the two gaps \(S_a C-S_a U'\) and \(S_a C-S_a V'\) at cut \(i\) are respectively the red count at or left of \(i\) and the blue count strictly right of \(i\).
+This follows by summing the differences, since the far left and far right constants are unchanged by the finitely many discrepancies at finite times.
+
+\paragraph{A comparison conditional on the uncolored evolution.} The two outer occupation processes evolve autonomously under the basic coupling. A site with lower occupation \(l\) and \(m_0\) discrepancies sends a discrepancy at rate \(g(l+m_0)-g(l)\). Given this jump and \(a_0\) reds there, the conditional probability to send a red is
+\[
+ \frac{g(l+a_0)-g(l)}{g(l+m_0)-g(l)}
+ \ \ge\ \frac{1-q^{a_0}}{1-q^{m_0}}. \tag{10}\label{eq:10}
+\]
+Only positive denominators occur at such jumps. The inequality follows because \(d_{l+j}/q^{j-1}\) is nonincreasing in \(j\). To condition on the full outer path, first run the outer coupling and then use fresh marks at its discrepancy jumps for \eqref{eq:10}. Common jumps have no effect on the colors. This constructs exactly the three-process generator. The total discrepancy jump rate is bounded by \(g_\infty\) times the finite discrepancy count.
+
+List the uncolored discrepancies in spatial order with ties grouped.
+On their index set run a reference binary word with the same totals, distributed with weights \(q^{I}\), where \(I\) is the number of red-before-blue pairs.
+At every discrepancy departure, resample the entire consecutive block of the departure site conditional on its red count, with these same inversion weights.
+The rightmost index of that block becomes the leftmost arriving index at the next site.
+No permutation of the indices is needed.
+Conditional on the uncolored history the schedule is fixed, and every such update preserves the reference law because inversions with the exterior depend only on the count in the block.
+For a block with \(b_1\) reds among \(m_0\), its resampled last letter is red with probability \((1-q^{b_1})/(1-q^{m_0})\).
+Indeed the normalizer with \(a_1\) reds and \(b_2\) blues is
+\[
+ Z_{a_1,b_2}=\prod_{j=1}^{a_1}\frac{1-q^{b_2+j}}{1-q^j},
+\]
+by splitting at the last letter, and a last red contributes \(Z_{a_1-1,b_2}\).
+
+Couple so that at every site cut the true red prefix count is at most the reference red prefix count.
+This holds initially by the minimal-prefix formula, including a mixed site.
+Only the departure cut changes in an update.
+If its counts were equal, the inequality at the preceding cut means the true block contains at least as many reds as the reference block.
+By \eqref{eq:10} we can send a true red whenever the reference sends a red, using a common uniform and then filling the rest of the resampled word conditionally.
+If the counts were strictly separated, any choices preserve the order.
+This proves the coupling by induction.
+Blue suffix counts obey the same inequality because the totals agree.
+
+At a cut the minimum of the two reference counts is at most their product when both are positive, and is zero otherwise. The product is bounded by \(I\). Its expected upper bound is
+\[
+ E I=q\frac{d}{dq}\log Z_{a_1,b_2}
+       \le C_q:=\sum_{j\ge1}\frac{j q^j}{1-q^j}<\infty .
+\]
+The minimum of the true counts is the maximum error in \eqref{eq:9} for the reduced profiles. This proves \eqref{eq:9}, including arbitrarily long times and arbitrarily large finite discrepancies.
+
+In particular,
+\[
+ E[S_a(U\vee V_0)+S_a(U\wedge V_0)-S_a U-S_a V_0]\le C_q, \tag{11}\label{eq:11}
+\]
+since the evolved minimum is at most the minimum of the evolutions.
+The estimate is stable under small uniform errors.
+More explicitly, if \(U\ge V_0-e\) on the left and \(U\le V_0+e\) on the right, put \(C=U\vee V_0\), replace \(U\) by \(C\) on the left and \(\max(U,C_m)\) on the right, and replace \(V_0\) by \(\min(V_0,C_m)\) on the left and \(C\) on the right.
+These nondecreasing profiles cross in the required order, have maximum \(C\), and change by at most \(e\).
+Contraction proves \eqref{eq:11} with an additional \(3e\).
+Interchanging the profiles gives the other crossing orientation.
+
+\section{Passing the one-sided estimate through conditioning}\label{sec:5}
+
+Let \(\Psi^N\) be the past product in Section~\ref{sec:3} evaluated at the actual-time discrete slope tests.
+Put \(F^N_\tau(\eta)=E[\Psi^N\mid\eta_{T\tau}=\eta]\) for \(\tau\ge s\).
+These functions are uniformly bounded.
+The absolute difference of two past products is bounded by a sum of absolute differences of their linear slope tests with fixed nonnegative coefficients, by the product rule and bounded derivatives.
+By summation by parts each linear difference at time \(s_i\) is bounded by
+\[
+ \sum_k |f(x_k(s_i))-f(x_{k+1}(s_i))|\,|\delta H_{Ts_i}(k)|/A .
+\]
+Collect the resulting nonnegative coefficients in weights \(w^N_{ik}\), with total \(M_N\to M<\infty\) and limiting measures \(w_i(x)dx\) given by the corresponding sums of multiples of \(|f'(x)|dx\). In particular, coupling the reversed dynamics yields
+\[
+ |F^N_\tau(\eta)-F^N_\tau(\widetilde\eta)|
+ \le M_N\|H-\widetilde H\|_\infty/A \tag{12}\label{eq:12}
+\]
+for any choices of current height profiles giving these occupations.
+
+To retain the sign of a specific perturbation, define \(L^N_\tau\) by taking, conditional on the same occupations, the expected sum with weights \(w^N_{ik}\) of the centered scaled past heights at the corresponding cuts minus the centered scaled height at the current cut \(m_\tau=\lfloor vT\tau\rfloor\).
+Subtract the current value inside each summand.
+The differences are functions of the reverse evolution from the given occupations and do not require a law for the absolute pin.
+Define \(L\in L^2(\mu)\) by
+\[
+ E_\mu[L(w)G(w)]
+  =\int_s^t E\left[G(u_\tau)\sum_i\int w_i(x)
+             (Y_{s_i}(x)-Y_\tau(0))\,dx\right]d\tau .
+\]
+The bound \eqref{eq:4} gives the required integrability. Similarly to \eqref{eq:12}, the Lipschitz constant for \(L^N_\tau\) is \(2M_N/A\).
+
+\subsection{Translations of the conditioning variable}
+
+For a fixed \(h\in C_c^\infty\), change the current product law at site \(i\) to fugacity \(z\exp(h'(x_i)/A)\). Denote this change by a superscript \(h\) on the current configuration. The log likelihood relative to \(\pi\) is
+\[
+ u^N_\tau(h')-\tfrac12\|h'\|_2^2+o(1),
+\]
+with deterministic uniform remainder from Taylor expansion. The likelihoods have uniformly bounded moments of every fixed order for large \(N\). Couple the ordinary and tilted configurations by one independent uniform quantile per site, shared by all the finitely many tilts in any given comparison. With a vertical shift at the current cut \(m_\tau\) equal to the nearest integer to \(A h(x_{m_\tau})\),
+\[
+ E\sup_i |(H^h(i)-H(i))/A-h(x_i)|=o(1). \tag{13}\label{eq:13}
+\]
+Indeed the mean occupation change is \(\chi h'(x_i)/A+O(N^{-1})\) on \(O(N)\) sites.
+After dividing by \(A\) the partial sums approximate primitive differences uniformly.
+By stochastic ordering the expected absolute change at each site is \(O(N^{-1/2})\).
+The second moment is \(o(1)\) uniformly, by uniform fourth moments.
+Independence across sites and the \(L^2\) maximal inequality on both sides of the cut prove \eqref{eq:13}.
+The profiles outside this interval can differ by constants and their uniform distance is finite.
+All errors are uniform in \(\tau\in[s,t]\).
+
+For \(R^N_\tau=F^N_\tau,L^N_\tau\), with \(R=F,L\), and \(G\) a bounded continuous cylinder test, we have
+\[
+ \lim_N\int_s^t E[G(u^N_\tau)R^N_\tau(\eta^h)]\,d\tau
+       =E_\mu[G(w)R(w+h')]. \tag{14}\label{eq:14}
+\]
+Here \(u^N_\tau\) on the left uses the untilted configuration and \(N\) runs along the chosen subsequence.
+By \eqref{eq:13} replace \(G(u^N_\tau)\) by \(G(u^{N,h}_\tau-h')\) with vanishing error in the pairing.
+The integrability for this step follows from the moment bounds for the likelihood and \eqref{eq:4} with \(p>5\).
+Now integrate over the tilted marginal, using its likelihood, and undo the conditional expectation in the original process.
+Joint convergence of the height differences, the slope tests and the log likelihood gives the limit by uniform integrability and dominated convergence in time.
+Explicitly the resulting limit is
+\[
+ E_\mu\left[G(w-h') R(w)\exp\{w(h')-\|h'\|_2^2/2\}\right],
+\]
+which equals the right side of \eqref{eq:14} by the Gaussian Cameron--Martin formula. This proves the assertion for joint comparisons tested with a common nonnegative \(G\), with no convergence assumption on transition densities. Equations \eqref{eq:12}--\eqref{eq:14} give \eqref{eq:6}, and its analogue for \(L\), by testing both signs. The same argument works for a smooth bounded primitive constant on each tail with compactly supported derivative.
+
+\subsection{A common bound for every exterior perturbation}
+
+Take \(a,b_0\ge0\) smooth and compactly supported with \(a\) supported in an interval and \(b_0\) supported outside that closed interval. Put \(D_0=(t-s)M\). We claim that almost surely
+\[
+ |F(w-b_0'-a')-F(w-b_0')|
+ \le L(w)-L(w-a')+D_0 a(0)\le D_0\|a\|_\infty . \tag{15}\label{eq:15}
+\]
+First take the exterior perturbation on just one side.
+Use the four tilted profiles, aligned by \eqref{eq:13}, with shifts \(0,-a,-b_0,-a-b_0\).
+After reflection and negation of the profiles, the last one is within \(o(A)\) in expected uniform norm of the maximum of the middle two, and the first of their minimum.
+The middle two cross in one of the two allowed orders up to the same size error.
+This follows directly from disjoint supports and \eqref{eq:13}.
+Apply \eqref{eq:11} in the reflected reversed evolution at each past cut.
+Undoing reflection, the expected height drop from shift \(-b_0\) to shift \(-b_0-a\) is bounded by the drop from \(0\) to \(-a\), plus \(C_q+o(A)\) in microscopic units.
+
+More precisely, conditional on the four profiles, the extra error beyond \(C_q\) is bounded by a fixed multiple of the sum of their uniform approximation errors in \eqref{eq:13} in microscopic units.
+A negative drop is bounded in magnitude by that same approximation error, by order and contraction.
+Thus the left drop can be taken in absolute value inside the reversed clock expectation.
+For two exterior components, apply this comparison twice, first with the other component already subtracted from all four templates.
+This costs at most \(2C_q\) plus the corresponding approximation errors.
+
+Sum with weights \(w^N_{ik}\), divide by \(A\) and bound the product difference by the weighted absolute drops. To display the sign explicitly, write \(D^N_{ik}(b_0,a)\) for the unscaled past height started at shift \(-b_0\) minus the one started at shift \(-b_0-a\), using the same reverse clocks. If \(e_N\) is the sum of the uniform profile errors in microscopic units for the finitely many shifts, the preceding comparison says
+\[
+ E_{\rm clocks}|D^N_{ik}(b_0,a)|
+ \le E_{\rm clocks}D^N_{ik}(0,a)+2C_q+C e_N .
+\]
+Here integer rounding in the order comparison may be absorbed into \(e_N\) by adding one.
+We have \(E e_N/A\to0\).
+The drop from 0 to \(-a\), summed without absolute values and divided by \(A\), equals \(L^N_\tau(\eta)-L^N_\tau(\eta^{-a})\) plus \(M_N\) times the scaled drop of the current pin, tending to \(M a(0)\) for the latter term.
+Its upper bound is \(M_N\|a\|_\infty+o(1)\) in the integrated comparison by contraction.
+Test both signs against nonnegative \(G\) and apply \eqref{eq:14}.
+The inequalities follow almost surely since these cylinder tests determine order of finite measures.
+
+The Lipschitz shift bounds give directional derivatives in each fixed direction, by disintegrating the Gaussian measure along that direction and applying the one-dimensional Lipschitz theorem.
+For clarity, the bounds for rational multiples give a Lipschitz representative on almost every one-dimensional fiber by convolution on that fiber.
+The Gaussian law on the line is equivalent to Lebesgue measure.
+Its weak directional derivative thus agrees almost surely with the derivative of this representative.
+One may take the difference quotient limits in \(L^2\), including at any fixed translated argument, by quasi-invariance and the uniform quotient bounds.
+Apply \eqref{eq:15} with \(\theta a\) and let \(\theta\downarrow0\).
+Put
+\[
+ M_a(w)=D_{a'}L(w)+D_0a(0).
+\]
+The derivative form of \eqref{eq:15} gives the first two bounds of \eqref{eq:7}. For the last one, use the same weighted comparison of signed drops \emph{before} bounding the test product. The left signed sum tends in the tested sense to
+\(L(w-b_0')-L(w-b_0'-\theta a')+D_0\theta a(0)\).
+Its upper bound is the corresponding signed sum without \(b_0\), since the signed drop is at most the absolute drop.
+Divide by \(\theta\) and pass to the limit.
+This proves \eqref{eq:7}.
+For a countable dense linear family of test functions the derivative identities and the bounds hold simultaneously.
+They extend by uniform continuity to random finite measures, as detailed in Section~9.
+In particular \(E M_a\) is a positive linear functional of mass at most \(D_0\).
+Taking \(a=\varphi_{\epsilon,x}\) and integrating gives \(\int E M_{\varphi_{\epsilon,x}}\,dx\le D_0\).
+
+\section{The microscopic weak equation and block projections}\label{sec:6}
+
+Write \(W^N_{\tau,j}=F^N_\tau P_j(u^N_\tau)\). Applying the time-dependent generator to the actual-time tests and integrating against the past product gives
+\[
+ E[\Psi^N(V(u_t^N)-V(u_s^N))]
+ =\frac{2}{\lambda\chi}\sum_j \int_s^t E_\pi
+   \left[W^N_{\tau,j}\sum_i f_j'(x_i) D(\eta(i))\right] d\tau+o(1). \tag{16}\label{eq:16}
+\]
+Indeed a jump out of \(i\) changes a test by \([f(x_{i+1})-f(x_i)]/A\).
+The Taylor remainder for the polynomial in these changes is \(O(TN/(AN)^2)=O(N^{-1/2})\) in integrated expectation, by fixed-time moment bounds.
+The constant \(z\) telescopes in the exact differences.
+Replacing \(N[f(x_{i+1})-f(x_i)]\) by \(f'(x_i)\) against centered \(g-z\) costs \(O(N^{-1/2})\) in \(L^2\) before multiplication by \(W\), by independence.
+The polynomial martingale identity is justified by localization on the finite union of the test supports up to the final microscopic time.
+For each fixed \(N\), sums of initial occupations and attempted incoming jumps there bound the localized polynomial moments.
+The moving frame cancels \(v(\eta-\rho)\) exactly and \(T/(AN)=2/(\lambda\chi)\).
+
+Fix a summand and abbreviate \(W=W^N_{\tau,j}\), \(a_i=f_j'(x_i)\). For an interval \(I\) of \(\ell\) sites let \(S_I=\sum_{i\in I}\eta(i)\), \(\bar a_I=\ell^{-1}\sum_{i\in I}a_i\), and put
+\[
+ R_\ell(k)=E_\pi\left[\sum_{i\in I}D(\eta(i))\mid S_I=k\right],\qquad
+ B_I=\bar a_I R_\ell(S_I).
+\]
+By exchangeability \(B_I\) is the conditional expectation of the weighted sum on \(I\). Partition into consecutive blocks of size \(\ell=2^l\) starting just after cut \(m_\tau\), extended in both directions. Write \(B_\ell=\sum_{|I|=\ell}B_I\) over this partition. In particular \(B_1=\sum_i a_iD(\eta(i))\). For each parent \(I\) of size \(2\ell\) and its children \(I_1,I_2\) set
+\[
+ U_I=B_{I_1}+B_{I_2}-B_I .
+\]
+Then \(E[U_I\mid S_I]=0\), and \(U_I\) is a function of the two child totals. Distinct parents give independent variables. There are at most \(C K\) relevant parents for \(K=N/\ell\ge1\).
+
+\subsection{Canonical estimates}
+
+For each finite \(p\ge1\), uniformly in \(\ell\),
+\[
+ \|R_\ell(S_I)\|_p\le C_p,\qquad
+ R_\ell(S_I)=\frac{j''(\rho)}2
+   \left(\frac{(S_I-\ell\rho)^2}{\ell}-\chi\right)+o_{L^p}(1)
+       \quad(\ell\to\infty). \tag{17}\label{eq:17}
+\]
+Here and below a block-size subscript matches the size of the block being conditioned on. To verify \eqref{eq:17}, choose \(u=k/\ell\) in a small compact neighborhood of \(\rho\) in \((0,\infty)\) and tilt to mean \(u\). The conditional law is unchanged. Let \(p_{\ell,u}\) be the sum distribution at that mean. Summing out a particle gives
+\[
+ E[g(\eta(i))\mid S_I=k]
+    =j(u)\,p_{\ell,u}(k-1)/p_{\ell,u}(k).
+\]
+Uniformly on this compact set the ratio equals \(1+\beta(u)/\ell+O(\ell^{-3/2})\) for continuous \(\beta\). Here are details of the local expansion. With \(a=0,-1\), write the Fourier inversion for \(\sqrt\ell\,p_{\ell,u}(k+a)\) in variable \(y=\sqrt\ell\,\theta\). If \(\kappa_d(u)\) denotes the cumulant at mean \(u\), the integrand on \(|y|\le\ell^{1/16}\) is \(e^{-\kappa_2(u)y^2/2}\) times
+\[
+ 1+\ell^{-1/2}H_a(y)+\ell^{-1}
+   [\kappa_4(u)(iy)^4/24+H_a(y)^2/2]
+ +O\big(\ell^{-3/2}(1+|y|^{12})\big),
+\]
+where \(H_a(y)=\kappa_3(u)(iy)^3/6-iay\). This follows by expanding the analytic log characteristic function at zero with uniform exponential moments. The first correction is odd. Outside this interval and near zero the characteristic function power has Gaussian decay in \(y\), and away from zero a uniform geometric bound follows from span one and compactness. This proves the ratio expansion with positive leading denominator. Consequently
+\(R_\ell(k)=\ell[j(u)-z-v(u-\rho)]+j(u)\beta(u)+O(\ell^{-1/2})\).
+Outside the neighborhood use the bound \(C(\ell+S_I)\) and exponential concentration. Taylor expansion and the uniform moments of \((S_I-\ell\rho)/\sqrt\ell\) give \eqref{eq:17}, since \(E R_\ell=0\) forces \(j(\rho)\beta(\rho)=-j''(\rho)\chi/2\). In particular the \(U_I\) have uniformly bounded moments of every finite order.
+
+\subsection{Energy of the conditional past}
+
+Write
+\[
+ \mathcal D(Z)=\sum_i E_\pi g(\eta(i))|Z(\eta^{i,i+1})-Z(\eta)|^2 ,
+\]
+where the superscript moves one particle and a forbidden term is zero. For \(\tau\ge s\), the function \(F^N_\tau\) is the adjoint semigroup for duration \(T(\tau-s)\) applied to \(F^N_s\). Stationarity gives
+\[
+ \int_s^t \mathcal D(F^N_\tau)\,d\tau\le C/T . \tag{18}\label{eq:18}
+\]
+Indeed on a finite ring differentiation of the squared \(L^2(\pi)\) norm gives exactly minus the forward form per microscopic time.
+The adjoint form is the same by change of variables.
+Initialize the conditional product on the ring by the successive reverse evolutions and multiplications at the past observation times.
+Its supremum norm is bounded by the product of the test bounds.
+For fixed \(N\), couple ring data to the line on a growing central interval.
+The clock estimate in Section~\ref{sec:1} gives convergence of each bounded conditional function and each fixed bond difference in \(L^2\), also with a prescribed initial local move.
+Take finitely many bonds, pass to the limit and then exhaust the line.
+This proves \eqref{eq:18} without a ring-size constant.
+
+\subsection{A polynomial bound for resampling a block}
+
+On a block of \(m\ge2\) occupations conditional on their sum \(k\), the variance of a function \(Z\) satisfies
+\[
+ \operatorname{Var}_{m,k} Z
+ \le C m^2(1+k)^2
+   \sum_{i\ {\rm internal}} E_{m,k} g(\eta(i))|\nabla_i Z|^2, \tag{19}\label{eq:19}
+\]
+where \(\nabla_i\) is the rightward move at the bond. We give a proof to keep the density dependence explicit. Use cumulative heights pinned at 0 and \(k\), and resample each internal cut at rate one from its conditional distribution given the other cuts. The law between neighbors \(l\le r_0\) is proportional to
+\(p_z(h-l)p_z(r_0-h)\), with mean \((l+r_0)/2\).
+The mass function \(p_z\) is log-concave by monotonicity of \(g\).
+Raising either neighbor makes this conditional distribution stochastically larger, by the increasing likelihood ratio on the overlap and the direction of the support change.
+In the common quantile coupling of ordered bridges the expected sum of the height gaps weighted by \(\sin(\pi i/m)\), \(1\le i<m\), decays exactly at rate \(1-\cos(\pi/m)\).
+This follows by applying the discrete averaging operator to the weights, with vanishing endpoint gaps.
+Coupling greatest and least bridges bounds the mixing distance for every start by a finite prefactor depending on \(m,k\) times this exponential.
+For the finite reversible heat bath, applying this to an eigenfunction of the smallest positive eigenvalue gives spectral gap at least \(1-\cos(\pi/m)\).
+The singleton fiber is trivial.
+
+For a single conditional mass function \(p\) on \([l,r_0]\), connect two values \(a<b\) by adjacent steps.
+The squared difference costs at most \(k\) times the sum of the squared steps.
+At a step from \(h\) to \(h-1\), the sum of pair weights is \(P(X<h)P(X\ge h)\le (k+1)p(h)\), using the left or right tail according to the side of the mode, by unimodality.
+The available rightward move has rate at least \(g(1)\).
+Combining with the heat bath gap proves \eqref{eq:19}.
+
+\section{Summable replacement in the weak pairing}\label{sec:7}
+
+We prove
+\[
+ \lim_{\delta\downarrow0}\limsup_N
+   \sum_{\substack{\ell=2^l,\ l\ge0\\2\ell\le\delta N}}
+   \int_s^t \left|E_\pi[W(B_\ell-B_{2\ell})]\right|d\tau=0. \tag{20}\label{eq:20}
+\]
+Absolute values are outside the equilibrium expectation. This is precisely the strength needed in \eqref{eq:16}. No absolute estimate on the path score or independence in time is used.
+
+\subsection{Small blocks}
+
+Assume \(\ell\le N^{1/10}\). In \(W=F^N_\tau P_j\), clip \(P_j\) at magnitude \(N^{1/40}\), giving \(W_c\). The error per scale in the pairing is \(O(N^{-2})\) by arbitrary fixed moments and \(\|\sum U_I\|_2\le C\sqrt K\). Since a jump changes each current linear test by \(O(N^{-3/2})\) on \(O(N)\) bonds, the polynomial mean value bound, bounded rates, clipping contraction and \eqref{eq:18} yield
+\[
+ \int_s^t\mathcal D(W_c)\,d\tau
+ \le C(N^{2/40-3/2}+N^{-2}).
+\]
+Retain parents with \(S_I\le C_1(\ell+\log N)\).
+The discarded pairing is \(O(N^{-2})\) per scale by an exponential sum bound with \(C_1\) sufficiently large, Hölder's inequality and the uniform moments.
+On each retained parent subtract from \(W_c\) its conditional mean given the exterior and the total.
+The retained indicator is measurable for this conditioning.
+By Cauchy--Schwarz over parents, probability and time, \eqref{eq:17}, \eqref{eq:19} and disjointness of internal bonds, the absolute pairing integrated in time costs at most
+\[
+ C\sqrt{N/\ell}\,\ell(\ell+\log N)
+        (N^{-3/4+1/40}+N^{-1}).
+\]
+The sum over the indicated scales tends to zero. For example the term with \(\ell^{3/2}\) has exponent at most \(-1/4+1/40+3/20<0\).
+
+\subsection{A quantile estimate for larger blocks}
+
+Conditional on \(S_I=k\), the split \(X=S_{I_1}\) has a symmetric log-concave law \(p\) proportional to \(p_{\ell,\rho}(j)p_{\ell,\rho}(k-j)\).
+Log-concavity of sums follows, for example, by multiplying the Toeplitz matrices of the mass functions.
+Log-concavity with interval support says their order-two minors are nonnegative, preserved by Cauchy--Binet.
+If \(k/(2\ell)\) lies in the compact neighborhood in \eqref{eq:17}, the mass at a mode is at least \(c_2/\sqrt\ell\) uniformly for large \(\ell\).
+Tilt both halves to mean \(k/(2\ell)\) and apply the Fourier estimate there, with offsets at most \(1/2\), to the numerator at the central split and to the denominator at \(k\).
+
+If the split law is multiplied by a normalized factor in \([1-\xi,1+\xi]\), \(0\le\xi\le1/2\), its common quantile coupling with the original split satisfies
+\[
+ |X'-X|\le C(1+\xi\sqrt\ell). \tag{21}\label{eq:21}
+\]
+In fact, on the upper half the tail \(P(X\ge j)\) decreases at each step by a factor at most \(1-c_2/\sqrt\ell\). The ratio of the tail to the mass is nonincreasing by log-concavity. The reflected statement holds for the lower half. To compare two quantiles \(x<y\) at the same uniform value \(u_0\), with \(x\) original and \(y\) tilted, put \(H=\lceil k/2\rceil\), \(L_0=\lfloor k/2\rfloor\). If \(y>H\), then
+\[
+ P(X\ge\max(x+1,H))\le1-u_0
+ < (1+\xi)P(X\ge y)
+\]
+up to null endpoints, so at most \(C\xi\sqrt\ell+1\) upper-half steps are possible. If \(x<L_0\), the inequalities
+\((1-\xi)P(X\le\min(y-1,L_0))\le u_0\le P(X\le x)\)
+bound the lower-half steps. Reflecting both laws handles \(y<x\). This proves \eqref{eq:21}.
+
+For two given totals in one child there is a coordinatewise ordered coupling of occupations conditional on those totals.
+Indeed the first coordinate given total \(k\) has weights \(p_z(j)p_{\ell-1,\rho}(k-j)\).
+Both that coordinate and the remaining total are stochastically increasing in \(k\) by log-concavity of the opposite factor, and coupling the first coordinate by quantiles couples the remainder by reversed quantiles.
+Continue recursively.
+When the split changes by \(d\), one child therefore gains \(|d|\) particles and the other loses \(|d|\), monotonically within each child.
+With the same height at the left boundary, the maximum height displacement on the parent is at most \(|d|\), and the right boundary is unchanged.
+
+\subsection{Simultaneous tilting of large blocks}
+
+Assume \(N^{1/10}<\ell\le\delta N\). Take \(K=N/\ell\) large. On each parent clip \(U_I\) at magnitude \(K^{1/8}\), recenter conditionally on \(S_I\), and set the result to zero when \(S_I/(2\ell)\) is outside the compact neighborhood. Call the result \(V_I\). We have
+\[
+ E[V_I\mid S_I]=0,\quad |V_I|\le 2K^{1/8},\quad E V_I^2\le C,\quad
+ \left\|\sum_I(U_I-V_I)\right\|_2\le C K^{-1}+C\sqrt K e^{-c_3\ell}.
+\]
+For the last estimate use the 26th moment in \eqref{eq:17}, conditional centering contraction in \(L^2\), and independence of parents. The exponential term follows by concentration and Hölder's inequality. Only the relevant parents are included.
+
+Freeze the function \(W\) of the conditioning configuration. For a scalar \(h\) consider the polynomial
+\[
+ p_*(h)=E_\pi\left[W\prod_I(1+hV_I)\right].
+\]
+Its derivative at zero is the desired truncated pairing. Take \(h_*=K^{-21/40}\) and the nodes \(h=j_0 h_*,\ 0\le j_0\le40\). For \(K\) sufficiently large all factors are positive, with \(\xi\le 80 h_* K^{1/8}\le1/2\). These changes preserve all parent totals and the conditional laws inside each child given its total. Couple all parents using \eqref{eq:21} and the ordered conditional occupations. The uniform height displacement is bounded deterministically by
+\[
+ C(1+h_* K^{1/8}\sqrt\ell)
+\]
+over the \emph{whole} line, since displacements vanish at every parent boundary. By \eqref{eq:12}, summation by parts for the current tests, and the polynomial mean value bound with moments in the original law, this gives
+\[
+ |p_*(j_0h_*)-p_*(0)|
+ \le C N^{-1/2}(1+h_* K^{1/8}\sqrt\ell). \tag{22}\label{eq:22}
+\]
+The scaled displacement is bounded, so moments of the shifted linear tests follow from those of the original ones. The conditional evolution defining \(F^N_\tau\) is kept fixed throughout.
+
+To control differentiation error, choose fixed real numbers \(c_j,\ 0\le j\le40\), with \(\sum c_j j^l=\mathbf1_{\{l=1\}}\) for \(0\le l\le40\), using the Vandermonde matrix. Products of distinct sets of the independent centered \(V_I\) are orthogonal. Consequently the coefficient of degree \(l\) of \(p_*\) has magnitude at most
+\(\|W\|_2(CK)^{l/2}/\sqrt{l!}\). It follows that
+\[
+ \left|p_*'(0)-h_*^{-1}\sum_{j=0}^{40}c_j p_*(jh_*)\right|
+ \le C h_*^{-1}(\sqrt K h_*)^{41}=C K^{-1/2}.
+\]
+Indeed the remaining series starting at degree 41 is dominated after factoring the displayed power by a convergent factorial series with fixed constants. Subtract \(p_*(0)\) in each term and use \eqref{eq:22}. Including truncation, the per-scale bound is
+\[
+ C\left(K^{-1}+K^{-1/2}+K^{-3/8}
+            + N^{-1/2} K^{21/40}+\sqrt K e^{-c_3\ell}\right). \tag{23}\label{eq:23}
+\]
+The inverse powers of \(K\) sum geometrically to \(O(\delta^{3/8})\). Since \(K\le N^{9/10}\), the rounding term sums to \(O(N^{-11/400})\). The exponential terms vanish as well. This proves \eqref{eq:20}. The high-order interpolation in this argument is used solely to control the single integer of rounding in \eqref{eq:21}.
+
+\section{Identification of the weak current}\label{sec:8}
+
+Fix small \(\delta>0\) and take the largest dyadic \(\ell\le\delta N\).
+On a further subsequence \(\ell/N\to d_*\in[\delta/2,\delta]\).
+For fixed \(\tau\) the finitely many relevant endpoints converge in moving coordinates to the partition \(\mathcal I_{d_*}\) by intervals \((k d_*,(k+1)d_*]\).
+The normalized sums on these intervals are height increments.
+Undoing conditioning, using \eqref{eq:17} and joint convergence, the contribution of \(B_\ell\) to \eqref{eq:16} for index \(j\) tends to
+\[
+ -E_\mu\left[F P_j\sum_{I\in\mathcal I_{d_*}}\bar a_I
+            \left(\frac{w(\mathbf1_I)^2}{|I|}-1\right)\right],
+ \quad a=f_j',\qquad \bar a_I=|I|^{-1}\int_I a . \tag{24}\label{eq:24}
+\]
+Here \(2j''(\rho)\chi/(2\lambda\chi)=-1\). Uniform integrability, also sufficient to integrate in \(\tau\), follows from \eqref{eq:17}, the fixed finite number of blocks at fixed \(\delta\), and polynomial moment bounds of individual slope tests. The sum of errors in \eqref{eq:16} from using this block size tends to zero in the iterated limit by \eqref{eq:20}.
+
+We justify replacing \eqref{eq:24} by the mollified expression in \eqref{eq:5}. The following Gaussian estimate controls the effect of changing the regularization in this pairing. For a symmetric Hilbert--Schmidt kernel \(K_0\) supported in \(J\times J\), \(J\) a fixed bounded interval, let \(I_2(K_0)\) denote its second Wiener integral, so \(I_2(g\otimes g)=w(g)^2-\|g\|_2^2\). For \(W_0=F P_j\) we have
+\[
+ |E_\mu[W_0 I_2(K_0)]|
+ \le C\left\|\sup_{x\in J}
+       |w(K_0\mathbf1_{J\cap(-\infty,x]})|\right\|_2 . \tag{25}\label{eq:25}
+\]
+Enlarge \(J\) to contain the cylinder tests.
+Section~\ref{sec:5} gives the shift bound for \(F\) by the sup norm of the primitive for arbitrary smooth compactly supported slope shifts, allowing a nonzero integral.
+It extends to \(g\in L^2(J)\) by approximation, since primitives converge uniformly and translation of a bounded Gaussian functional is continuous in probability in the Cameron--Martin norm.
+The latter follows by cylinder approximation and the \(L^2\) bound on shift likelihoods.
+
+First work in a finite-dimensional subspace of \(L^2(J)\) containing the cylinder tests and the range of a finite-rank \(K_0\).
+Conditional expectation of \(F\) onto these coordinates preserves the shift bound in the subspace, by independence of the orthogonal complement.
+It has a Lipschitz representative, for instance by Euclidean mollification of the translation inequalities and passage to Lebesgue points.
+Hence the derivative of the projected \(W_0\) in direction \(g\) is bounded, simultaneously in all directions at almost every point, by
+\[
+ C(1+\textstyle\sum_i |w(f_i)|^{d_0})\,
+       \left\|\int_{-\infty}^{\,\cdot} g(y)dy\right\|_\infty
+\]
+for a fixed integer \(d_0\).
+The polynomial part uses integration by parts against the smooth \(f_i\).
+In standard Gaussian coordinates \(X\), integrate once by parts against \(X^\top K_0 X-\operatorname{tr}K_0\).
+The result is the expectation of this derivative in direction \(K_0 X\).
+Cauchy--Schwarz proves \eqref{eq:25}.
+Finite-rank projection converges in Hilbert--Schmidt norm, which controls convergence of the left side by Wiener isometry and of the right side by \(\|\int^x g\|_\infty\le |J|^{1/2}\|g\|_2\) applied to the kernel difference acting on white noise.
+
+Let \(\Pi_d\) be interval averaging on \(\mathcal I_d\), \(J_\epsilon\) convolution by \(\varphi_{\epsilon,0}\), and \(\mathsf M_a\) multiplication by \(a\). The quadratic expressions in \eqref{eq:24} and \eqref{eq:5}, with traces subtracted, are respectively the second integrals of
+\(\Pi_d \mathsf M_a\Pi_d\) and \(J_\epsilon \mathsf M_a J_\epsilon\).
+The mollified trace is \(\|\varphi_{\epsilon,0}\|_2^2\int a=0\).
+Both operators are uniformly bounded on \(L^2\), are supported in a common compact square for \(d,\epsilon\le1\), and converge strongly to \(\mathsf M_a\).
+For their difference the Gaussian process on the right of \eqref{eq:25} thus tends pointwise in \(L^2\) to zero.
+Its increments have \(L^p\) norm bounded by \(C_p |x-y|^{1/2}\) for every finite \(p\).
+By summing neighboring dyadic increments with \(p>2\), the supremum tends to zero in \(L^2\).
+The same comparison between two mollifiers tending to zero proves existence of the weak limit.
+Thus the comparison is uniform as \(d,\epsilon\downarrow0\), regardless of relative rates.
+
+In particular, if \(J_*\) denotes the right side of \eqref{eq:5}, the difference between its left side and \(J_*\) is bounded by \(C\delta^{3/8}\) plus the supremum, over \(d\in[\delta/2,\delta]\), of the difference between the sum in \eqref{eq:24} at mesh \(d\) and \(J_*\).
+The left side of \eqref{eq:5} is already fixed along the original convergent subsequence, so extracting the mesh subsequence for each \(\delta\) is harmless.
+Letting \(\delta\) tend to zero proves \eqref{eq:5}.
+
+\section{A direct test against positive viscosity}\label{sec:9}
+
+This section proves the selection step needed here.
+We follow the method of Gräfner, Gubinelli and Perkowski in \cite[\S\S~4--5 and Appendix A]{GGP}.
+To avoid assuming any inviscid generator or uniqueness statement, we work on finite time intervals.
+We derive the viscous test estimates, prove the extension of \eqref{eq:5} to those tests, bound the error by conditioning on a short Brownian interval and pass directly to the landscape.
+The only stochastic PDE inputs are the \emph{positive} viscosity energy solution results of \cite{GP} and the heat kernel representation and scaling limit in \cite{Wu}.
+We give details of the Gaussian estimates since a formal skew-symmetry argument with two rough functions would fail.
+
+\subsection{Gaussian notation and the two parts of the current}
+
+Use real white noise \(w\) on the line. On the homogeneous chaos \(I_k(f_k)\) with symmetric kernel the norm squared is \(k!\|f_k\|_2^2\). Write \(\mathcal N=k\), \(L_0=\sum_{i=1}^k\partial_i^2\) there and put
+\[
+ \|Z\|_{s,b}=\|(1+\mathcal N)^b(1-L_0)^{s/2}Z\|_2,\qquad
+ \mathcal H^s_b=\{Z:\|Z\|_{s,b}<\infty\}
+\]
+with completion for negative orders. Write \(\|Z\|_{s,0}=\|Z\|_{[s]}\). Polynomial cylinders with smooth compact spatial tests are dense by chaos truncation, smooth approximation and tensor products. In particular
+\[
+ \langle A,-L_0 Z\rangle=E\int \partial_x D_x A\,\partial_xD_x Z\,dx
+\]
+as a form on \(\mathcal H^1_0\), by the isometry and symmetry of the kernels.
+Here \(D_x\) is the Gaussian gradient in the spatial variable, \(D_g=\int g(x)D_x\,dx\) on cylinders.
+On the form domain the composite \(\partial_xD_x\) is defined by closure of this isometry.
+Its use requires only the composite to be square integrable.
+In particular testing its negative against a smooth compact \(a\) gives the weak Gaussian derivative along \(a^\prime\) by polynomial approximation and Gaussian integration by parts.
+On cylinders \(\delta_g=w(g)-D_g\) is the creation operator, adjoint to \(D_g\).
+
+For a polynomial cylinder \(Z\) set
+\[
+ G_e Z=-\int (w(j_x)^2-\|j_x\|_2^2)\,\partial_x D_x Z\,dx,
+ \qquad j_x=\varphi_{e,x}.
+\]
+The constant integrates to zero. Commuting derivatives past creations expands this into
+\[
+ -\int(\delta_{j_x}^2+2\delta_{j_x}D_{j_x}+D_{j_x}^2)\partial_xD_xZ\,dx .
+\]
+As \(e\to0\) the last term goes to zero in \(L^2\), the integral of one third of the diagonal derivative of the symmetric third gradient. The middle one tends in \(L^2\) to
+\(G^- Z=-\delta(x\mapsto \frac d{dx}D^2_{x,x}Z)\),
+where \(\delta\) acts on vector fields by linearity. These assertions follow by taking the limit in each of finitely many smooth tensor products. The first term has distributional limit \(G^+Z\), whose pairing with another polynomial \(A\) is
+\[
+ -\int E[D^2_{x,x} A\,\partial_x D_x Z]dx=-\langle G^- A,Z\rangle .
+\]
+Thus \(G=G^++G^-\) is skew on these tests. The plus term raises chaos order by one, the minus term lowers it by one.
+
+We use the following two estimates for successive chaoses \(Z_k,A_{k+1}\) for \(k\ge1\).
+\[
+ \begin{aligned}
+ |\langle A_{k+1},G^+Z_k\rangle|
+ &\le C k\|A_{k+1}\|_{[1]}\|Z_k\|_{[1/2]},\\
+ |\langle A_{k+1},G^+Z_k\rangle|
+ &\le C (1+k)^{3/2}\|A_{k+1}\|_{[3/4]}\|Z_k\|_{[3/4]} .
+ \end{aligned}\tag{C1}\label{eq:C1}
+\]
+To verify them let \(a,f\) be the Fourier kernels normalized with square roots of factorials, and use angular frequencies. The integral to bound, up to absolute constants, is
+\[
+ k\sqrt{k+1}\int |a(p,q,\xi)|\, |p+q|\,|f(p+q,\xi)|\,dp\,dq\,d\xi .
+\]
+Indeed the two derivatives on the higher chaos and the single derivative on the lower give the factor shown after contracting the remaining \(k-1\) coordinates.
+For the first bound put the weight \(p^2+q^2\) on \(|a|^2\) in Cauchy--Schwarz.
+Symmetry gains \(2/(k+1)\) in that squared norm, and \(\int s^2/(p^2+(s-p)^2)\,dp=C|s|\).
+For the second use weight \((1+p^2+q^2)^{3/4}\) and \(\int (1+p^2+(s-p)^2)^{-3/4}dp\le C(1+s^2)^{-1/4}\).
+The mollified creation term has extra bounded Fourier factors tending to one.
+For fixed polynomial input it converges in \(\mathcal H^{-1}_0\) by the same integrable bound and dominated convergence.
+In particular the second estimate and its transpose give
+\[
+ \|G Z\|_{-3/4,b}\le C_b\|Z\|_{3/4,b+2}. \tag{C2}\label{eq:C2}
+\]
+
+\subsection{Regularity of a time-integrated viscous test}
+
+Let \(P^\nu_r\) be the stationary transition operators of
+\[
+ du=(\nu\partial_{xx}u+\partial_x u^2)\,dr+\sqrt{2\nu}\,\partial_x dW_r,\qquad \nu>0.
+\]
+By \cite[Definitions 2.1, 2.3 and Theorem 2.4]{GP} the stationary energy solution has white-noise marginals, is the slope of \(h=\nu\log Z\) with
+\(\partial_r Z=\nu\partial_{xx}Z+\sqrt{2/\nu}\,Z\xi,\ Z_0=\exp(B/\nu)\),
+and the reversed solution has the opposite sign of the nonlinear drift. An additive initial constant in the primitive cancels on taking the slope. The heat equation flow, with fresh driving noise on each interval, is Markov modulo that constant. All the following estimates at fixed \(\nu\) may depend on \(\nu\).
+
+For a bounded smooth cylinder \(\Phi\) of Section~\ref{sec:3} put \(U_r=P^\nu_r\Phi\), \(V_h=\int_0^h U_r\,dr\). We need
+\[
+ U\in L^2([0,h],\mathcal H^1_b)\quad(b\ge0),\qquad
+ U_h-\Phi=\nu L_0V_h+GV_h,\qquad V_h\in\mathcal H^{5/4}_b\quad(b\ge0). \tag{C3}\label{eq:C3}
+\]
+We supply the energy argument, following the weighted chaos method of \cite{GP20}. First, for a time-dependent finite smooth polynomial \(Z_r\), stationarity gives
+\[
+ \int_0^h\langle U_r,Z_r\rangle dr
+ =E\left[\Phi(u_h)\int_0^h Z_{h-s}(u_s)ds\right].
+\]
+By \cite[Proposition 3.2]{GP} this is bounded by \(C_{\nu,h}\|\Phi\|_2\|Z\|_{L^2_r\mathcal H^{-1}_0}\). Indeed, write \(Z=(1-L_0)A\), bound the part \(A\) by stationarity and use the time-dependent forward--backward Itô estimate for \(L_0 A\), at cost \(C_\nu(\int\|(-L_0)^{1/2}A\|_2^2)^{1/2}\) in \(L^2\). Resolvent approximation by smooth tensor kernels in the graph norm justifies this use. Duality gives the assertion for \(b=0\).
+
+For polynomial cylinders \(Z\) the reversed energy equation gives
+\[
+ \langle U_h-\Phi,Z\rangle=\int_0^h\langle U_r,(\nu L_0-G)Z\rangle\,dr . \tag{C4}\label{eq:C4}
+\]
+In detail, apply the chain rule to the reversed process and multiply by \(\Phi\) at its starting time.
+The martingale term has zero expectation.
+The integrated Wick-square drift against a smooth test is the limit in \(L^p(C^\alpha)\), \(\alpha<3/4\), of the corresponding smooth squares, by \cite[Corollary 3.17]{GP} after time rescaling.
+The tested process itself is \(C^\gamma\), \(\gamma<1/2\), with all finite moments by its Brownian part, the linear drift and that same bound.
+Take \(\alpha+\gamma>1\).
+The nonlinear part of the chain rule is then a Young integral and is obtained by replacing just its integrator by the smooth integral.
+Equivalently use Itô's formula with that integrator first and pass to the limit, keeping the same Brownian part.
+Polynomial derivatives cause no loss by the moment bounds.
+For the resulting ordinary integrals use stationarity to pair \(U_r\) with \(G_e Z\), and pass by the \(\mathcal H^{-1}_0\) convergence above.
+Reversal accounts for the minus in \eqref{eq:C4}.
+
+Here are the details of the number weights. The projection of \eqref{eq:C4} to each chaos has time derivative in \(L^2_r\mathcal H^{-1}_0\) by \eqref{eq:C1}, so the Hilbert space energy identity applies there (or smooth in time first). The endpoint representatives agree by weak continuity, from stationarity and continuity of tested paths. Weight the energy by \(w_k^2=\min(1+k,M)^{2b}\). On summation the successive nonlinear terms cancel except for
+\[
+ (w_{k+1}^2-w_k^2)\langle U_{k+1},G^+U_k\rangle .
+\]
+For a finite upper cutoff \(K>M\) the extra boundary term integrated in time is bounded by \(C M^{2b} K\int_0^h (\|U_K\|_{[1]}^2+\|U_{K+1}\|_{[1]}^2)dr\), tending to zero on a subsequence by summability and divergence of the harmonic series.
+This also works on each shorter interval with the same subsequence.
+The weight difference is bounded by \(C_b w_kw_{k+1}/k\) for \(k\ge1\), and the zero chaos does not interact.
+The first bound in \eqref{eq:C1} therefore bounds the sum by
+\[
+ C_b\|wU\|_{[1]}\|wU\|_{[1/2]}
+ \le (\nu/2)\|wU\|_{[1]}^2+C_{b,\nu}\|wU\|_2^2.
+\]
+The linear part contributes \(-\nu\|wU\|_{[1]}^2+\nu\|wU\|_2^2\).
+Gronwall and then \(M\to\infty\) give the first assertion of \eqref{eq:C3}, since all Gaussian derivative orders of \(\Phi\) are square integrable and hence \(\|(1+\mathcal N)^b\Phi\|_2<\infty\) by the chaos isometry.
+Skew duality in \eqref{eq:C4} proves the equality in \eqref{eq:C3}.
+Finally \eqref{eq:C2} gives \(G V_h\in\mathcal H^{-3/4}_b\), and \(U_h\) has all number weights by the same energy identity.
+Solving for \((1-L_0)V_h\) gives the last assertion.
+
+\subsection{Extending the weak pairing}
+
+For any bounded \(A\) satisfying \eqref{eq:6} with constant \(L_A\), there is a random signed measure \(m_A\) with \(\|m_A\|_{\rm TV}\le L_A\) almost surely and \(D_{a'}A=m_A(a)\) for smooth compact \(a\). Indeed the fiber argument in Section~\ref{sec:5} gives the norm bound and Gaussian integration by parts
+\[
+ E[Z D_{a'} A]= E[A\,\delta_{a'} Z]
+\]
+for polynomial cylinders.
+This proves simultaneous linearity on a countable rational test space dense in the smooth compact test topology, taken separately on each integer box.
+Uniform extension and the representation theorem on \(C_0(\mathbb R)\) give the measure, and approximation in the displayed identity identifies each further smooth test.
+The same construction gives the positive measure \(M\) in \eqref{eq:7}, using \(L\) and the atom \(D_0\delta_0\) from Section~5.
+In particular \(|m_F|\le M\) and \(M(\mathbb R)\le D_0\).
+All measures are weakly measurable by this construction.
+
+We claim that on polynomials the form
+\[
+ \mathcal B(A,Z)=\lim_{e\downarrow0}\langle A,G_e Z\rangle
+\]
+extends continuously with
+\[
+ |\mathcal B(A,Z)|\le C(\|A\|_2+L_A)\|Z\|_{5/4,3}. \tag{C5}\label{eq:C5}
+\]
+It is continuous in \(A\) under \(L^2\) convergence with bounded shift constants, at each such fixed \(Z\). The lowering term has a short proof. Integrating the creation in \(G^-\) by parts pairs \(-m_A\) with the random test \(x\mapsto D^2_{x,x}Z\), a finite sum of deterministic test functions times polynomials. Its expected absolute value is bounded by
+\[
+ L_A\big(E\sup_{x,y}|D^2_{x,y}Z|^2\big)^{1/2}\le C L_A\|Z\|_{5/4,1},
+\]
+by the two-dimensional Sobolev embedding at order \(5/4>1\) and the kernel isometry (two derivatives cost \(k(k-1)\) in squared norm).
+
+For the raising term first suppose the chaos orders of \(Z\) lie in \([m,2m)\), \(m\) a positive power of two including 1. For \(e\le e'\le2e\le2\) put \(d_x=\varphi_{e,x}-\varphi_{e',x}\), \(l_x=\varphi_{e,x}+\varphi_{e',x}\). The difference of the creation squares is \(\delta_{d_x}\delta_{l_x}\), so the absolute change in the pairing is bounded by
+\[
+ \left|\int E[D_{d_x} A\ \delta_{l_x}\partial_x D_x Z]dx\right|.
+\]
+The primitive of \(d_x\) vanishes outside \([x-2e,x+2e]\) and has uniformly bounded sup norm. Convolution with \(m_A\) therefore gives \(\|D_{d_x} A\|_{L^{p'}(dx\,d\mu)}\le C L_A e^{1/p'}\). Take \(p=2(1+1/(4m))\) and \(p'=p/(p-1)\). The other factor has norm at most
+\[
+ \|\delta_{l_x}\partial_xD_x Z\|_{L^p(dx\,d\mu)}
+ \le C\sqrt{m/e}\,\|\partial_xD_x Z\|_{L^p_x L^2_\mu}
+ \le C\sqrt{m/e}\,\|Z\|_{[5/4]} .
+\]
+Indeed creation on these chaoses costs at most \(\sqrt{2m}\|l_x\|_2\) in Gaussian \(L^2\), and Gaussian hypercontractivity on degrees at most \(2m\) costs \((p-1)^m\le\exp(1/2)\). The spatial Sobolev embedding at order \(1/4\) is uniform over this range of \(p\), and \(\sum_i k_i^2(1+k_i^2)^{1/4}\le(1+\sum_i k_i^2)^{5/4}\) for the Fourier variables.
+
+The identity \(1/p'-1/2=1/(8m+2)\) bounds the sum of the dyadic differences by \(C m^{3/2}L_A\|Z\|_{[5/4]}\).
+At scale 1 the smoothed raising term is in \(L^2\) with norm at most \(C m^{3/2}\|Z\|_{[1]}\) by the Fourier formula above, now using the bounded integral \(\sup_s\int|\widehat\varphi(p)\widehat\varphi(s-p)|^2dp\).
+This proves the limit and the bound on each band, also for non-dyadic regularization by the two-scale estimate.
+Sum over bands by Cauchy--Schwarz to get \eqref{eq:C5}.
+For each polynomial the convergence of the raising terms in the pairing is uniform over bounded shift and \(L^2\) constants, and the other terms converge in \(L^2\).
+Density gives the stated continuity.
+If \(A\in\mathcal H^1_0\) as well, the extended pairing agrees with \(\langle A,GZ\rangle\) by \eqref{eq:C2}, the polynomial convergence and density.
+We have therefore proved from \eqref{eq:5} that
+\[
+ \mathcal B(F,V_h)=\langle F_t-F_s,V_h\rangle . \tag{C6}\label{eq:C6}
+\]
+
+\subsection{Bounding the viscous term}
+
+We need a bound on the derivative of the viscous transition that decreases when the exterior height increases. The stochastic heat kernel gives such a bound. With \(B'=w\), let \(K_r(w,dy)\) dominate the height derivative of \(U_r=P_r^\nu\Phi\). To construct it put
+\[
+ \begin{aligned}
+ b(x)&=\sum_j\|\partial_j\Phi_{\rm cyl}\|_\infty |f_j'(x)|,\\
+ \pi_{r,x}(dy)&=
+ \frac{Z^\nu(0,y;r,x)e^{B(y)/\nu}\,dy}{\int Z^\nu(0,z;r,x)e^{B(z)/\nu}\,dz},\\
+ K_r(w,dy)&=\int b(x)E_\xi[\pi_{r,x}(dy)]\,dx .
+ \end{aligned}
+\]
+Here \(\Phi_{\rm cyl}\) is the smooth function of the linear tests defining \(\Phi\), and \(Z^\nu\) is the positive fundamental solution of the multiplicative heat equation in Section~9.2.
+The heat kernel representation and simultaneous spatial translation invariance are as in \cite[\S~1]{Wu}, by deterministic rescaling.
+Differentiating the logarithm along any bounded compact smooth height shift \(a\) gives \(\pi_{r,x}(a)-a(0)\) when the primitive is pinned.
+In slope tests the constant integrates to zero.
+The difference quotients are bounded by height contraction, so integration against \(b\) and conditional expectation prove \(|m_{U_r}|\le K_r\).
+The measure has an ordinary density in \(y\) for \(r>0\).
+At almost every \(r\), \eqref{eq:C3} identifies \(m_{U_r}=-\partial_yD_y U_r\,dy\).
+
+The mass of \(K_r\) is \(\|b\|_1\).
+Translation invariance of the annealed displacement \(y-x\) under \(\pi_{r,x}\) gives its mean density \(k_r(y)\le\|b\|_\infty\), with integral \(\|b\|_1\).
+Under adding height \(a\), its probability kernel is reweighted by \(e^{a/\nu}\) and renormalized.
+Thus the density at \(y\) decreases under a nonnegative exterior height addition vanishing at \(y\), and a general bounded change multiplies it by at most \(e^{\operatorname{osc}(a)/\nu}\).
+The density formulas can be used for almost every \((w,y)\) throughout.
+
+Regularize only the other argument. With \(J_e\) the convolution of Section~\ref{sec:8} let
+\[
+ R_e A(w)=E_{\widetilde w} A\big(J_e w+(1-J_e^2)^{1/2}\widetilde w\big)
+\]
+for independent white noise \(\widetilde w\), interpreting operators by duality. This preserves \(\mu\), is positive and acts by \(J_e^{\otimes k}\) in chaos \(k\), as follows by applying it to Wick exponentials. It converges strongly to the identity in \(L^2\), preserves the shift bound \eqref{eq:6} by positivity and unit mass of the convolution, and maps \(L^2\) to \(\mathcal H^1_0\). For the latter assertion use
+\(s^2|\widehat\varphi(s)|^2\le C(1-|\widehat\varphi(s)|^2)\), by the positive variance at zero, strict inequality off zero and rapid decay. Multiply by all remaining squared multipliers and sum over coordinates. The sum of the products with one failure and all other successes is at most one. This bounds the differentiated squared multiplier by \(C e^{-2}\), with \(e\) here the mollifier radius.
+
+By differentiating along height shifts in the expectation defining \(R_e\) (equivalently using the bounded difference quotients in \(L^2\)),
+\[
+ |\partial_yD_y R_e F|\le X_e(w,y):= R_e\big(M(\varphi_{e,y})\big)(w),
+ \qquad 0\le X_e\le C D_0/e,\qquad \int E X_e\,dy\le D_0 . \tag{C7}\label{eq:C7}
+\]
+Indeed \(m_{R_e F}(a)=R_e[m_F(J_e a)]\), which gives the density after Fubini. By \eqref{eq:7} and translation of the Gaussian argument in \(R_e\), \(X_e(w,y)\) is increasing under nonnegative smooth height additions supported outside \(I=[y-2e,y+2e]\). The sign follows by translating \eqref{eq:7} by \(+b_0'\). In contrast, \(K_r(w,y)\), denoting the density, is decreasing under the same additions.
+
+We next prove a conditional covariance inequality.
+With white noise on \(I\) fixed, use the independent increments of the primitive pointing outwards along either exterior ray.
+Increasing one of these increments in a step-function coordinate raises the height by a ramp on that subinterval and a constant farther out, modulo a global constant.
+Its slope is a signed indicator (negative on the left).
+It is the \(L^2\) limit of derivatives of nonnegative smooth compact exterior bumps by tapering the distant constant over an arbitrarily long interval.
+Thus the two shift orders persist for these coordinates by continuity of Gaussian translation in probability.
+Intervals touching a boundary can first be shortened.
+
+Project onto finitely many such disjoint normalized coordinates of a refining partition, conditional on the interior.
+The conditional means of \(X_e\) and of the bounded truncation \(K_r\wedge l\) have opposite coordinate monotonicities.
+To see this on representatives, take the countable rational shifts first, average over the orthogonal complement and smooth in the finite coordinates.
+Gaussian and Lebesgue null sets agree there.
+Independent coordinates give nonpositive covariance by the one-variable independent-copy formula and induction.
+Exhausting the exterior by refining partitions and using martingale convergence, then increasing \(l\), yields
+\[
+ E[X_e K_r\mid w|_I]\le E[X_e\mid w|_I]E[K_r\mid w|_I].
+\]
+
+For fixed interior primitive with oscillation \(O_I\), set the interior noise to zero for comparison, keeping the exterior increments. The height change has global oscillation \(O_I\). The heat kernel formula sandwiches the conditional mean of \(K_r\) between \(e^{\pm O_I/\nu}\) times the mean with zero interior. This comparison is valid directly on continuous primitives, including the flattened one, by bounded reweighting. Averaging the lower bound gives
+\[
+ E[K_r\mid w|_I]\le k_r(y)\,D_e,\qquad
+ D_e=\frac{\exp(O_I/\nu)}{E\exp(-O_I/\nu)},\qquad
+ \|D_e-1\|_4\le C_\nu\sqrt e
+\]
+by Brownian scaling and the reflection bound. Combining with \eqref{eq:C7} and Hölder, first in probability and then in space, gives
+\[
+ \begin{aligned}
+ \int E[X_e K_r]dy
+ &\le \|b\|_\infty D_0+
+ C_\nu\sqrt e\,\|k_r\|_4\,\|X_e\|_{L^{4/3}(dy\,d\mu)}\\
+ &\le \|b\|_\infty D_0+C_{\nu,b,D_0}e^{1/4}.
+ \end{aligned}\tag{C8}\label{eq:C8}
+\]
+All bounds are uniform in \(r>0\). Only the first term survives at fixed viscosity.
+
+\subsection{Selection by a rectangle identity}
+
+Pair \eqref{eq:C3} with \(R_e F\). The nonlinear term is \(\mathcal B(R_e F,V_h)\), tending to \eqref{eq:C6} by \eqref{eq:C5}. The magnitude of the linear term is at most \(\nu\int_0^h\int E[X_eK_r]dy\,dr\), by the form identity, \eqref{eq:C3} and \eqref{eq:C7}. Hence \eqref{eq:C8} proves
+\[
+ \left|\langle F,P^\nu_h\Phi-\Phi\rangle-
+ \left\langle F_t-F_s,\int_0^h P^\nu_r\Phi\,dr\right\rangle\right|
+ \le \nu h D_0\|b\|_\infty . \tag{C9}\label{eq:C9}
+\]
+The bound does not require any regularity of \(F\) in the domain of \(L_0\).
+
+Let \(P_h\) be the transition operator on slopes given by \eqref{eq:8}. For clarity, in \eqref{eq:8} \(\mathfrak h_t=\mathcal H(\sqrt2 B)(t,\cdot)\), with fresh independent landscape increments on successive intervals. The heat equation scaling in \cite[(1.1), (1.8), (1.12), Theorem 1.8]{Wu} gives
+\(P^\nu_h\Phi\to P_h\Phi\) in \(L^2(\mu)\) for every \(h>0\).
+In fact the viscous height is \(\nu H(2h/\nu^3,x/\nu^2)\) in Wu's unit-noise convention with initial height \(H(0,y)=B(\nu^2 y)/\nu\).
+Set Wu's large parameter equal to \(1/(\sqrt2\,\nu^3)\).
+Its spatial factor is \(\nu^{-2}\), its height multiplier \(\sqrt2\,\nu\) and its time argument \(2\sqrt2\,h\).
+Take fixed input \(\sqrt2 B\) conditionally on almost every Brownian path, continuous of at most linear growth.
+The space-independent centering is killed by differentiation and compact smooth slope tests are continuous under local uniform height convergence.
+Bounded convergence proves the claim.
+This argument gives invariance of \(\mu\) for \(P_h\) directly.
+Metric composition and independent increments give the semigroup on slopes because additive constants commute with the evolution.
+Continuity of \eqref{eq:8} at zero on compacts follows from the parabolic bound recalled below, so these are strongly continuous contractions by cylinder density.
+
+Fix the earlier product and let \(s_*\) be its last time. Put \(D(t,h)=\langle F_t,P_h\Phi\rangle\), \(t\ge s_*, h\ge0\). The curve \(F_t\) is weakly continuous by path continuity tested first with bounded cylinders and then by density and uniform boundedness. Thus \(D\) is jointly continuous. Sending \(\nu\to0\) in \eqref{eq:C9} gives
+\[
+ \int_s^t [D(a,h)-D(a,0)]da=\int_0^h[D(t,r)-D(s,r)]dr .
+\]
+By subtraction this holds for every rectangle. It gives \(\partial_h D=\partial_t D\) in distributions, so \(D\) is constant along segments with \(t+h\) fixed, by interior smoothing and continuity to the boundary. In particular
+\[
+ E[\Psi\Phi(u_t)]=E[\Psi(P_{t-s}\Phi)(u_s)].
+\]
+Cylinder products determine the past by a monotone class argument. Starting from white noise this identifies the entire slope process with the derivative of \eqref{eq:8}. No Markov assumption about a weak limit was made.
+
+\section{Recovering the vertical coordinate}\label{sec:10}
+
+For each fixed \(\tau>0\), \eqref{eq:1} with \(m=2\) and \eqref{eq:2} imply
+\[
+ E\left|\frac1R\int_0^R (Y_\tau(x)-Y_0(x))\,dx\right|^2
+ \le C_\tau/R,\qquad R\ge1. \tag{26}\label{eq:26}
+\]
+Indeed, in microscopic coordinates use the \(X_i\) at \(a=T\tau\), averaged over \(m_R=\lfloor RN\rfloor\) consecutive cuts.
+The sum of their covariances over all integer offsets is \(\chi E|Q-k|^2\), since \(\sum_{d\in\mathbb Z}(j-|d|)_+=j^2\) for integer \(j\ge0\).
+After scaling the average has variance at most \(\chi E|Q-k|^2/(A^2m_R)\le C_\tau/R\).
+Replacing the characteristic displacement by its floor and using step values in each spatial cell costs \(O(A^{-1})\) in \(L^2\) by the product slopes.
+The partial boundary cell has vanishing cost for fixed \(R\) by the second-moment bound.
+Section~\ref{sec:2} removes time interpolation, and convergence on compact rectangles proves \eqref{eq:26}.
+
+For \(Y^\star\), its increment \(Y^\star_\tau(x)-Y^\star_0(x)\) is spatially stationary by translation of Brownian increments and the independent landscape.
+The increment has finite second moment by the landscape parabolic estimate \cite[Proposition 10.6]{DOV} and Brownian tails.
+In detail, on dyadic boxes of size \(2^l\), the random coefficients of that estimate can be bounded simultaneously by \(C(1+l)^2\) with \(C\) having moments of all orders, by the stated tail bound and a union bound.
+Brownian absolute values on the same intervals are bounded by \(C'(1+|y|)\) with such a coefficient, by reflection and summation.
+At fixed positive time the negative quadratic in the variational formula dominates both terms with a supremum bounded by a polynomial in the coefficients.
+Evaluation at \(y=0\) gives the lower bound at the origin.
+The same estimates give continuity at time zero on compacts by localization near \(y=x\) and Brownian continuity.
+
+Here is a way to avoid any landscape mixing input.
+For an interval \([s,t]\) form the spatial average over \([0,R]\) of \(Y^\star_t-Y^\star_s\).
+It converges in \(L^2\) to a variable \(Z_{s,t}\) measurable with respect to the landscape on \emph{that interval alone}.
+Indeed the increment is an equivariant square-integrable function of two independent inputs, the Brownian increments at time \(s\) (by Section~\ref{sec:9}) and the landscape slab.
+The mean ergodic theorem gives convergence.
+To see the measurability assertion, approximate by sums of products of bounded functions of the two inputs.
+For a centered Brownian factor the squared norm of the average tends to zero, by bounding the double integral by the average of the absolute Brownian covariance times the squared bound of the other factor.
+This covariance tends to zero at large distance by independence for local increments and then approximation.
+With constant Brownian factor the average is slab-measurable, proving the assertion by closure.
+One can equally apply the discrete mean ergodic theorem to integrals over unit cells and discard the fractional cell in \(L^2\).
+
+Consequently \(Z_{0,2t}=Z_{0,t}+Z_{t,2t}\) is a sum of independent identically distributed variables. By Brownian and landscape scaling \(Z_{0,2t}\) has the law of \(2^{1/3}Z_{0,t}\), since rescaling the averaging length by a fixed factor does not affect its limit. Comparing first moments and then variances forces both to be zero. This proves the required vanishing of the continuum averages.
+
+In either law, the field at time zero is pinned at the origin. The slope path determines \(Y_\tau(x)-Y_\tau(0)\) by taking a continuous primitive, and similarly at zero. Consequently \(Y_\tau(0)\) is the \(L^2\) limit as \(R\to\infty\) of
+\[
+ \frac1R\int_0^R [Y_0(x)-Y_0(0)-Y_\tau(x)+Y_\tau(0)]\,dx .
+\]
+These are the same measurable functions of the slope path in both laws. For instance one may first smooth the slopes and integrate, then pass to the continuous primitives. This identifies all finite collections of pins jointly with the slopes. Continuity identifies the full field law. Every subsequential limit equals \eqref{eq:8}, and undoing the units in Section~\ref{sec:1} proves the stationary case. \hfill\(\square\)
+
+\section{From equilibrium to continuous initial profiles}\label{sec:11}
+
+We return to the units \(N=bn^{2/3},\ a_n=cn^{1/3}\) of Theorem~\ref{thm:main}. We first give a probability bound that makes cuts of the initial data useful even when the number of observation points grows.
+
+\subsection{An estimate for cutting a profile}
+
+In the coupling of Section~\ref{sec:4} an error of at least \(u\) requires \(I\ge u^2\), since the two reference counts are both at least \(u\). If \(q<q'<1\),
+\[
+ E_q (q'/q)^I=Z_{a_1,b_2}(q')/Z_{a_1,b_2}(q)
+ \le\prod_{j\ge1}(1-(q')^j)^{-1}.
+\]
+Thus the probability at each cut and time is at most \(C\exp(-c_1 u^2)\) for \(u>0\). This argument uses the fixed-time law. All simultaneous uses below take a union bound over finitely many evaluations.
+
+For a consecutive interval \(I\) of sites, define \(H^I(i)=\sup\{H(k):k\in I,k\le i\}\), with empty supremum \(-\infty\).
+This retains the heights on \(I\), is missing to their left and constant beyond a finite right endpoint.
+We use the same bounded clocks at all finite cuts, accept every mark at the first finite cut, and leave the missing part fixed.
+Order is preserved.
+For a partition into \(m\) successive intervals, the maximum of the first \(l\) restrictions and the next restriction have the crossing in \eqref{eq:9} at their common boundary.
+The same is true after clipping \emph{all} input heights to \([-K,K]\), replacing missing heights by \(-K\).
+Apply the preceding bound successively to the maxima of the original restrictions, with the same clocks, and add the errors.
+For each observation \((a,i)\), except on an event of probability at most \((m-1)C\exp(-c_1u^2)\),
+\[
+ \max_I (S_a H^I)(i)\ \le\ (S_a H)(i)\ \le\
+ \max_I (S_a H^I)(i)+(m-1)u . \tag{27}\label{eq:27}
+\]
+For the clipping limit, almost surely only finitely many sites and marks affect a fixed observation.
+Finite cuts eventually evolve identically, by induction over these marks, since a predecessor tending to \(-\infty\) gives limiting acceptance probability 1 and no mark has uniform coordinate 1.
+Missing cuts tend to \(-\infty\).
+This proves \eqref{eq:27}, with the extended order convention when all entries are missing.
+Random inputs and partitions measurable before the slab begins can be conditioned on.
+If a comparison profile dominates \(H\) on \(I\), it dominates \(H^I\) everywhere by monotonicity.
+This is why no hypothesis on how often two unrestricted profiles cross is required.
+
+For a fixed number of pieces and a polynomial number of lattice evaluations, \(u=\log(2+n)\) gives an error \(o(a_n)\) with probability tending to one.
+We compare first at integer times and integer cuts on a slightly enlarged rectangle.
+Such comparisons extend to linear interpolations against a \emph{single} comparator with the same additive error.
+When using a maximum we will first exclude the unwanted alternatives at every vertex.
+Actual times can also be bracketed by consecutive integer times at a fixed cut since heights decrease, with centering cost \(O(1/a_n)\) and moving-coordinate displacement \(O(1/N)\).
+
+\subsection{Exterior control}
+
+For fixed \(D>0\) use stationary slopes of density \(d=\rho+\theta a_n/N\) with \(\theta=\pm D\), pinned initially at \(-\lceil R a_n\rceil\). Write \(E^+,E^-\) for these profiles. Their future clocks can be the clocks of any independent input. In the original moving frame their scaled heights on each compact space-time rectangle in \([0,\infty)\times\mathbb R\) are
+\[
+ -R+O_{\mathbb P}(1) . \tag{28}\label{eq:28}
+\]
+Here \(D\) is fixed and the tightness bound is independent of \(R\). The deterministic terms after the pin are
+\(\theta x+n t[(d-\rho)v-j(d)+z]/a_n=\theta x+\theta^2 t/4+o(1)\).
+The change of frame is bounded since \(|j'(d)-v|n/N=O_D(1)\), so Section~\ref{sec:2} gives \eqref{eq:28} uniformly in large \(n\).
+
+For any prescribed \(C_1\), choose \(D>C_1+3\).
+With failure probability \(O(1/R)\) uniformly for large \(n\), the initial scaled \(E^+\) lies above \(C_1(1+|i|/N)\) for \(i>\lfloor RN\rfloor\), and \(E^-\) does so for \(i<-\lfloor RN\rfloor\).
+Indeed the mean gap grows at least as \(|i|/N\) for large \(R\).
+On each dyadic range \(2^j R N\le|i|\le 2^{j+1} R N\) the maximal inequality for centered sums gives failure probability at most \(C/(2^j R)\), since \(N/a_n^2\) is fixed.
+Constants can absorb endpoint rounding.
+No conditioning on a rare event is used for these two auxiliary inputs.
+
+\subsection{Conditioning on a compact interval}
+
+Let the deterministic initial profiles converge locally uniformly to a finite continuous \(f\), with the stated upper bound.
+Fix \(R\) and \(0<\varepsilon<1\).
+Take an independent stationary initial walk \(W\), vertically shifted by the nearest integer to \(a_n f(0)\).
+Condition its scaled initial heights to be within \(\varepsilon\) of \(f\) on the cuts \(|i|\le\lfloor RN\rfloor\).
+Use radii that are continuity points of the limiting supremum distribution.
+The limiting event has positive probability by Brownian full support on the compact interval with the given pin (also by approximating by a polygonal path and using Brownian bridges).
+By Sections~\ref{sec:1}--10 the conditional fields converge to \(\mathcal H(W_*)\), where \(W_*=f(0)+\sqrt2 B\) under the same restriction and the landscape stays independent.
+Grid testing gives the same event limit by local uniform convergence.
+We always take \(n\to\infty\) with this event fixed.
+
+Outside the interval, increments of \(W\) remain independent with the original laws.
+With probability \(1-O(1/R)\) its scaled initial data obey a fixed enlarged upper bound \(C_1(1+|i|/N)\) also on both tails.
+Apply the dyadic maximal inequality just used, now starting at the conditioned endpoint values, which are bounded above by \(C(1+R)+1\).
+The same holds for the limiting conditioned Brownian path.
+In particular, as \(R\to\infty\) and \(\varepsilon\downarrow0\), the conditional continuum fields converge to \(\mathcal H(f)\) uniformly in probability on each compact rectangle under common landscape coupling.
+Indeed \cite[Corollary 10.7]{DOV} bounds the corrected landscape by
+\[
+ C_{\mathcal L} t^{1/3}
+ \log^{4/3}\!\big(2(\|(y,0,x,t)\|+2)/t\big)
+ \log^{2/3}(\|(y,0,x,t)\|+2).
+\]
+On bounded \(x,t\), a common linear upper bound makes the contribution from \(|y|>R\) tend uniformly to \(-\infty\). On the compact observation window evaluation at \(y=x\) gives a common lower bound, also as \(t\downarrow0\). On the core the two suprema differ by at most \(\varepsilon\). These estimates also prove continuity at zero for continuous input by separating \(|x-y|\ge\delta\) and using uniform continuity on compact sets.
+
+Now run \(W,H,E^+,E^-\) with the same future clocks.
+Their input laws above are independent except for the deliberate deterministic choice of pins.
+Split each of \(H,W\) into its two tails and the core.
+On the core their heights differ by at most \(2\varepsilon a_n+1\) for large \(n\).
+On the tails the corresponding auxiliary profiles dominate both, outside the error events above.
+By \eqref{eq:27}, at all vertices of the enlarged observation rectangle, each evolved height is at most the maximum of the other plus \(2\varepsilon a_n+1\) and the two evolved auxiliaries, plus \(2\log(2+n)\).
+
+By \eqref{eq:28} and the conditional convergence just proved, with probability tending to one in the iterated limits the scaled auxiliaries are below \(-R/2\) and the scaled \(W\) stays above \(-R/3\).
+Thus \(W\) forces a lower bound on \(H\) and also bounds it above, with scaled error at most \(2\varepsilon+o(1)\).
+Linear interpolation preserves the conclusion.
+Taking \(n\to\infty\), then \(R\to\infty\) with continuity radii tending to zero proves convergence for continuous data, including time zero.
+The clocks of \(H\) retain their original law because the conditioning involves only the independent walk.
+
+\section{A lower bound from one initial cut}\label{sec:12}
+
+A narrow wedge cannot be approximated from below by finite continuous functions at time zero. We first let the process run for a short time. The following estimate supplies a whole interval on which we can then put a continuous lower comparison.
+
+\begin{lemma}[Propagation from a cut]\label{lem:cut}
+Suppose \(H_0(i_*)\ge h_*\) for a finite integer \(h_*\). With probability at least \(1-C/R-o_{L\to\infty}(1)\), for any fixed sufficiently large \(R\), the following two estimates hold.
+\[
+ \begin{array}{ll}
+ H_L(i)\ge h_*+\rho(i-i_*)-zL-C_*R^2 L^{1/3}
+       &(|i-i_*-v L|\le L^{2/3}),\\
+ H_u(i_*+\lceil vu\rceil)\ge h_*+\rho\lceil vu\rceil-zu-C_*R^2L^{1/3}
+       &(0\le u\le L).
+ \end{array} \tag{29}\label{eq:29}
+\]
+Constants depend only on the fixed rate and density. The bound is uniform in all other initial heights. The second conclusion will give continuity in the hypograph topology at zero.\end{lemma}
+
+\begin{proof}
+Translate so \(i_*=h_*=0\). Use excess heights \(H_u(i)-\rho i+zu\). Descend through times
+\[
+ t_j=2^{-j}L,\quad R_j=R+j,\quad c_j=\lfloor vt_j\rfloor,\qquad
+ I_j=\{i:|i-c_j|\le R_j t_j^{2/3}\}.
+\]
+One step takes a lower bound throughout \(I_{j+1}\) at time \(t_j/2\) to one throughout \(I_j\) at time \(t_j\), losing at most \(C R_j^2 t_j^{1/3}\). This is possible because \(2^{-2/3}>1/2\). We shift two characteristic speeds so the right and left halves of the new interval each look back inside the old one.
+
+Write \(t=t_j,\ S=R_j,\ p=c_{j+1}\). Make a step whenever \(t^{1/3}\ge K(S+1)\), where \(K\) is a sufficiently large fixed constant. On the slab run trial stationary walks \(W^\theta\), with initial height zero at \(p\) and density \(d=\rho+\theta t^{-1/3}\). Use common quantiles of the occupations for different densities and the same forward clocks as \(H\) on the slab. Define
+\[
+ Z^\theta_u(i)=(S_u W^\theta)(i)-\rho(i-p)+zu,\qquad
+ x=(i-p-vu)/t^{2/3},\qquad 0\le u\le t/2 .
+\]
+Here \(S_u\) uses clocks beginning at time \(t/2\). For \(|\theta|\le C_0 S\) the densities lie in a fixed interior interval, and
+\[
+ t^{-1/3}E Z^\theta_u(i)=\theta x+\frac{\lambda u}{2t}\theta^2
+                            +O(C_0^3 S^3 t^{-1/3}). \tag{30}\label{eq:30}
+\]
+This follows from the exact mean \( (d-\rho)(i-p)-(j(d)-z)u\). We will use a fixed finite number of values of \(\theta\).
+
+For any fixed small \(\kappa>0\), with failure probability at most \(C_\kappa/S^2\),
+\[
+ |Z^\theta_u(i)-E Z^\theta_u(i)|\le\kappa S^2 t^{1/3}
+ \quad (0\le u\le t/2,\ |i-p-vu|\le 3 S t^{2/3}) . \tag{31}\label{eq:31}
+\]
+In the frame of density \(d\) this tube lies in \(O(S)\) spatial intervals of length \(t^{2/3}\).
+In each, the expected squared supremum of the centered field divided by \(t^{1/3}\) is \(O(1+S)\).
+Subtract the initial centered height at the left endpoint, apply the grid estimate of Section~\ref{sec:2} on the translated unit rectangle in these units, and add back that initial random walk value.
+All constants are uniform by the compact-density argument.
+For actual times bracket at a fixed cut by neighboring integer times, enlarging the rectangle by a bounded amount and paying \(O(1)\) unscaled for the mean.
+Chebyshev and the union bound give \eqref{eq:31}.
+
+For the right half of \(I_j\) take \(\theta=-S/\lambda\), and for the left take \(\theta=S/\lambda\). Also take \(\theta=0\) for the central cuts \(i=\lceil v(t/2+u)\rceil\) at intermediate times. For each trial compare the contributions from outside \(I_{j+1}\) with the two further stationary profiles
+\[
+ W^{\theta\pm\alpha S}-\lceil \alpha B_0 S^2 t^{1/3}\rceil,
+ \qquad B_0=9/16,\qquad \alpha=1/(16\lambda).
+\]
+Fix \(C_0\) large enough for these nine profiles. At the right endpoint of \(I_{j+1}\) the plus comparison has mean advantage over \(W^\theta\), in units \(t^{1/3}\), at least
+\(\alpha (2^{-2/3}-B_0)S^2-O(\alpha S t^{-2/3}+t^{-1/3})\).
+The minus comparison has the same advantage at the left endpoint. These statements follow by multiplying the density differences by the distance from \(p\). By \eqref{eq:31} the advantages are positive, choosing \(\kappa\) small and then \(K,R\) large. Ordered occupations in the initial quantile coupling extend domination to the corresponding exterior rays.
+
+At the targeted final cuts \(u=t/2\), the mean advantage of either exterior comparison after evolution, in the same units, is
+\[
+ \pm\alpha S(x+\lambda\theta/2)+\lambda\alpha^2 S^2/4
+       -\alpha B_0 S^2+O(C_0^3 S^3 t^{-1/3}+t^{-1/3}).
+\]
+Here \(|x+\lambda\theta/2|\le S/2+2t^{-2/3}\) on the appropriate half of \(I_j\).
+Thus the main coefficient is at most \(\alpha(1/2+1/64-9/16)=-3\alpha/64\).
+For the central trial at intermediate times \(|x|\le2 t^{-2/3}\) and the same upper bound applies since \(u/t\le1/2\).
+The remainder is bounded by an arbitrarily small multiple of \(S^2\) by increasing \(K,R\).
+Consequently \eqref{eq:31} leaves a strictly negative margin \(-c_2 S^2\) in these units, with fixed \(c_2>0\).
+
+Apply \eqref{eq:27} to each trial split into \(I_{j+1}\) and its two tails.
+Take error per join \(\kappa S^2 t^{1/3}\) with \(2\kappa<c_2\), reducing \(\kappa\) in \eqref{eq:31} as needed.
+The unwanted tails are strictly below the full evolution by more than this total error.
+Thus the restricted middle trial alone attains the full trial height up to the total error.
+For the intermediate-time statement use relative integer times and the last endpoint of the slab, including all integer cuts within \(v+4\) of the moving center.
+The same strict margin holds with \(2t^{-2/3}\) replaced by \((v+6)t^{-2/3}\).
+For any intermediate time use the next grid time at the same cut and monotonicity in time, paying at most \(z\) in excess-height units before scaling.
+There are at most \(C(1+t)^2\) evaluations, since \(S\le t^{1/3}/K\).
+Their combined failure probability is at most
+\(C(1+t)^2\exp(-c_3 S^4 t^{2/3})\le C'/S^2\).
+
+Suppose now the excess of the actual input at time \(t/2\) is at least \(-D\) on \(I_{j+1}\).
+Each trial there has initial excess relative to its own pin at most \(C S^2t^{1/3}\) by \eqref{eq:30}--\eqref{eq:31}, since the old radius is at most \(2 S t^{2/3}\).
+Subtract this cost and \(D\), add \(\rho p-zt/2\), and round the shift down.
+The restricted trial then lies below the actual input everywhere.
+At the target cuts the full trial has excess relative to its pin at least \(-C S^2t^{1/3}\) by \eqref{eq:30}--\eqref{eq:31}.
+The preceding middle-interval estimate and order give the desired lower bound \(-D-C' S^2 t^{1/3}\), also on the central path.
+This implication holds for every value of \(D\) on the same good event.
+
+Stop at the first index \(J\) failing the step-size condition. For fixed \(R\) and large \(L\), \(J\to\infty\),
+\[
+ 2^{-1/3} K R_J\le t_J^{1/3}<K(R_J+1),\qquad
+ t_J=O_R((1+\log L)^3).
+\]
+Choose \(K\) so large that \(I_J\subset[0,C t_J]\), possible since \(v>0\). At every cut in that last range the initial height is at least zero. With probability tending to one all those cuts see at most \(C' t_J\) attempted jumps up to \(t_J\), by a Poisson tail and union bound. This starts the recursion with cost \(O(t_J)=o(L^{1/3})\), and controls the central cuts also at all earlier times. Sum the failure probabilities and losses, using
+\[
+ \sum_{j\ge0}(R+j)^{-2}\le C/R,\qquad
+ \sum_{j\ge0}(R+j)^2 2^{-j/3}\le C R^2 .
+\]
+The trial inputs can be sampled independently of the past of each slab. No independence of success events is needed. This proves \eqref{eq:29}.
+\end{proof}
+
+\section{Upper semicontinuous inputs}\label{sec:13}
+
+\subsection{Order bounds on positive-time rectangles}
+
+Fix a compact rectangle \(Q=[t_0,T_0]\times[-A_0,A_0]\), \(t_0>0\). We compare to two sequences of continuous profiles. The lower one starts at a slightly later time. It suffices that the two marginal field laws approach the same limit.
+
+For \(m>C+1\) let
+\[
+ f_m^+(x)=\max\left\{m^{-1}+\sup_y(f(y)-m|y-x|),\quad
+ (C+1)(1+|x|)-m\right\}.
+\]
+These finite Lipschitz functions decrease to \(f\) by upper semicontinuity and the linear upper bound. For fixed \(m\) the lattice input is at most \(f_m^+\) eventually. Outside \([-m,m]\) this follows from the second term, and any violation inside along a subsequence would contradict the strict buffer and the limsup property at a limit point. Use
+\(\lceil\rho i+a_n f_m^+(i/N)\rceil\)
+as an upper profile.
+It is nondecreasing for all sufficiently large \(n\) since \(a_n/N\to0\).
+Its field \(U_{n,m}\) dominates \(X_n\) and converges for fixed \(m\) by Section~11.
+On a common landscape, \(\mathcal H(f_m^+)\to\mathcal H(f)\) uniformly on \(Q\).
+Indeed a single finite source gives a uniform lower bound there, and the common linear upper envelope and the parabolic estimate restrict the supremum to a random compact interval.
+Taking maximizer subsequences proves pointwise convergence.
+The uniform continuity of the landscape on this compact set gives continuity of the fields and uniform convergence.
+
+Select distinct points \(y_i\) of finite height such that the pairs \((y_i,f(y_i))\) are dense in the finite graph, using a finite list if that graph is finite. In each step use the first \(m\) available points. Write \(v_i=f(y_i)\). The maxima over these points of \(v_i+\mathcal L(y_i,0;x,t)\) increase uniformly on \(Q\) to \(\mathcal H(f)\), by graph density and monotone convergence of continuous functions to a continuous limit on a compact set.
+
+Take recovery cuts \(k_{i,n}\) from the hypothesis. For fixed \(m\), first choose \(R=R(m)\) large enough to make the sum of the failure bounds in \eqref{eq:29} at most \(1/m+o_n(1)\). Next choose \(0<\delta_m<\min(t_0/2,1/m)\) so small that
+\(C_*R^2\delta_m^{1/3}/c<1/(4m)\).
+At microscopic time \(l=\lfloor n\delta_m\rfloor\), reset the spatial origin to \(p=\lfloor vl\rfloor\) and define
+\[
+ \widetilde H_0(j)= H_l(p+j)+\lfloor -\rho p+zl\rfloor .
+\]
+It represents the original field in the new frame up to a vertical error of at most \(1/a_n\) and spatial displacement of at most \(1/N\). With \(w_m=\delta_m^{2/3}/(4b)\), \eqref{eq:29} implies simultaneously
+\[
+ (\widetilde H_0(j)-\rho j)/a_n\ge v_i-1/m
+ \quad\text{whenever } |j/N-y_i|\le w_m. \tag{32}\label{eq:32}
+\]
+Indeed \(|p+j-k_{i,n}-vl|\le l^{2/3}\) there for large \(n\), and the excess at the recovery cut loses at most the cost just prescribed and the rounding. Decrease \(\delta_m\) further if necessary to separate the finitely many intervals.
+
+Choose a finite slope \(L_m\) so steep that each of the tents in
+\[
+ f_m^-(x)=\max\left\{-m,\ \max_i\big(v_i-2/m-L_m|x-y_i|\big)\right\}
+\]
+lies at or below \(-m\) outside its own interval of radius \(w_m\). The continuous lattice trial
+\(G(j)=\lfloor\rho j+a_n f_m^-(j/N)\rfloor\)
+is admissible eventually.
+Wherever a tent exceeds the floor, \eqref{eq:32} gives \(G\le\widetilde H_0\).
+Elsewhere \(G\) equals the flat trial \(G_0(j)=\lfloor\rho j-ma_n\rfloor\).
+Split into consecutive intervals on which one of these dominations holds, at most \(2m+1\) pieces.
+Section~11.1 bounds the future of \(G\) by the maximum of the futures of \(\widetilde H_0\) and \(G_0\) plus \(o(a_n)\) at all required vertices.
+Use the same clocks after \(l\), independent of the first slab.
+The estimate applies even where the actual input might be missing or arbitrarily low.
+
+Restore the moving coordinates on \(Q\).
+For fixed \(m\) the trial fields converge by Section~\ref{sec:11} to the fields from \(f_m^-\) and from the constant \(-m\), evaluated at time \(t-\delta_m\).
+This uses integer \(l\) and only a constant spatial shift tending to zero, and holds also on a slightly larger positive-time rectangle.
+The flat trial tends uniformly to \(-\infty\) in probability in the iterated limit.
+The other limiting fields converge in law on \(Q\) to \(\mathcal H(f)\).
+To see this use one landscape measured from the trial start.
+A lower bound comes from any fixed finite collection of tips as \(m\to\infty\).
+For the upper bound the profiles have a common linear upper bound, and any point above the floor is within \(w_m\to0\) of a tip with at least its height.
+Localize as for the upper profiles, then use uniform continuity of the landscape in source, endpoint and time on compact sets away from zero.
+The floor itself contributes a vanishing alternative.
+This proves the assertion uniformly, including on the enlarged rectangle.
+
+Thus, except with probability tending to zero as \(n\to\infty\) then \(m\to\infty\), the flat trial can be excluded at \emph{every} required vertex. The lower trial field \(L_{n,m}\) in the original coordinates then satisfies
+\[
+ L_{n,m}-o_n(1)\le X_n\le U_{n,m}\quad\text{on }Q \tag{33}\label{eq:33}
+\]
+for fixed \(m\), the lower error including \(2m\log(2+n)/a_n\) and rounding. In particular the positive-time comparison also works for a reservoir. Its finite region eventually covers \(Q\), since a recovery cut is \(O(N)\) and \(vnt_0\gg N\).
+
+Choose \(m=m(n)\) tending to infinity sufficiently slowly that both comparison laws converge to the target and the total error and failure probability go to zero.
+Such a diagonal follows by choosing successive thresholds for the two marginal weak distances, the error and the failure bound.
+The pair is tight in \(C(Q)^2\).
+Any joint limit is ordered and has identical marginals, hence is equal almost surely by evaluating on a countable dense set.
+The uniform distance between comparators tends to zero in probability, proving convergence of the intervening field.
+Exhaustion by compact rectangles proves the stated local result.
+This argument determines the law for one input at a time.
+
+\subsection{The initial boundary and random inputs}
+
+For singular profiles one can also retain the time-zero boundary in the local hypograph topology.
+Represent a closed hypograph by its distance function truncated at 1, with local uniform convergence on the plane.
+At a microscopic time use downward vertical rays at the finite cuts in the moving coordinates, with scaled heights as ordinates.
+Between integer times one may interpolate these \emph{distance functions} in time.
+They converge locally uniformly in time and in the two distance-function coordinates in law to those of \(\mathcal H(f)\), including \(f\) at zero.
+
+Here are the details near zero, where vertical uniform convergence of the heights need not hold.
+The upper trials in Section~13.1 apply from zero.
+Their initial hypographs decrease to that of \(f\), with truncated distances converging uniformly on compacts by the compactness of bounded nearest-point sequences and the Lipschitz property of distances.
+For any prescribed error first fix a sufficiently large upper trial, then let the time window shrink.
+Section~\ref{sec:11} and continuity at zero ensure that all actual hypograph points in a bounded box are within the prescribed error of the limiting initial hypograph with probability tending to one.
+
+For the other inclusion cover the relevant part of the initial hypograph by finitely many small balls centered on it.
+For each center \((y,h)\) take a recovery cut for \(f(y)\ge h\).
+The second part of \eqref{eq:29} with \(L=n\delta\) keeps an ordinate at least \(h-o_n(1)-C_*R^2\delta^{1/3}/c\) within \(o_n(1)\) horizontally of \(y\) throughout the window.
+Take \(R\) large for this finite list, then \(\delta\) small.
+Downward rays give the desired approximation of all centers.
+For distances truncated at 1 it suffices to enlarge each box by 2.
+This proves small-time control, preserved by interpolation.
+
+For the landscape the same upper argument and evaluation at each recovery point itself, using the small-time parabolic bound, give continuity in this topology. Away from zero the claim follows from the height convergence and vanishing mesh. Together these prove the distance-function statement.
+
+For random initial data consider any subsequence and take a further joint weak limit of the input and a tight nonnegative upper-bound constant, using the closed-set topology just described (or the continuous topology when applicable).
+On a Skorokhod representation both converge almost surely.
+The constant is then bounded along each represented sequence, so all deterministic conclusions apply path by path to the conditional laws given the initial heights.
+In particular, with \(K_n\) the law of the output given those heights and \(K(f)=\operatorname{Law}_{\mathcal L}\mathcal H(f)\),
+\[
+ (f_n,K_n)\ \Longrightarrow\ (f,K(f)).
+\]
+Here outputs use positive-time compact convergence, with the initial extension just proved, or full height convergence for continuous starts.
+The kernels are measurable by the clock construction and by supremum over closed hypographs on increasing compact boxes.
+The limit does not involve the extra bound variable.
+Integrating the conditional laws gives the theorem jointly with the input.
+The same proof gives any fixed number of independent-clock replicas conditionally on the input.
+
+In particular one may change the stationary initial law by arbitrary nonnegative initial densities \(Z_n\) of mean one which are uniformly integrable under the stationary product.
+If the reweighted scaled inputs converge in law, the conclusion holds with this limiting input.
+Indeed for every initial event \(E_n\) the new probability is at most \(K P(E_n)+E[Z_n\mathbf1_{\{Z_n>K\}}]\).
+The stationary upper constants are tight by the dyadic bound in Section~11.2, so tightness passes by taking \(K\) large first.
+No measurability of \(Z_n\) with respect to a limiting Brownian path is needed. \hfill\(\square\)
+
+\subsection{Examples}
+
+\paragraph{Flat and continuous profiles.} Rounding \(\rho i\) gives flat data. For any finite Lipschitz \(f\) with a linear upper bound take \(\lfloor\rho i+a_n f(i/N)\rfloor\). Local uniform approximation with admissible slopes also covers rough continuous traces.
+
+\paragraph{Step and narrow wedge.} A reservoir at 0 with empty right half-line gives \(f(0)=0\), \(f(y)=-\infty\) elsewhere. The same limit holds with entirely finite occupations, for example \(H_0(i)=\lfloor d_- i\rfloor\) on the left and \(\lfloor d_+ i\rfloor\) on the right with \(d_->\rho>d_+\ge0\). In this moving frame the observation is inside the rarefaction fan. Its limit is \(\mathcal L(0,0;x,t)\).
+
+\paragraph{Half-stationary.} Keep product \(p_z\) slopes on one half-line pinned at zero, and the indicated strictly steeper left or strictly flatter right linear data on the other side.
+The limit starts from \(\sqrt2 B\) on the stationary side including zero and \(-\infty\) on the other.
+Donsker's theorem gives the core convergence and the dyadic tail bound of Section~11.2 gives tight upper constants.
+Replacing the other side by rounded slope \(\rho\) yields a Brownian/flat start continuous at zero.
+
+\paragraph{Macroscopic data below a tangent.} If \(H_0(i)=\lfloor n F(i/n)\rfloor\) with \(F(0)=0\), \(F\) nondecreasing, \(F(s)\le\rho s\), and \(F\) twice differentiable at zero with \(F'(0)=\rho\), then the limiting trace is \(b^2F''(0)y^2/(2c)\). Section~\ref{sec:14} treats more general macroscopic data before competing characteristics arrive.
+
+\section{Deterministic macroscopic profiles up to a separated characteristic}\label{sec:14}
+
+A local limit at the initial point alone cannot determine an arbitrary hydrodynamic evolution. We give a finite-horizon extension that permits a positive quadratic trace, profiles above their tangent, and arbitrary behavior beyond the region of dependence.
+
+\begin{theorem}[Separated characteristic]\label{thm:finite}
+Fix \(T_0>0\), retain the convergence and finite-point assumptions on the initial trace, and replace the common linear upper bound by the following two conditions.
+\par\smallskip\noindent\textup{(i)} For some \(\epsilon_0>0,\ C\ge0,\ 0\le\beta<1/T_0\),
+\[
+ f_n(i/N)\le C(1+|i|/N)+\beta(i/N)^2\qquad (|i|\le\epsilon_0 n).
+ \tag{34}\label{eq:34}
+\]
+\par\smallskip\noindent\textup{(ii)} Define \(j(0)=0\), \(\Delta(d)=z+v(d-\rho)-j(d)\ge0\), and
+\[
+ D_{T_0}(s)=\sup_{d\ge0}\{d s-T_0\Delta(d)\}.
+\]
+For each \(s\ne0\) with \(s\le vT_0\), require
+\[
+ \limsup_{n\to\infty,\ i/n\to s} n^{-1} H_0(i)<D_{T_0}(s). \tag{35}\label{eq:35}
+\]
+The limsup is over all sequences including subsequences. It includes approaches from the right at \(vT_0\).
+
+Then the height convergence holds on compact rectangles of \((0,T_0]\times\mathbb R\), also down to zero under local uniform convergence to finite continuous data. The hypograph assertion at zero holds as well.\end{theorem}
+
+\begin{proof}
+We show that exterior pieces beyond \(RN\) can be bounded by trials whose scaled fields on any fixed observation rectangle are below \(-c_4R^2\) with probability tending to one, first as \(n\to\infty\), then \(R\to\infty\). We may decrease \(\epsilon_0\).
+
+For the region \(RN\le |i|\le\epsilon_0 n\) use annuli
+\(r\le |x|\le(1+\eta)r\), \(x=i/N\), \(r=R(1+\eta)^j\), treating the two signs separately. Choose \(\eta>0\) so small that
+\(\sigma=1/T_0-\beta-\eta^2/T_0>0\).
+Use stationary slopes of density \(d=\rho+\theta a_n/N\) with \(\theta=\pm2r/T_0\) of the corresponding sign, pinned at
+\(-\lceil a_n(r^2/T_0+\sigma r^2/4)\rceil\).
+At time zero the scaled mean exceeds the right side of \eqref{eq:34} by at least
+\[
+ (1/T_0-\beta)x^2-(|x|-r)^2/T_0-\sigma r^2/4-C(1+|x|)-1/a_n
+ \ \ge\ \sigma r^2/2
+\]
+for large \(R\). On the output rectangle the mean is at most
+\[
+ -r^2/T_0-\sigma r^2/4+O_{A_0}(r)+T_0\theta^2/4+O_{T_0}(\epsilon_0 r^2)
+ \le -\sigma r^2/8 .
+\]
+Indeed \(n\Delta(d)/a_n=\theta^2/4+O(|\theta|^3 n^{-1/3})\) and \(r\le\epsilon_0 n/N\).
+Choose \(\epsilon_0\) small before taking \(R\) large.
+The same estimates hold with an extra microscopic time step for interpolation, at a vanishing scaled cost.
+The density stays in a compact interior interval.
+As in \eqref{eq:31}, the total probability that the fluctuations spoil either comparison with half its margin is \(O(r^{-2})\) per sign per annulus.
+The required tube has \(O(r)\) unit intervals in the shifted frame, each with scaled expected squared supremum \(O(1+r)\).
+The sum over annuli tends to zero as \(R\to\infty\).
+
+For the remaining region, first observe that at large negative \(s\) the supremum defining \(D_{T_0}(s)\) is attained at \(d=0\), since \(j(d)\le g(1)d\) by monotonicity of increments and \(E g(\eta)=j(d)\).
+Choose a fixed large \(M\) there.
+By \eqref{eq:35} at \(-M\) and monotonicity of the initial heights, a constant profile at height \(-n(T_0\Delta(0)+\gamma)\), rounded down, dominates all \(i\le\lfloor-Mn\rfloor\) for some \(\gamma>0\).
+It stays constant and its excess is at most \(-\gamma n+O(N)\) in the observation window.
+On the remaining compact set \([-M,vT_0]\cap\{|s|\ge\epsilon_0\}\) choose at each point a finite \(d\ge0\) and a positive \(\gamma\) so that
+\[
+ H_0(i)\le d i-n(T_0\Delta(d)+2\gamma)
+\]
+in a neighborhood for all sufficiently large \(n\).
+This follows from strict separation even if the supremum is approached at infinite density.
+A finite cover and a finite interval subdivision suffice, including a right neighborhood of \(vT_0\) when needed.
+We take \(\epsilon_0<vT_0\).
+Sites beyond those neighborhoods on the right cannot affect an observed cut by totally asymmetric propagation.
+Equivalently, freeze the initial profile at the greatest cut needed before splitting into pieces.
+A stationary profile of density \(d\), pinned at \(-\lceil n(T_0\Delta(d)+\gamma)\rceil\), dominates on its piece and stays below \(-\gamma n/2\) in unscaled excess on the output window with probability tending to one.
+For \(d=0\) this is deterministic.
+For fixed \(d>0\) it follows from sublinear fluctuations.
+Cover the \(O(n)\)-wide region in its own frame by \(O(n^{1/3})\) intervals of width \(n^{2/3}\), each with unscaled expected squared supremum of centered heights \(O(n)\) by Section~2.
+Chebyshev at threshold proportional to \(n\) suffices.
+All rounding errors here are bounded or absorbed by the strict margins.
+
+There are \(O(1+\log n)\) pieces. By \eqref{eq:27} their total joining cost is \(O((1+\log n)^2)=o(a_n)\) on the full vertex grid with probability tending to one. On the core \(|x|\le R\), use an upper trial of trace
+\[
+ g_R(x)=1/R+\sup_{|y|\le R}\{f(y)-L_R|x-y|\},\qquad
+ L_R\ge 2\beta R+C+R .
+\]
+Use \(R\) large enough to include a finite point.
+For fixed \(R\) the compact limsup condition gives domination there eventually, after the ceiling rounding of Section~13.
+This is a finite Lipschitz trial for Section~11.
+It satisfies \(g_R(x)\le 1/R+C(1+|x|)+\beta x^2\), since the upper envelope on \([-R,R]\) has Lipschitz constant \(C+2\beta R\) and increases outwards beyond the ends.
+The traces converge hypographically to \(f\).
+On bounded \(x\) a maximizing \(y\) giving a bounded-below value must have \(|y-x|\to0\), by the spare slope \(R\).
+For continuous \(f\) convergence is locally uniform.
+
+The corrected-landscape bound in Section~\ref{sec:11} localizes all these continuum suprema because \(\beta<1/T_0\).
+The upper fields therefore converge to the required law by compact maximizer subsequences and recovery sequences, with uniformity on positive-time rectangles by equicontinuity.
+For continuous inputs this extends to zero by the same small-time localization as before.
+On the observation rectangle the upper trial stays above the exterior alternatives with high probability in the iterated limit.
+Using heights at neighboring vertices just beyond a rectangle is harmless.
+The fixed-\(R\) trial convergence is on a larger compact, and the extra temporal extent required is only \(1/n\).
+Thus we obtain the upper bound of \eqref{eq:33} with a vanishing scaled error.
+
+The lower construction from finitely many tips uses only convergence at those tips.
+Its limiting fields still converge on positive-time rectangles.
+The chosen tips obey the quadratic envelope in \eqref{eq:34}, and shifting a tip by at most \(w_m\to0\) gives a common upper bound of the same quadratic coefficient with a larger linear term.
+The same diagonal order argument proves the positive-time assertion.
+For the upper hypograph bound near zero use the core trials and discard the exterior values below \(-c_4R^2\) on each bounded box.
+The lower bound in \eqref{eq:29} is unchanged.
+
+For locally uniform convergence to a continuous input we also need a lower height bound \emph{uniform up to zero}. On \([-m-1,m+1]\) choose a polygonal \(p_m\) with \(f-3/m\le p_m\le f-1/m\), using uniform continuity. Choose \(B_m\ge m\) with \(-B_m\le\min p_m\). Let \(\zeta_m\) be one on \([-m,m]\), zero outside \([-m-1,m+1]\), and linear on the two transitions. Use the Lipschitz lower trial
+\[
+ h_m=\zeta_m p_m-(1-\zeta_m)B_m
+\]
+with constant extension \(-B_m\).
+For fixed \(m\) its rounded-down profile is below the actual input on the whole central interval for large \(n\), and equals the rounded flat trial of value \(-B_m\) outside.
+Split this trial into just those three intervals in \eqref{eq:27}.
+Section~\ref{sec:11} applies to both trials, including time zero.
+The flat alternative goes to \(-\infty\) uniformly in probability, while the other limit converges to \(\mathcal H(f)\) on the full rectangle by local uniform approximation and the common upper envelope in \eqref{eq:34}.
+Discard the flat alternative at all vertices as in \eqref{eq:33}.
+This supplies the lower law needed in the diagonal comparison down to time zero.
+\end{proof}
+
+\paragraph{Uniform subquadratic growth.} As a consequence, the global theorem also holds if the linear upper bound is replaced by
+\[
+ \forall\,\delta>0\quad \exists C_\delta<\infty\quad
+ f_n(i/N)\le C_\delta+\delta(i/N)^2\quad\text{for every }n,i.
+\]
+Indeed \eqref{eq:34} follows for each fixed horizon.
+At \(i/n\to s\) the macroscopic limsup is at most \(\rho s+\delta s^2/(2\lambda)\) for every \(\delta\), hence at most \(\rho s\).
+At \(s\ne0\) a sufficiently small change from density \(\rho\) in the direction of \(s\) improves on that value in the defining supremum since \(\Delta'(\rho)=0\).
+This proves \eqref{eq:35}.
+For random data it suffices to have tight constants for each \(\delta=1/k\), by joint subsequence extraction in the countable product and the same conditional-law proof.
+
+\paragraph{Smooth macroscopic specialization.} Let \(H_0(i)=\lfloor n F(i/n)\rfloor\), with \(F\) continuous nondecreasing, \(F(0)=0\), \(F'(0)=\rho\) and a second-order expansion there. If \(F(s)<D_{T_0}(s)\) for \(s\ne0,\ s\le vT_0\) and \(\lambda F''(0)T_0<1\), then the limiting data are
+\[
+ f(x)=\lambda F''(0)x^2 .
+\]
+Indeed \(b^2/(2c)=\lambda\), so the strict curvature condition permits \eqref{eq:34} and the expansion is uniform on each scaled compact. More generally the trace convergence and bounds \eqref{eq:34}--\eqref{eq:35} are the hypotheses, allowing local deterministic perturbations.
+
+\paragraph{Why a restriction is necessary.} Fix \(0<s_0<vT_0\).
+Raise \(\lfloor\rho i\rfloor\) by \(\lceil Kn\rceil\) for \(i\ge\lceil s_0 n\rceil\), leaving all other sites unchanged.
+The initial traces converge locally uniformly to zero.
+At the target cut at time \(nT_0\) there have been at most the number of attempted jumps at that cut, of mean \(g_\infty nT_0\).
+For \(K>(g_\infty-z)T_0\) the scaled centered height tends to \(+\infty\) in probability by Poisson concentration, also at adjacent interpolation vertices.
+Thus the local trace cannot determine the limit for unrestricted macroscopic profiles in this frame.
+The theorem concerns data with controlled upper growth or a separated characteristic.
+It makes no shock scaling assertion.
+
+\section{An extension beyond geometric increments}\label{sec:15}
+
+The argument also permits the following larger class. Suppose \(g\) is bounded, nondecreasing and concave with \(g(0)=0<g(1)\). Assume for some \(c_0,C_0>0\), \(p\ge1\), at all \(k\ge1\) with \(d_k>0\),
+\[
+ 1-d_{k+1}/d_k\ge c_0(1+k)^{-p},\qquad
+ (g_\infty-g(k-1))/d_k\le C_0(1+k)^p. \tag{36}\label{eq:36}
+\]
+\begin{theorem}[Polynomial increment bounds]
+Under \eqref{eq:36}, Theorems~\ref{thm:main} and~\ref{thm:finite} hold.
+\end{theorem}
+ For example \(g(k)=k/(k+1)\) gives \(d_k=1/(k(k+1))\), with the two left sides \(2/(k+2)\) and \(k+1\). Every rate in the original class satisfies \eqref{eq:36}. We prove this extension separately because \eqref{eq:9} with a fixed geometric comparison need no longer be available.
+
+\subsection{Stationary displacement}
+
+The thermodynamic argument and Sections~\ref{sec:6}--8 need only bounded monotone rates, positive curvature in our sign convention, exponential tails and the height conclusions of the earlier sections.
+We first recover \eqref{eq:1} locally uniformly.
+Fix a compact fugacity interval in \((0,g_\infty)\), slightly enlarge it, and truncate the rate at level \(m\) by keeping it constant from there on.
+For sufficiently large \(m\) the truncated product distributions have common exponential tails on this interval.
+Beyond a fixed index the consecutive mass ratios are bounded by a fixed number below one.
+Unnormalized weights agree through \(m\).
+Normalizers, moments of any fixed order, biased laws in total variation and any fixed number of flux derivatives on a smaller density compact therefore differ by \(O(e^{-c m})\).
+For the inverse parametrization use \(d\rho/d\log z=\chi\), bounded away from zero there.
+The bounded rates have unbounded equilibrium mean as \(z\uparrow g_\infty\), since the normalizer diverges and the mass of each finite set tends to zero.
+Thus these compact comparisons are available at every finite positive density.
+
+At horizon \(a\) take \(m=\lceil B\log(2+a)\rceil\) with a sufficiently large constant \(B\). The truncated process has increment ratio at most \(q_m=1-c'(1+m)^{-p}\) for a fixed small \(c'>0\). Repeat the compact-density proof in Section~\ref{sec:2} at this horizon, using the published geometric label bound for the truncated process. Its only nonuniform term is the probability for an extreme label, now at most
+\[
+ C\exp\{-c u^2/[a(1+m)^p]\}\quad (a^{2/3}\le u\le c_1 a).
+\]
+For sufficiently large \(a\) this is smaller than \(a^{-3}\) throughout that range. All other constants in the argument are uniform, including the absorption of \(\psi_d\) at this single horizon. Thus the truncated process satisfies \eqref{eq:1} at time \(a\) with a uniform constant. No rate-uniform threshold from the asymptotic statement of \cite[Theorem 2.3]{BKS} has been invoked.
+
+Couple the truncated and original discrepancy pairs at the same fugacity.
+With failure probability \(O((2+a)^{-10})\) they agree up to the required observation in a cone containing the discrepancy paths.
+For large \(a\) restrict first to sites of absolute value at most \(2\lceil a^2\rceil\), using the clock bound to exclude incoming influences to the inner half of that box and Poisson domination to keep discrepancies inside the inner half.
+Couple the initial products and biased origin by total variation in the larger box.
+
+Under the original stationary product the probability that some occupation in the larger box ever reaches \(m-1\) up to time \(a\) is at most \(C(1+a)^3e^{-c m}\), by sampling integer times and counting attempted arrivals during the next unit.
+Changing the initial lower origin to its biased law costs at most a constant times the square root of this bound.
+The Radon--Nikodym derivative is \(O(1+k)\) at occupation \(k\) by the uniform geometric tails relative to that mass.
+The upper configuration differs by one.
+Increase \(B\) to obtain the asserted failure probability.
+
+On success the common marks agree wherever needed. On failure use Cauchy--Schwarz and the Poisson bound on both displacements. The velocity correction \(O(a e^{-cm})\) is negligible. This proves \eqref{eq:1} and the consequences \eqref{eq:2}--\eqref{eq:4}. For \eqref{eq:2} the variance identity also follows directly from the spatial mixing argument there.
+
+\subsection{A comparison on a finite time window}
+
+We need control of the \emph{middle} occupation, not of the total number of discrepancies at a site. Suppose at a discrepancy departure in Section~\ref{sec:4} that \(l+a_0\le M\), with \(M\ge1\) an integer. Set
+\[
+ B_M=\max(1,C_0(M+2)^p),\quad D_M=\lceil 4 M B_M\rceil,\quad
+ 1-q_M=\min\{c_0(1+M+D_M)^{-p},(2D_M)^{-1}\}.
+\]
+Then \eqref{eq:10} holds with \(q_M\). For \(m_0\le D_M\) use \eqref{eq:36} on the increments through \(l+m_0\). For \(m_0>D_M\) and \(a_0>0\), the left side is at least \(1/B_M\), whereas the right side is bounded by
+\[
+ \frac{a_0}{D_M q_M^{D_M-1}}\le\frac{2M}{D_M}\le\frac{1}{2B_M}.
+\]
+The case \(a_0=0\) is immediate. In particular the outer comparison with a reservoir does not require a geometric ratio out to the reservoir size.
+
+We spell out the localization used with this inequality. Consider a horizon at most \(L\ge2\), polynomially many observations in a polynomial spatial box, and a single crossing as in Section~4. Assume the middle input \(C=U\vee V_0\) is finite everywhere and for all \(i<j\) in the enlarged box satisfies
+\[
+ P\{C(j)-C(i)>d_*(j-i)+h\}\le C' e^{-c'(h+j-i)}\quad(h\ge0) . \tag{37}\label{eq:37}
+\]
+This holds for bounded deterministic increments by choosing \(d_*\) larger, for stationary products in a density compact and independent site tilts with means in that compact by exponential moments, and for maxima of any fixed number of such walks by a union bound. Constant extension on the right can only reduce increments. A conditioning with probability bounded away from zero may increase the prefactor. The profiles are independent of the clocks on this window.
+
+Enlarge the box by \(\lceil L^2\rceil\) on each side and extend each input constantly beyond the enlarged box, clipping missing or unbounded values as in Section~11.1.
+On the original box this affects the required observations with superpolynomially small probability, after removing the vertical clipping.
+Constant extensions preserve the crossing, allowing everywhere ordered inputs as a trivial case.
+Take an auxiliary stationary walk \(W\) of fixed density strictly larger than \(d_*\), independent initially and then using the common clocks.
+In the enlarged box, with failure probability \(O(L^{-A})\) for any fixed \(A\), we have for all \(i<j\)
+\[
+ C(j)-W(j)\le C(i)-W(i)+K_A\log L .
+\]
+Indeed apply \eqref{eq:37} and a lower-tail exponential bound for \(W(j)-W(i)\) at slope \(d_*\), each with half the buffer, and sum over pairs. The inequality extends to the full line by the constant extensions of \(C\) and monotonicity of \(W\). Common vertical clipping of the inputs cannot increase any nonnegative increment of their maximum.
+
+This one-sided oscillation inequality is preserved by each common-clock ring.
+The difference at a ringing cut moves by at most one \emph{toward} its value at the preceding cut, staying between its old value and that preceding value.
+For comparisons to earlier cuts use the larger endpoint of this interval, and for later cuts the smaller one.
+The clock construction passes this assertion to the line.
+Hence throughout the enlarged box the middle occupations are bounded by the corresponding occupations of \(W\) plus \(K_A\log L\), with the preceding cut included.
+The latter occupations stay at most \(K'_A\log L\) with the same failure order by stationarity and attempted arrivals.
+The middle process of Section~\ref{sec:4} is precisely the evolution of \(C\), including after the running-maximum reduction.
+Sites to the left of the enlarged box have no discrepancies after constant extension.
+
+Run the word coupling with \(M=\lceil(K_A+K'_A)\log L\rceil\).
+At an event where the inequality on the conditional probabilities fails, keep each update's correct marginal, giving up the induction there.
+Until such a failure all required prefix comparisons hold.
+Events strictly to the right of an observed cut cannot affect the induction to its left, since a departure changes only the prefix at that site and uses the preceding prefix.
+The good event was estimated under the true marginal law.
+We do not condition the reference word on this event.
+Its unconditional fixed-time inversion bound still applies with \(q=q_M,\ q'=\sqrt q\).
+In fact
+\[
+ \log\prod_{j\ge1}(1-(q')^j)^{-1}
+ =\sum_{k\ge1}\frac{(q')^k}{k(1-(q')^k)}
+ \le\frac{1}{1-q'}\sum_{k\ge1}k^{-2}.
+\]
+Thus the per-observation probability apart from the exceptional events is bounded by
+\(\exp(C/(1-q_M)-(1-q_M)u^2/2)\).
+Since \((1-q_M)^{-1}\) is at most a fixed power of \(1+\log L\) times a constant, taking \(u=(1+\log L)^b\) with a sufficiently large fixed exponent yields failure \(O(L^{-A})\) even after any specified polynomial union.
+The bounds are uniform in the clipping level, so the finite-cone limit gives the same statement for the original inputs.
+This proves the high-probability substitute for \eqref{eq:9} and \eqref{eq:27} whenever each successive middle maximum satisfies \eqref{eq:37}.
+
+\subsection{Localization in the height comparisons}
+
+\paragraph{Conditional past.} In Section~\ref{sec:5} take \(L\) of order \(1+N^{3/2}\) for a fixed time interval.
+After reflection and negation, each of the two middle templates is an independent-site tilted walk, with arbitrary dependence \emph{between} walks.
+The crossing repair of Section~\ref{sec:4} leaves their maximum unchanged.
+This maximum satisfies \eqref{eq:37}.
+The comparison holds with a polylogarithmic error except on an event of probability tending to zero, uniformly for each conditioning time.
+To pass to \eqref{eq:15} the pairing is against a bounded nonnegative test of the untilted configuration.
+The scaled drops on exceptional events vanish in expectation by contraction and \eqref{eq:13}.
+Their absolute values are bounded by a constant plus random errors tending to zero in \(L^1\).
+The same applies to the signed comparison for the functional \(L(w)\) of Section~5.
+Thus \eqref{eq:7} survives without a pointwise-in-input constant in \eqref{eq:9}.
+\paragraph{Continuous profiles.} In Section~\ref{sec:11} the upper comparison can use the bounded-increment upper trials of Section~13.
+To be explicit, first prove the continuous case for uniformly bounded initial increments.
+Every partial prefix maximum in the left-to-right joins is then the original input held constant after a cut, and so satisfies \eqref{eq:37}.
+The conditioned walk has the same property in probability for fixed conditioning parameters.
+The proof in Section~\ref{sec:11} now applies verbatim with a polylogarithmic error.
+For arbitrary continuous starts, use a fixed \(f_m^+\) from Section~\ref{sec:13} to dominate the input from above.
+Its rounded lattice increments are at most \(\rho+2\) eventually.
+For the lower comparison split only the conditioned walk \(W\), which is below the input plus the small core error there and below the auxiliaries elsewhere on the good event.
+Thus the lower comparison law approaches \(\mathcal H(f)\) as before, and the upper trial laws approach the same limit.
+The diagonal order argument of \eqref{eq:33} applies including time zero.
+\paragraph{Lower trials.} Section~\ref{sec:12} splits stationary trials only. Take the window parameter \(L=t\) in each step. By enlarging \(K,R\) the polylogarithmic error is smaller than \(\kappa S^2 t^{1/3}\). The added failure probability is \(O(t^{-2})\le C/S^2\). Section~\ref{sec:13} splits only bounded-increment rounded tents, and uses order against the actual data. It therefore requires no tail bound on actual occupations.
+\paragraph{Macroscopic profiles.} For Section~\ref{sec:14} the only extra issue is splitting an arbitrary macroscopic input for its upper bound. We first dominate this input by a profile of bounded slope. Freeze the input at the last required cut \(j_n=vT_0 n+O(N)\), rounded up with an interpolation buffer. For a sufficiently large fixed integer \(D\) set
+\[
+ \overline H_n(i)=\sup_{i\le j\le j_n}\{H_0(j)-D(j-i)\},\qquad i\le j_n,
+\]
+and extend constantly to the right.
+The last cut is finite eventually by a recovery point at distance \(O(N)\).
+This majorant is finite, nondecreasing with increments at most \(D\), and retains \eqref{eq:34}, \eqref{eq:35} and the local hypograph limit, as verified next.
+Thus only this profile needs to be split in the upper argument.
+The lower comparison still uses the actual recovery cuts or, for continuous inputs at time zero, the bounded-increment trial from the end of the proof in Section~14.
+
+For that verification, \eqref{eq:35} at \(vT_0\) gives \(H_0(j_n)\le C_2 n\), since \(D_{T_0}(vT_0)=T_0(g_\infty-z+v\rho)<\infty\).
+On \(|i|\le\epsilon_0 n\) the unscaled right hand side of \eqref{eq:34} after adding \(\rho i\) has a Lipschitz constant bounded independently of \(n\).
+Take \(D\) larger by at least one.
+For \(|i|\le\epsilon_0 n/2\) the contributions from \(j>\epsilon_0 n\) are below that envelope by order \(n\) for \(D\) large, by the bound at \(j_n\).
+This proves \eqref{eq:34} on the smaller neighborhood.
+For bounded \(i/N\), a maximizing index producing bounded-below scaled excess then satisfies \(j-i=O(a_n)\), so \(j/N-i/N\to0\).
+Since \(D>\rho\), the limsup passes and recovery follows by domination.
+Local uniform convergence also passes when assumed, by the same subsequence argument.
+
+For \eqref{eq:35} on the remaining compact set away from zero use the finite affine upper bounds in Section~\ref{sec:14} with a fixed positive neighborhood radius valid for every point of that compact set (take a Lebesgue number).
+Take \(D\) at least the largest of their slopes.
+Terms from \(j\) within that radius times \(n\) preserve the corresponding affine bound at \(i\).
+Farther terms are below all those bounds on the compact set by taking \(D\) larger still and using \(C_2 n\).
+At the right endpoint the constant extension also preserves the limiting strict gap.
+Very negative arguments are covered by monotonicity and the bound at \(-M\).
+For the remaining nonzero \(s\) near zero use \eqref{eq:34} with its strict coefficient.
+Taking \(d=\rho+s/(\lambda T_0)\) in the supremum gives
+\(D_{T_0}(s)\ge\rho s+s^2/(2\lambda T_0)+O(|s|^3)\), whereas the envelope gives at most \(\rho s+\beta s^2/(2\lambda)\). Shrink \(\epsilon_0\) at the outset so these regions overlap. This proves the asserted preservation and completes the extension. \hfill\(\square\)
+
+\subsection{Subexponential loss in the increment comparison}
+
+For a block of moderate size it suffices to control the ratio at the last red increment. This observation allows the following refinement.
+
+\begin{theorem}[Subexponential increment bounds]\label{thm:rates}
+Suppose \(g\) is bounded, nondecreasing and concave, with \(g(0)=0<g(1)\). Assume that for each integer \(M\ge1\) the quantities below satisfy
+\[
+ \begin{aligned}
+ \gamma_M&=\min_{1\le k\le M,\ d_k>0}(1-d_{k+1}/d_k)>0,\\
+ B_M&=\max_{1\le k\le M,\ d_k>0}(g_\infty-g(k-1))/d_k,\\
+ \log(B_M/\gamma_M)&=o(M)\qquad(M\to\infty).
+ \end{aligned} \tag{38}\label{eq:38}
+\]
+Then the conclusions of Theorems~\ref{thm:main} and~\ref{thm:finite} hold.
+\end{theorem}
+
+\begin{proof}
+In Section~15.1 the truncated ratio bound now uses \(1-\gamma_m/2\) for the geometric parameter. At \(m=\lceil B\log(2+a)\rceil\) the label exponent is at least \(c a^{1/3}\gamma_m=a^{1/3-o(1)}\) throughout the tail range. This preserves \eqref{eq:1}.
+
+For Section~15.2 retain \(D_M=\lceil4 M B_M\rceil\) and put \(q_M=1-\gamma_M/(2D_M)\). At a jump with \(0<a_0<m_0\le D_M\), write \(A_0=g(l+a_0)-g(l)>0\) and \(A_1=g(l+m_0)-g(l+a_0)\). If \(d_{l+a_0}=0\) then \(A_1=0\). Otherwise \(l+a_0\le M\) gives
+\[
+ \frac{A_1}{A_0}\le(1-\gamma_M)\frac{m_0-a_0}{a_0}
+ \le\frac{\sum_{j=a_0}^{m_0-1}q_M^j}{\sum_{j=0}^{a_0-1}q_M^j},
+\]
+since \(q_M^{D_M-1}\ge1-\gamma_M/2\).
+This proves \eqref{eq:10}.
+For \(m_0>D_M\) the proof of Section~15.2 applies with the present \(B_M\), since \(l+1\le M\) when \(a_0>0\).
+With \(M=O(\log L)\) now \((1-q_M)^{-1}=L^{o(1)}\).
+Use \(u=L^{1/12}\) in the inversion bound.
+The negative exponent has magnitude \(L^{1/6-o(1)}\), which dominates both the logarithm of the prefactor and any fixed multiple of \(\log L\).
+In Section~\ref{sec:5} this error is \(o(A)\), in Section~\ref{sec:12} it is \(o(t^{1/3})\) with \(L=t\), and in the remaining comparisons \(O((1+\log n)n^{1/12})=o(a_n)\).
+These are all the uses in Section~15.3.
+
+For a strict enlargement take \(d_{2j-1}=4^{1-j}\) and \(d_{2j}=4^{1-j}(1-2^{-\lceil\sqrt{2j}\rceil})\) for \(j\ge1\). Consecutive pairs give \(B_M\le3\) by geometric summation. The ratio from an even index to the next odd one is at most \(1/3\). The odd-to-even losses have logarithmic reciprocals of order \(\sqrt{j}\), so \eqref{eq:38} holds while the polynomial lower bound in \eqref{eq:36} fails.
+\end{proof}
+
+\paragraph{Remaining rate restriction.} Even \eqref{eq:38} excludes genuine linear stretches of positive increments, for instance \(g(k)=\min(k,2)\). At \(l=0,m_0=2,a_0=1\) the probability in \eqref{eq:10} is then \(1/2\), strictly less than \(1/(1+q)\) for every \(q<1\). Thus the local comparison fails for this rate. Whether the KPZ limit holds in this case remains open here.
+
+\section{Several inputs under the same clocks at a common endpoint}\label{sec:16}
+
+There is a further consequence for the joint law of several evolutions. It uses the interval estimate as well as the conditional-law assertion.
+\begin{theorem}[Common endpoint]\label{thm:joint}
+Assume the common linear upper bound of Theorem~\ref{thm:main}, with tight constants in the random case. Allow any rate covered by Theorem~\ref{thm:rates}.
+Consider a finite list of starting times \(s_i\ge0\) and inputs converging jointly in the hypograph topology to \(f_i\).
+The list of initial data is independent of the clocks.
+Use one set of clocks in absolute space and time.
+At microscopic time \(k_i=\lfloor ns_i\rfloor\) put the \(i\)-th profile at the moving origin, meaning that its absolute height at \(p_i+j\) is
+\[
+ H^i_0(j)+r_i,\qquad p_i=\lfloor vk_i\rfloor,\qquad
+ r_i=\lfloor\rho p_i-zk_i\rfloor .
+\]
+Write \(X^i_n\) for its evolution in the original moving frame. At any \emph{one} \((t,x)\) with \(t>\max_i s_i\), the vector of all these values converges in law, jointly with the inputs, to
+\[
+ \left(\sup_y\{f_i(y)+\mathcal L(y,s_i;x,t)\}\right)_i \tag{39}\label{eq:39}
+\]
+using the same independent landscape for the entire vector. In particular, finitely many narrow wedges with different sources give the joint law of the landscape from those sources into one endpoint.
+
+More precisely, for each fixed vector of constants \(\alpha_i\), the single field \(\max_i(X_n^i-\alpha_i)\) converges locally uniformly in law after the last start to the field given by
+\[
+ (t,x)\longmapsto\max_i\left[\sup_y\{f_i(y)+\mathcal L(y,s_i;x,t)\}-\alpha_i\right].
+\]
+ \end{theorem}
+
+\begin{proof}
+We prove the field assertion first.
+
+\paragraph{Joining inputs on one time interval.} Absorb the shifts into initial heights by subtracting \(\lfloor a_n \alpha_i\rfloor\). Suppose first all inputs are deterministic and start together. We claim that evolving their pointwise maximum and taking the maximum of their evolutions have scaled difference tending to zero in probability on every compact positive-time rectangle. The profiles can cross arbitrarily often.
+
+For each fixed large \(m\) majorize every input by a rounded polygonal trial.
+Use the upper functions \(f_m^+\) of Section~\ref{sec:13} with a common bound \(C\) enlarged for the shifts.
+They agree with their second term outside \([-m,m]\) because the supremum term before adding \(1/m\) is at most \(C(1+|x|)\).
+On this interval interpolate their values on a mesh of spacing at most \(m^{-3}\), keep the affine tails and add \(2/m\) everywhere.
+The interpolation error is at most \(m^{-2}\) by the slope bound.
+Round each trial upwards as in Section~13.
+For fixed \(m\), all dominate for large \(n\), all have bounded lattice increments, and their limiting inputs approach the respective data hypographically with a common linear upper bound as \(m\to\infty\).
+Section~\ref{sec:13} and compact localization thus give convergence of each upper field to the same limiting law as its own underlying field, in the iterated limit.
+By order their distances tend to zero in probability in that limit.
+Indeed any contrary diagonal with \(n\) sufficiently large for each fixed \(m\) would give a tight ordered pair with equal limiting marginals, as in \eqref{eq:33}.
+
+The maximum of the finitely many polygonal trials is attained on successive intervals by single trials, using a finite partition for fixed \(m\), since each linear piece has at most one crossing with a distinct affine function.
+Upward rounding preserves the winning index.
+Split this maximum by \eqref{eq:27}, using Section~\ref{sec:15} when needed.
+Each restricted piece is dominated by the corresponding unrestricted trial.
+Thus the future of the original maximum lies between the maximum of the original futures and the maximum of the trial futures plus a vanishing scaled error.
+
+The estimate holds first at every vertex of an enlarged grid.
+On compact positive-time rectangles each individual interpolated field is tight, so variation between neighboring vertices tends to zero in probability.
+This also follows for integer space cuts by taking their moving coordinates at each time vertex.
+Thus interpolating a maximum or maximizing interpolated values gives the same conclusion.
+This proves the claim.
+The main theorem applies to the initial maximum since finite union of hypographs is continuous for truncated distances, by taking the minimum.
+In the continuum, evolution commutes exactly with finite maxima by its supremum formula.
+
+The claim applies also to jointly tight random starting profiles independent of the next time interval's clocks, whenever the upper constants are tight and each subsequential limit is finite somewhere. On a further subsequence represent the profiles and constants with almost sure convergence and apply the deterministic error estimate conditionally. In particular this step needs no prior identification of how the individual inputs are coupled.
+
+\paragraph{Upper growth at a restart.} At any fixed later microscopic observation time \(k=O(n)\) the re-centered output again has a tight linear upper constant.
+It suffices to start at zero under a deterministic upper bound \(C\), by restricting to a large bound in probability.
+Dominate by the rounded profile with trace \(C(1+|x|)\).
+Split it at zero.
+On the two rays use stationary upper comparisons of Section~11.2 with slopes \(\rho\pm D a_n/N\), \(D>C+2\), now pinned at \(+\lceil R a_n\rceil\).
+With failure probability \(O(1/R)\) they dominate their respective rays, by the maximal inequality on \(|i|\le RN\) and on successive doubled ranges outside.
+
+At time \(k\) their centered scaled values at \(\lfloor vk\rfloor\) are tight for fixed \(R\) by \eqref{eq:28} and translation.
+Relative to that cut the centered spatial increments are again product walks about their respective means, so the same maximal inequality gives tight linear upper constants on both sides.
+Independence from the central value is unnecessary.
+Apply \eqref{eq:27} to the bounded-increment dominating profile at all cuts within \(n^2\) of the observation center.
+Farther away, time monotonicity of heights and the initial linear bound already suffice, since \(k/a_n=O(n^{2/3})\) and \(|i-\lfloor vk\rfloor|/N\) there is at least of order \(n^{4/3}\).
+Rounding the moving origin and pin costs at most a bounded number of lattice units of displacement and height.
+This proves the asserted tightness.
+
+\paragraph{Successive starts.} For deterministic inputs proceed in order of the distinct starting times, maintaining the law of the maximum after incorporating the fixed shifts.
+At a new start recenter the earlier profiles by subtracting the integer pin at that time and translating by its moving origin.
+Each of them is tight locally by the single-input theorem, with continuous finite limits there.
+Their upper constants are tight by the preceding paragraph.
+The old maximum has the asserted limiting law by induction, evaluated at the new time.
+Adjoin the new deterministic inputs.
+The resulting maximum converges by the continuity of finite hypograph unions.
+
+On the next interval the one-interval assertion makes its evolution uniformly close on positive-time compacts to the maximum of all the individual evolutions.
+The conditional-law assertion of Theorem~\ref{thm:main} evolves this maximum by a fresh independent landscape slab.
+Integer start times divided by \(n\) approach the stated times, and the errors in the moving origins and pins are \(O(1/N)\) and \(O(1/a_n)\) in scaled units.
+By metric composition and commutation with maxima, the resulting limit is exactly the shifted maximum in a single landscape.
+This proves the induction.
+Initial profiles converging jointly in law independent of the clocks are treated by conditioning as in Section~13.2.
+
+Finally take any subsequential vector limit at a common endpoint.
+For every fixed \(\alpha\) its shifted maximum has the law just proved, by continuity of this scalar map.
+The event that the maximum is at most zero determines the joint distribution function at \(\alpha\), including at atoms, since we compare the two \emph{limiting laws}.
+This proves \eqref{eq:39}.
+For different endpoints the thresholds needed to determine a general vector law can depend on both the input and the endpoint.
+We have proved the continuous field law for each single shifted maximum and the joint law into one endpoint.
+Identification of the entire coupled random transition map is a separate question.
+\end{proof}
+
+\clearpage
+\section*{Acknowledgments and data availability}
+\phantomsection\addcontentsline{toc}{section}{Acknowledgments and data availability}
+Peiwei Wu and Qian Peng conceived the research program, formulated the proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+The accompanying program \texttt{verify.py} uses exact arithmetic to check
+finite examples of the discrepancy couplings, block estimates, Gaussian
+identities and comparison bounds. It requires no external data. The
+tightness, infinite-dimensional estimates and convergence arguments are
+analytic.
+
+\begin{thebibliography}{GP20}
+\phantomsection\addcontentsline{toc}{section}{References}
+\small
+
+\bibitem[ACH]{ACH}
+A. Aggarwal, I. Corwin and M. Hegde.
+\href{https://arxiv.org/abs/2412.18117}{KPZ fixed point convergence of the ASEP and stochastic six-vertex models}.
+arXiv:2412.18117.
+
+\bibitem[BKS]{BKS}
+M. Balázs, J. Komjáthy and T. Seppäläinen.
+\href{https://www.numdam.org/item/AIHPB_2012__48_1_151_0/}{Microscopic concavity and fluctuation bounds in a class of deposition processes}.
+\emph{Ann. Inst. Henri Poincaré Probab. Stat.} \textbf{48} (2012), no.~1, 151--187.
+
+\bibitem[DOV]{DOV}
+D. Dauvergne, J. Ortmann and B. Virág.
+\href{https://doi.org/10.4310/ACTA.2022.v229.n2.a1}{The directed landscape}.
+\emph{Acta Math.} \textbf{229} (2022), no.~2, 201--285.
+
+\bibitem[GGP]{GGP}
+L. Gräfner, M. Gubinelli and N. Perkowski.
+\href{https://arxiv.org/abs/2612.39570}{The infinitesimal generator of the KPZ fixed point}.
+arXiv:2612.39570.
+
+\bibitem[GP]{GP}
+M. Gubinelli and N. Perkowski.
+\href{https://doi.org/10.1090/jams/889}{Energy solutions of KPZ are unique}.
+\emph{J. Amer. Math. Soc.} \textbf{31} (2018), no.~2, 427--471.
+
+\bibitem[GP20]{GP20}
+M. Gubinelli and N. Perkowski.
+\href{https://doi.org/10.1007/s00440-020-00996-5}{The infinitesimal generator of the stochastic Burgers equation}.
+\emph{Probab. Theory Related Fields} \textbf{178} (2020), nos.~3--4, 1067--1124.
+
+\bibitem[IS]{IS}
+T. Imamura and T. Sasamoto.
+\href{https://arxiv.org/abs/1701.05991}{Fluctuations for stationary \(q\)-TASEP}.
+arXiv:1701.05991.
+
+\bibitem[MQR]{MQR}
+K. Matetski, J. Quastel and D. Remenik.
+\href{https://doi.org/10.4310/ACTA.2021.v227.n1.a3}{The KPZ fixed point}.
+\emph{Acta Math.} \textbf{227} (2021), no.~1, 115--203.
+
+\bibitem[NQR]{NQR}
+M. Nica, J. Quastel and D. Remenik.
+\href{https://doi.org/10.1017/fms.2020.56}{One-sided reflected Brownian motions and the KPZ fixed point}.
+\emph{Forum Math. Sigma} \textbf{8} (2020), e63.
+
+\bibitem[Wu]{Wu}
+X. Wu.
+\href{https://doi.org/10.1214/25-AOP1788}{The KPZ equation and the directed landscape}.
+\emph{Ann. Probab.} \textbf{54} (2026), no.~3, 1212--1257.
+\end{thebibliography}
+\end{document}
