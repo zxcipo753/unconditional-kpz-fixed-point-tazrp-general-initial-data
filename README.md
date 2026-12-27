@@ -1,3 +1,5 @@
+Archive: https://doi.org/10.5281/zenodo.25680492 (Concept DOI: https://doi.org/10.5281/zenodo.25680491)
+
 # From stationary currents to the KPZ fixed point for totally asymmetric zero-range processes
 
 **Peiwei Wu and Qian Peng** · December 27, 2026  
