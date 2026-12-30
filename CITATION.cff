@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the accompanying manuscript when using these results or the verification program."
 title: "The KPZ fixed point for totally asymmetric zero-range processes and finite-range exclusion"
 type: software
-version: 2.0.0
+version: "2.0.1"
 authors:
   - family-names: Wu
     given-names: Peiwei
@@ -11,7 +11,7 @@ authors:
     given-names: Qian
     orcid: "https://orcid.org/0009-0009-2486-2485"
     email: qianpeng@student.unimelb.edu.au
-date-released: 2026-12-27
+date-released: "2026-12-27"
 repository-code: "https://github.com/zxcipo753/unconditional-kpz-fixed-point-tazrp-general-initial-data"
 preferred-citation:
   type: unpublished
@@ -26,7 +26,7 @@ preferred-citation:
       email: qianpeng@student.unimelb.edu.au
   year: 2026
   month: 12
-  notes: "Manuscript dated December 27, 2026. The archive identifier in this file refers to the preceding deposit."
+  notes: "Manuscript dated December 27, 2026. The DOI identifies the series. Deposit 2.0.0 is 10.5281/zenodo.25692150. Revised sources have no separate version DOI."
 keywords:
   - KPZ fixed point
   - totally asymmetric zero-range processes
@@ -36,4 +36,4 @@ keywords:
   - directed landscape
   - second-class particles
   - stochastic Burgers equation
-doi: "10.5281/zenodo.25680492"
+doi: "10.5281/zenodo.25680491"

@@ -1395,21 +1395,37 @@ def rare_defects():
                 require(abs((ce+co)*X*Y/2)<=-ce*(X*X+Y*Y)/4,
                         "coefficient per site, two residues per period")
                 coefficients+=1
-    # gamma = eps^g, K = eps^-b. Exponents exclude logarithms.
-    g,b=Q(1,15),Q(1,5)
-    exchange=Q(1,2)-b-3*g/2
-    require(b>g and exchange==b and b-g==2*g,"entropy powers")
-    # Check that every selected strict loss can be paid for with a fixed eta.
-    for i in range(1,100):
-        alpha=g*Q(i,100)
-        eta=(g-alpha)/2
-        exponent=b-g*(1+eta)/(1-eta)
-        require(exponent/2>alpha and Q(1,4)>alpha and g>alpha,
-                "strict error margins on long horizon")
-    require(1/(1+g)==Q(15,16),"polynomial exponent in n")
+    # Test (43) before the absolute value by averaging all cyclic shifts.
+    telescopes=0
+    for size in (2,3,4):
+        for bits in product((0,1),repeat=2*size):
+            u,v=bits[:size],bits[size:]
+            for k in (1,2,3):
+                for r in (-2,0,1,3):
+                    # Multiply the covariance difference by size*k**2.
+                    left=right=0
+                    for i in range(size):
+                        x=sum(u[(i+a)%size] for a in range(k))
+                        y=sum(v[(i+a)%size] for a in range(k))
+                        left+=k*k*u[i]*v[(i+r)%size]-x*y
+                        signed=0
+                        for a,b in product(range(k),repeat=2):
+                            lo,hi=sorted((b-a,r))
+                            signed+=(1 if r>=b-a else -1)*sum(
+                                v[(i+j)%size] for j in range(lo+1,hi+1))
+                        right+=(u[i]-u[(i+1)%size])*signed
+                    require(left==right,"signed intervals in the two-residue exchange")
+                    telescopes+=1
+    # Powers of epsilon. The horizon M is little-o of epsilon**(-g).
+    g,b,b0=Q(1,5),Q(2,5),Q(9,10)
+    require(6*Q(1,64)+Q(1,8)<Q(1,4),"truncation margin")
+    require(1-2*b-g==0 and b-g==1-b-2*g==g,"entropy powers")
+    require(b0/2-2*g==Q(1,20) and b0>2*g and b0<1 and
+            (1-g)/2>0,"current, boundary and martingale powers")
+    require(1/(1+g)==Q(5,6),"strict lower endpoint in n")
     return dict(defect_order=transitions,domination_parameters=dominations,
-                entropy_pairs=coefficients,interior_exponents=99,
-                limiting_power=str(b-g),strict_lower_endpoint=str(1/(1+g)))
+                entropy_pairs=coefficients,exchange_identities=telescopes,
+                limiting_power=str(g),strict_lower_endpoint=str(1/(1+g)))
 
 
 if __name__=="__main__":
@@ -1853,12 +1869,24 @@ if __name__=="__main__":
 # Appendices Q and I. All probabilities in these tests are rational.
 def queue_capacity():
     from math import gcd
-    traffic = cuts = curvature = powers = stacks = 0
+    traffic = cuts = curvature = powers = stacks = residues = deficits = 0
+    critical = balances = duality = 0
     for mask in product(range(3),repeat=4):
         if not any(mask): continue
         Z = sum((i+1)*z for i,z in enumerate(mask))
         rates = {i+1:Q(z,Z) for i,z in enumerate(mask) if z}
-        if gcd(*rates)!=1: continue
+        h=gcd(*rates)
+        if h!=1:
+            reduced={z//h:h*y for z,y in rates.items()}
+            require(gcd(*reduced)==1 and sum(z*y for z,y in reduced.items())==1,
+                    "Q5 residue normalization")
+            for J in range(1,max(rates)+1):
+                widths=[sum(i%h==a for i in range(1-J,1)) for a in range(h)]
+                caps=[sum(y*min(z,w) for z,y in reduced.items()) for w in widths]
+                require(sum(caps)/h==sum(y*min(z,J) for z,y in rates.items()),
+                        "Q5 sum of boundary currents")
+                residues+=1
+            continue
         r = max(rates)
         total = sum(rates.values())
         routing = {i:x/total for i,x in rates.items()}
@@ -1886,6 +1914,28 @@ def queue_capacity():
                          for z,p in rates.items())
                 require(flow==c,"Q2 constant flow across prefix")
                 cuts+=1
+            if J<r:
+                # u_i=1 is possible only if the stack contains all
+                # predecessors of the first critical site.
+                sites=[i for i in range(1,20) if u[i]==1]
+                require(bool(sites)==(J>r-min(rates)) and
+                        (not sites or sites[0]==r-J+1),"Q7 first critical site")
+                if set(rates)=={3,4} and J==3:
+                    require(sites==[2,3,6],"Q7 two levels of full supply")
+                critical+=1
+                # Conservation for arbitrary test masses, independently of
+                # the nonlinear equation determining the actual k_i.
+                q={i:Q(0) for i in range(1-r,1)}
+                K=Q(0)
+                for i in range(1,20):
+                    mass=Q(i,7) if u[i]==1 else Q(0)
+                    K+=mass
+                    q[i]=(mass+sum(x*q[i-z] for z,x in rates.items()))/total
+                    through=sum(x*sum(q[h] for h in range(i-z+1,i+1))
+                                for z,x in rates.items())
+                    require(through==K and (u[i]>0 or not q[i]),
+                            "Q12 prefix deficit balance")
+                    balances+=1
             traffic+=1
             for rho in (Q(1,6),Q(1,3),Q(2,3),1,Q(5,2),8,24):
                 rho=Q(rho)
@@ -1907,7 +1957,43 @@ def queue_capacity():
                         (x>0 or x<=-J or H(x)-H(x-1)==n*n),
                         "Q5 finite stacks")
                 stacks+=1
+    # Constant-service flux as an algebraic check of the tangent loss.
+    # The supply c here is externally thinned, not a finite-stack deficit.
+    for rho in (Q(1,3),Q(1),Q(5,2),Q(8)):
+        z=rho/(1+rho)
+        v=1/(1+rho)**2
+        lam=2/(1+rho)**3
+        for i in range(1,10):
+            c=z*Q(i,10)
+            d=c/(1-c)
+            require(z-c-(rho-d)*v==(z-c)**2/(1-c) and
+                    1/(1-z)==lam/(2*v*v),"Q8 quadratic coefficient")
+            deficits+=1
+    b=Q(2,3)
+    require(1-b+(2*b-1)==1-b+b/2==b and b-1==-Q(1,3),
+            "Q9 dyadic time powers")
+    # Equal rates at 3,4 with J=3, alpha=1/8. In units of k_2=k_3,
+    # the second-level mass z solves z*(1+z)^8=1. Test the factor beta
+    # on the integrated upstream deficit by isolating the root.
+    beta=Q(8,9)
+    lo,hi=Q(1,5),Q(1,4)
+    require(lo*(lo+1)**8<1<hi*(hi+1)**8 and lo*(lo+1/beta)**8>1,
+            "Q12 cumulative versus instantaneous deficit")
+    for alpha in (Q(1,16),Q(1,8),Q(1,5),Q(1,4)):
+        beta=1/(1+alpha)
+        b=1/(2-beta)
+        require(b*beta==2*b-1==1/(1+2*alpha) and
+                (b*beta>Q(2,3))==(alpha<Q(1,4)),"Q10 scaling")
+        for v,lam,t,w,y in product((Q(1,5),Q(1),Q(2)),repeat=5):
+            x=w*lam*t/v-v*y
+            reward=w*y/beta
+            lower=reward-max(0,x+v*y)**2/(2*lam*t)
+            upper=reward-w*y-w*x/v+t*lam*w*w/(2*v*v)
+            require(x+v*y>0 and lower==upper,"Q11 matching dual costs")
+            duality+=1
     return dict(kernels=powers,traffic_profiles=traffic,conserved_cuts=cuts,
+                critical_tests=critical,deficit_balances=balances,dual_costs=duality,
+                residue_sums=residues,quadratic_deficits=deficits,
                 exact_gap_tests=curvature,stack_sites=stacks,
                 one_site="1/60",two_sites="0")
 

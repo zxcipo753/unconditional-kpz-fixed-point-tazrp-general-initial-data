@@ -14,8 +14,11 @@
 \newtheorem{result}{Theorem}
 \newtheorem{principal}{Theorem}
 \renewcommand{\theprincipal}{\thesection}
+\newtheorem*{selection}{Finite-time selection criterion}
 \newtheorem*{propagation}{Uniform propagation lemma}
 \newtheorem*{ordercriterion}{Order criterion}
+\newtheorem*{criticalstack}{Proposition Q.1}
+\newtheorem*{criticalnetwork}{Proposition Q.2}
 \raggedbottom
 \setlength{\emergencystretch}{2em}
 \setlength{\parindent}{1.35em}
@@ -42,22 +45,26 @@ zero-range processes and finite-range exclusion}
 \maketitle
 
 \begin{abstract}
-We prove convergence to the KPZ fixed point for totally asymmetric
-nearest-neighbor zero-range processes with bounded concave service rates
-satisfying a subexponential condition on the increments, and for exclusion
-with any fixed finite-range kernel of nonzero drift whose support generates
-the integers. Under the common Poisson clocks the kernel from point sources
-converges locally uniformly in both space-time arguments off the diagonal.
-For nonempty upper semicontinuous initial profiles we characterize
-positive-time convergence by local hypograph convergence and upper tail
-control. The same landscape governs cumulative priority fields in a common
-frame. Overtaking in exclusion destroys exact height order. We obtain a
-logarithmic comparison error and use stationary trials to propagate a
-lower bound from one cut. For zero-range jumps that skip sites, a boundary
-current calculation shows why the ordinary trace can fail even at Euler
-scale. We also identify the effective initial trace for changing
-nearest-neighbor bias and the past information needed to initialize
-several evolutions at stopping times.
+At each interior density we prove convergence to the KPZ fixed point
+for totally asymmetric nearest-neighbor zero-range processes with
+bounded concave service satisfying the strict increment and
+subexponential bounds (S38), and for every fixed finite-range exclusion
+kernel of nonzero drift whose support generates the integers.
+Under common clocks the point-source kernel converges to the directed
+landscape locally uniformly in both space-time arguments for \(s<t\).
+For starts independent of future clocks, convergence to a finite
+continuous field on all positive times is equivalent to local hypograph
+convergence to a nonempty profile and tightness of the upper excess
+over every positive parabola on each Euler window.
+For exclusion with overtaking we control the loss of height order
+by a logarithmic error and propagate a lower bound from a single cut.
+For changing nearest-neighbor bias we determine the correction to
+that cut and the effective initial trace. For zero-range jumps past
+a server, stacks with the same trace can have different Euler currents.
+At capacity, if the service deficit is asymptotic to \(A k^{-\alpha}\),
+\(0<\alpha<1/4\), and a downstream queue receives full traffic,
+we find a deterministic excess of order \(n^{1/(1+2\alpha)}\)
+along the characteristic even for permanent supply.
 \end{abstract}
 
 \section*{Introduction}
@@ -76,13 +83,18 @@ several adjacent large queues with the same rescaled initial hypograph.
 \paragraph{From stationary data to a point source.}
 Matetski, Quastel and Remenik \cite[Theorem~3.13]{MQR} obtained the KPZ
 fixed point for totally asymmetric simple exclusion with general initial
-data. Aggarwal, Corwin and Hegde \cite[Theorem~2.10]{ACH} proved
-fixed-parameter convergence for asymmetric exclusion and the stochastic
-six-vertex model at prescribed times. Quastel and Sarkar \cite{QS}
-studied a comparison for finite-range exclusion and subsequently reported
-a gap in the argument. Xuyang Peng \cite[Theorems~1.1--1.2]{XP} proved
+data. At fixed asymmetry, Aggarwal, Corwin and Hegde proved spatial
+kernel convergence for colored ASEP on any prescribed countable set
+of time pairs \cite[Theorem~2.12]{AC}, and convergence from general
+starts in the basic coupling at prescribed times
+\cite[Theorem~2.10]{ACH}. Our kernel limit includes tightness as
+both times vary away from the diagonal. For finite-range exclusion
+we avoid the comparison affected by the gap reported by Quastel and
+Sarkar \cite{QS}. Xuyang Peng \cite[Theorems~1.1--1.2]{XP} proved
 finite-range convergence at equilibrium and for uniformly integrable
-changes of Bernoulli data with a convergent initial profile. Conditioning
+changes of Bernoulli data with a locally uniformly convergent initial
+profile. The replicas in the conditional-law result there use independent
+clocks given the start. Here distinct starts use the same arrows. Conditioning
 on a stationary walk close to a prescribed continuous function on a
 compact interval can exploit this information. Such conditioning cannot
 supply a continuous lower comparison at an isolated finite point of an
@@ -98,7 +110,14 @@ fluctuation scale for a class of rates. To identify the space-time law we
 tilt the split of the particle total in each of many disjoint blocks.
 The perturbation leaves the heights at block boundaries unchanged.
 This permits a summable replacement in the weak current equation.
-A comparison at positive viscosity then selects the stationary law.
+To select the stationary law we follow the positive-viscosity strategy
+of Gräfner, Gubinelli and Perkowski \cite{GGP}, including the
+exterior response comparison developed in \cite{Obs}. Section~\ref{sec:9}
+proves the implication we need on a finite time interval. A common
+one-sided bound survives conditioning on the present slope. It controls
+the viscous error for tests of arbitrary duration, so a rectangle
+identity determines the transition law without a Markov assumption
+on the subsequential limit.
 
 \paragraph{The common field.}
 Write \(\mathcal L\) for the directed landscape in the normalization
@@ -119,11 +138,18 @@ list of evolutions. Theorems~\ref{thm:4} and \ref{thm:5} identify the
 sharp upper condition and recover the input law from the positive-time
 field. Theorem~\ref{thm:6} describes several characteristic frames.
 
-For example, jumps of lengths two and three, each at rate \(1/5\), give
-drift one with no nearest-neighbor moves. Our comparison under these
-very arrows loses only a logarithmic number of height units on polynomial
-boxes. We first identify a limiting flow on continuous tests by adapting
-the exchange argument of Dauvergne and Zhang \cite{DZ}. We then compare
+Consider the example in \cite{XP} with jumps of lengths two and three,
+each at rate \(1/5\). No directed path has displacement one.
+We count negative discrepancies against a \emph{shifted} count of
+positives in \eqref{e:F3}. Each exposed pair now admits a fixed
+local sequence of arrows forcing a cancellation. This gives a
+logarithmic bound for the loss of order on polynomial boxes.
+To identify the flow on continuous tests we adapt the exchange
+argument of Dauvergne and Zhang \cite{DZ} and the ordered
+comparison of \cite[(8.4)]{GRSZ}. Here the image of a maximum
+need not be the maximum of the images. We estimate the expected gap
+between the images of the larger and smaller barriers, which needs
+only the individual transition laws. We then compare
 a moving family of stationary trials to curved barriers. The resulting
 one-cut estimate recovers point sources with no assumption of an exact
 microscopic maximum identity.
@@ -132,13 +158,23 @@ microscopic maximum identity.
 In nearest-neighbor exclusion with decreasing relative bias, the full
 stationary window is larger than the window in which every ordinary
 initial hypograph suffices. Theorem~\ref{thm:3} distinguishes them.
+The sufficient stationary regime at density \(1/2\) also appears in
+\cite[Theorem~14.1]{Obs}. Indeed at mesh \(\epsilon\) in (2.3)
+there, \(n\) is of order \(\epsilon^{-3/2}\) and
+\(W/n^{1/3}\) is of order the viscosity parameter. We treat
+interior densities, prove necessity and resolve singular starts.
 Theorem~\ref{thm:7} treats slow communication between residue classes.
 For totally asymmetric finite-range zero-range dynamics,
 Theorem~\ref{thm:Q} computes the current supplied by a finite stack.
 Within \eqref{eq:38} the ordinary-cut assertion for every interior
 density and every admissible linearly upper-bounded start holds exactly
 for jumps of length one. The proof distinguishes failure at Euler scale
-from the fluctuation question at the capacity threshold.
+from a slower supply deficit at equality. In Proposition~Q.1 the
+first variation at a characteristic vanishes and the square of that
+deficit determines the leading correction. For wider stacks a
+downstream queue can accumulate particles even with constant supply.
+The delay in Proposition~Q.2 is the maximum of that early accumulation
+minus the parabolic cost of starting later.
 
 \paragraph{Reading the proofs.}
 Part~I gives the scalar zero-range argument, including the finite-horizon
@@ -1024,12 +1060,35 @@ Letting \(\delta\) tend to zero proves \eqref{eq:5}.
 
 \section{A direct test against positive viscosity}\label{sec:9}
 
-This section proves the selection step needed here.
-We follow the method of Gräfner, Gubinelli and Perkowski in \cite[\S\S~4--5 and Appendix A]{GGP}.
-To avoid assuming any inviscid generator or uniqueness statement, we work on finite time intervals.
-We derive the viscous test estimates, prove the extension of \eqref{eq:5} to those tests, bound the error by conditioning on a short Brownian interval and pass directly to the landscape.
-The only stochastic PDE inputs are the \emph{positive} viscosity energy solution results of \cite{GP} and the heat kernel representation and scaling limit in \cite{Wu}.
-We give details of the Gaussian estimates since a formal skew-symmetry argument with two rough functions would fail.
+We isolate the implication used for both microscopic currents. It is
+the selection direction of the one-sided comparison of Gräfner,
+Gubinelli and Perkowski \cite[Theorem~5.3 and Corollary~5.4]{GGP},
+in the following finite-time form.
+
+\begin{selection}
+Let \(u\) have continuous distribution-valued paths on \([0,T_*]\)
+and standard white-noise marginals. Suppose \eqref{eq:5}--\eqref{eq:7}
+hold for every past product and every interval of Section~\ref{sec:3}
+in this time range, with a common positive linear majorant in
+\eqref{eq:7} for each product and interval. Then \(u\) has the law of
+the derivative of \eqref{eq:8} on \([0,T_*]\).
+\end{selection}
+
+Here is the mechanism. The majorant of the response of the conditional past increases
+under an exterior height addition.
+The mass assigned to an interior point by the heat kernel decreases
+under that same addition. Conditioning on a short interior interval
+therefore bounds the product of the two responses. This gives
+\eqref{eq:C9} for a viscous test of duration \(h\) independent of the
+past interval \([s,t]\). Varying the two intervals then identifies
+the process by a rectangle identity.
+
+We give the argument, following \cite[\S\S~4--5 and Appendix A]{GGP}.
+We use the positive-viscosity energy solution results of \cite{GP}
+and the heat kernel representation and scaling limit in \cite{Wu}.
+No domain characterization of the inviscid generator is needed.
+The point of \eqref{eq:C3} and \eqref{eq:C5} is to justify a pairing
+for which formal skew-symmetry of two rough functions would not suffice.
 
 \subsection{Gaussian notation and the two parts of the current}\label{sec:S9.1}
 
@@ -1126,7 +1185,7 @@ For polynomial cylinders \(Z\) the reversed energy equation gives
 \]
 In detail, apply the chain rule to the reversed process and multiply by \(\Phi\) at its starting time.
 The martingale term has zero expectation.
-The integrated Wick-square drift against a smooth test is the limit in \(L^p(C^\alpha)\), \(\alpha<3/4\), of the corresponding smooth squares, by \cite[Corollary 3.17]{GP} after time rescaling.
+The integrated Wick-square drift against a smooth test is the limit in \(L^p(C^\alpha)\), \(\alpha<3/4\), of the corresponding smooth squares, by \cite[Corollary 3.17]{GP} after time rescaling, taking \(e=1/N\) along integer reciprocals here.
 The tested process itself is \(C^\gamma\), \(\gamma<1/2\), with all finite moments by its Brownian part, the linear drift and that same bound.
 Take \(\alpha+\gamma>1\).
 The nonlinear part of the chain rule is then a Young integral and is obtained by replacing just its integrator by the smooth integral.
@@ -1170,8 +1229,16 @@ Indeed the fiber argument in Section~\ref{sec:5} gives the norm bound and Gaussi
 for polynomial cylinders.
 This proves simultaneous linearity on a countable rational test space dense in the smooth compact test topology, taken separately on each integer box.
 Uniform extension and the representation theorem on \(C_0(\mathbb R)\) give the measure, and approximation in the displayed identity identifies each further smooth test.
-The same construction gives the positive measure \(M\) in \eqref{eq:7}, using \(L\) and the atom \(D_0\delta_0\) from Section~\ref{sec:5}.
-In particular \(|m_F|\le M\) and \(M(\mathbb R)\le D_0\).
+For the majorant in \eqref{eq:7}, choose a countable rational
+test space with smooth cutoffs equal to one on each integer box.
+Positivity and the mass bound extend the functional to \(C_0\) by
+uniform approximation, since a cutoff bounds the absolute error on
+each box. The resulting measure \(M\) represents \(M_a\) almost surely
+for each further test \(a\) by the same bound. In Section~\ref{sec:5}
+it is the derivative measure of \(L\) plus \(D_0\delta_0\).
+On a countable dense family of nonnegative bumps, \(M\pm m_F\)
+are both nonnegative by \eqref{eq:7}. Uniform approximation on compact
+sets makes these positive measures, so \(|m_F|\le M\) and \(M(\mathbb R)\le D_0\).
 All measures are weakly measurable by this construction.
 
 We claim that on polynomials the form
@@ -1322,7 +1389,10 @@ form identity, \eqref{eq:C3} and \eqref{eq:C7}. Hence \eqref{eq:C8} proves
  \left\langle F_t-F_s,\int_0^h P^\nu_r\Phi\,dr\right\rangle\right|
  \le \nu h D_0\|b\|_\infty . \tag{C9}\label{eq:C9}
 \]
-The bound does not require any regularity of \(F\) in the domain of \(L_0\).
+Here \(e\downarrow0\) has already been taken at fixed \(\nu\).
+The constants controlling the short Brownian interval need not be
+uniform as \(\nu\downarrow0\). There is no domain assumption on \(F\)
+for \(L_0\).
 
 Let \(P_h\) be the transition operator on slopes given by \eqref{eq:8}. For clarity, in \eqref{eq:8}
 \(\mathfrak h_t=\mathcal H(\sqrt2 B)(t,\cdot)\), with fresh independent landscape increments on successive
@@ -1351,7 +1421,7 @@ In particular
 \[
  E[\Psi\Phi(u_t)]=E[\Psi(P_{t-s}\Phi)(u_s)].
 \]
-Cylinder products determine the past by a monotone class argument. Starting from white noise this identifies the entire slope process with the derivative of \eqref{eq:8}. No Markov assumption about a weak limit was made.
+Cylinder products determine the past by a monotone class argument. Starting from white noise this identifies the entire slope process with the derivative of \eqref{eq:8}. This proves the criterion without a Markov assumption on the weak limit. \hfill\(\square\)
 
 \section{Recovering the vertical coordinate}\label{sec:10}
 
@@ -2166,7 +2236,9 @@ Whether the KPZ limit holds in this case remains open here.
 There is a further consequence for the joint law of several evolutions. It uses the interval estimate as well as the conditional-law assertion.
 \begin{theorem}[Common endpoint]\label{thm:joint}
 Assume the common linear upper bound of Theorem~\ref{thm:main}, with tight constants in the random case. Allow any rate covered by Theorem~\ref{thm:rates}.
-Consider a finite list of starting times \(s_i\ge0\) and inputs converging jointly in the hypograph topology to \(f_i\).
+Consider a finite list of starting times \(s_i\ge0\) and inputs converging jointly in the hypograph topology
+to upper semicontinuous \(f_i:\mathbb R\to[-\infty,\infty)\), each
+finite somewhere almost surely.
 The list of initial data is independent of the clocks.
 Use one set of clocks in absolute space and time.
 At microscopic time \(k_i=\lfloor ns_i\rfloor\) put the \(i\)-th profile at the moving origin, meaning that its absolute height at \(p_i+j\) is
@@ -2319,8 +2391,8 @@ profile at its own start we use these coordinates for the trace. At a single cut
 Define \(K_n(x,s;y,t)\) by starting this wedge at time \(k\), with \(h=d_k(i)\), and reading its rescaled
 ordinate at time \(l>k\), cut \(j_*\) with \(y=(j_*-vl)/N\). Use integer times and cuts at vertices.
 Interpolate in the two moving spatial coordinates, then in the two times at fixed spatial coordinates. Only
-compacts of \(s<t\) matter. Undefined grid values near the diagonal or left of the finite region in Z can
-have any finite placeholder, since they eventually never enter any fixed compact. All field limits below use
+compacts of \(s<t\) matter. Undefined grid values near the diagonal or left of the finite region in Z are
+assigned the deterministic placeholder zero, since they eventually never enter any fixed compact. All field limits below use
 the topology of uniform convergence on compacts. The standard directed landscape \(\mathcal L(x,s;y,t)\) has
 parabola \(-(x-y)^2/(t-s)\) and stationary Brownian variance two.
 
@@ -2845,7 +2917,9 @@ prescribed finite tips. The scalar law gives
  \left(\max_i(u_i+M_{s,t}(x_i,y))\right)_y
  \ \stackrel d=\ \left(\max_i(u_i+\mathcal L(x_i,s;y,t))\right)_y.   \tag{14}\label{e:14}
 \]
-The equality is of profiles. This verifies the two hypotheses \eqref{e:13} and \eqref{e:14} for the
+The equality is of profiles for every finite list. The restriction
+to single sources would lose precisely the information needed here,
+as discussed in \cite[Remark~1.2(1)]{DZ}. This verifies the two hypotheses \eqref{e:13} and \eqref{e:14} for the
 identification proof in Appendix~\ref{app:B}. It follows that all these kernels have the joint landscape
 law. Each included continuous trial has limit its own landscape evolution on that \emph{same} landscape,
 since it dominates shifted reference sources at a dense set up to vanishing errors and has the same marginal
@@ -2873,7 +2947,8 @@ vanish by the preceding tightness estimates.
 
 On such a realization consider any converging sequence of source and target vertices, with strictly positive
 limiting separation. More generally let profiles at these sources have a common linear upper envelope and
-ordinary upper sequential limit at most \(f\). For the upper comparison choose a rational polygonal majorant
+ordinary upper sequential limit at most an upper semicontinuous \(f\)
+finite somewhere with the same linear upper bound. For the upper comparison choose a rational polygonal majorant
 \(U\) with a strictly positive buffer above \(f\) on every compact, and tails of slope in absolute value
 strictly greater than \(D+1\), where \(D>C+2\). Use the countable family with rational breakpoints, heights
 and tail slopes. Start the trial at a rational time immediately \emph{before} the limiting start. At the
@@ -3135,10 +3210,16 @@ lower function under the positive convolution. To justify the exponential factor
 arbitrarily large distances, in the calculation of Section~\ref{main:7.2} keep the original bound
 \(e^{-|\bar X|/\sqrt{\bar d}}\) for the convolved exponential and its quadrature errors. The output scale
 \(d'\) exceeds \(\bar d\) by a fixed factor. For the Gaussian use \(G_l*G_{\bar d}=G_{l+\bar d}\) and the
-same derivative estimate at \(d'\). The term \(u^3\) accounts for rounding the parameters. The stochastic
-errors relative to \(E_{d'}\) have spatial supremum norm in \(L^{p_*}\) at most \(C_{p_*}u^{1/4}\) by
-\eqref{e:16} and the strict width increase. Except with probability \(C_{p_*}u^{p_*/8}\) per trial they are
-at most \(u^{1/8}E_{d'}\).
+same derivative estimate at \(d'\). The term \(u^3\) accounts for rounding the parameters.
+For the stochastic error use a single event for each rounded template and duration \(l\).
+The cell estimate following \eqref{e:19} has decay
+\(\exp(-|\bar X|/\sqrt{\bar d})\). Summing over cells bounds the
+spatial supremum of the error divided by \(E_{5\bar d/4}(\bar X)\)
+in \(L^{p_*}\) by \(C_{p_*}u^{1/4}\). For every start represented by this template,
+\(E_{5\bar d/4}(\bar X)\le C E_{d'}(X)\), since
+\(d'\ge3d/2\), \(\bar d-d\le u^4\) and \(|X-\bar X|\le u^3\sqrt u\).
+Thus except with probability \(C_{p_*}u^{p_*/8}\) per trial the errors
+are at most \(u^{1/8}E_{d'}(X)\) for all those starts.
 
 To close the induction, for some absolute \(C_2\) use
 \[
@@ -3513,14 +3594,19 @@ probability along this subsequence. This proves necessity. \(\square\)
 
 \subsection{Recovering the input from the output}\label{main:10.5}
 
-The necessity proof has a useful consequence even when convergence of the inputs is unknown. Fix the
-starting time at zero. Allow arbitrary deterministic or random initial profiles independent of the future
+We recover the law of the input from the law of its evolution by
+approaching the initial time. A different inverse problem is treated
+by Rahman \cite[Theorems~1--2]{Rah}, who recovers the landscape itself
+from the history of the narrow-wedge fixed point. Our argument below
+uses the variational formula and the estimates on the input tails.
+
+Fix the starting time at zero. Allow arbitrary deterministic or random initial profiles independent of the future
 clocks. In Z assume finite observations at each positive-time compact with probability tending to one, or
 count a missing value as \(-\infty\) when testing tightness. Arbitrary placeholders for a missing
 macroscopic output must not be used to infer tightness.
 
 \begin{result}[Input characterization]\label{thm:5}
-The following two assertions are equivalent.
+In Z, and in E with \(L\to\infty\), the following two assertions are equivalent.
 
 \begin{enumerate}
 \item The output field converges in law locally uniformly on all positive times to a finite continuous field.
@@ -3736,7 +3822,13 @@ There is a stronger form of the counterexample in Section~\ref{main:10.3}. Even 
 opportunities per site to transfer between classes need not suffice on the KPZ scale. We first give an exact
 law of large numbers for this transition. The proof uses the relative entropy method of Yau \cite{Yau},
 applied here to exclusion, with a finite collection of densities on the residue classes. It needs only a
-finite-box exchange estimate, which we include.
+finite-box exchange estimate for the law of large numbers. For the longer
+time estimate we retain the fast entropy dissipation. Averaging a difference of
+two correlations over translations then gains a factor of the defect density
+on each of the two residue classes. For the related hydrodynamic
+relaxation of several lanes see \cite[Theorem~3.1]{ABBS}. A change of
+residue here may also change the longitudinal coordinate. We track
+the integrated current error even when its Euler limit is zero.
 
 \begin{result}[Slow communication between residue classes]\label{thm:7}
 Let \(A_z,B_z\) be two fixed nonnegative finite-range rate arrays on nonzero integer jumps. Suppose \(\sum z
@@ -3772,10 +3864,20 @@ other rates to zero, the alternating word gives
            D_0(t)=t/4,\qquad D_\ell(t)=\frac{1-e^{-4\ell t}}{16\ell}
                      \quad(0<\ell<\infty).                           \tag{37}\label{e:37}
 \]
-For either of these examples whenever \(n\varepsilon_n\to\infty\) and
-\(n\varepsilon_n=O(\varepsilon_n^{-\alpha})\) for some \(0<\alpha<1/15\), the centered height at the
-characteristic, in \(n^{1/3}\) units, diverges to \(+\infty\) in probability at time one. The claim of
-sharpness in \eqref{e:36} concerns the law of large numbers.
+
+More generally let \(d=2\), \(b_{\rm o}=\sum_{z\ {\rm odd}}B_z>0\),
+\(\varepsilon=\varepsilon_n\) and \(M=n\varepsilon\).
+If \(M\to\infty\) and \(M=o(\varepsilon^{-1/5})\), then for each fixed \(T_1<\infty\),
+\[
+ \sup_{0\le t\le T_1}
+ \left|\varepsilon\{H_{nt}(0)+nt/4\}
+      -\frac{1-e^{-4b_{\rm o}Mt}}{16b_{\rm o}}\right|
+             \ \longrightarrow\ 0\quad\text{in probability}.        \tag{38}\label{e:38}
+\]
+Thus for alternating data the centered height at the characteristic
+in \(n^{1/3}\) units diverges to \(+\infty\) in probability at time one,
+in particular for \(\varepsilon_n=n^{-r}\) with \(5/6<r<1\).
+The sharpness assertion in \eqref{e:36} concerns the law of large numbers.
 \end{result}
 
 \par\noindent\emph{Proof.} The vector field in \eqref{e:35} conserves the mean. Its smallest entry is
@@ -3784,7 +3886,7 @@ unique global solution in the cube. For each \(z\), abbreviating \(a=r_i,\ b=r_{
 residue cycles gives
 \[
  \sum_i (b-a)a(1-b)=-\tfrac12\sum_i(b-a)^2+\tfrac13\sum_i(b-a)^3
-                          \le-\tfrac16\sum_i(b-a)^2.                 \tag{38}\label{e:38}
+                          \le-\tfrac16\sum_i(b-a)^2.                 \tag{39}\label{e:39}
 \]
 Indeed the linear-in-\(a\) part uses the telescoping squares, and the \(ab\) part the telescoping cubes.
 This bounds \(d\dot V/2\) after weighting by \(B_z\) and summing. Connectedness and the strictly positive
@@ -3803,9 +3905,13 @@ relative entropy per site satisfies
 \[
       \lim_{n\to\infty}\limsup_{J\to\infty}
             \sup_{0\le u\le C} h(u)=0,\qquad
-                h(u)=J^{-1}H(\mu_u\mid\nu_u).                        \tag{39}\label{e:39}
+                h(u)=J^{-1}H(\mu_u\mid\nu_u).                        \tag{40}\label{e:40}
 \]
-Ring sizes are taken greater than twice the jump range. Equivalently one may take the size limit through multiples of \(d\,j!\) as \(j\to\infty\).
+Take ring sizes larger than twice the range, for instance multiples
+of \(d\,j!\) as \(j\to\infty\). Without exact divisibility by a box
+length \(m\in d\mathbb N\), the box entropy bound below becomes
+\(Jh/\lfloor J/m\rfloor\) by discarding a remainder. This gives
+the same size limit for every sequence of multiples of \(d\).
 
 To prove this, use the constant Bernoulli product \(\pi\) of mean \(\rho\) as a second reference. It is
 invariant separately for each displacement on a ring by summing \(\eta_{i+z}-\eta_i\). The derivative of
@@ -3848,29 +3954,29 @@ exchange bound just proved changes the time integral up to any \(u\le C\) by at 
 \(K\), even if an original endpoint is outside the box. The product of the two block averages is bounded
 above in absolute value by half the sum of their squares. For either centered average \(\bar\xi\) we have
 \[
-            E_{\mu_u}\bar\xi^2\le C_d h(u)+C_d/K .                   \tag{40}\label{e:40}
+            E_{\mu_u}\bar\xi^2\le C_d h(u)+C_d/K .                   \tag{41}\label{e:41}
 \]
 In fact the entropy of the box marginal against its product reference is at most \(Kd\,h(u)\), by partition
 into translated boxes and superadditivity relative to a product. Under the reference \(E\exp(c K\bar\xi^2)\)
 is bounded uniformly in \(K,u\) for small absolute \(c>0\), by the bounded independent variable tail bound.
-The entropy inequality, obtained by Jensen's inequality after changing measure, proves \eqref{e:40}.
+The entropy inequality, obtained by Jensen's inequality after changing measure, proves \eqref{e:41}.
 
 Since \(h(0)=0\), integration gives
 \(h(u)\le C_{\delta,d,B}\int_0^u h(v)\,dv+C_{\delta,d,B}C/K+C_{K,C,\delta}\sqrt{\varepsilon_n}\).
 Take the ring limit, \(n\to\infty\) and \(K\to\infty\) in that order after Grönwall's inequality. This
-proves \eqref{e:39}. For each fixed spatial block the box entropy estimate and Pinsker's inequality imply
+proves \eqref{e:40}. For each fixed spatial block the box entropy estimate and Pinsker's inequality imply
 convergence in total variation, uniformly over \(u\in[0,C]\) and the location. At fixed \(n\) the ring laws
 pass to the line on any finite time interval by the ordered-path clock bound. No joint limit of the ring
 size and the rare jump rate is required.
 
 For intervals after slow time \(C\), the entropy per site relative to \(\pi\) is nonincreasing. At \(C\) it
 equals \(h(C)+J^{-1}E_{\mu_C}\log(\nu_C/\pi)\). The second term is bounded in absolute value by
-\(C_\delta\max_i|r_i(C)-\rho|\) by the product formula. This goes to zero as \(C\to\infty\) by \eqref{e:38}.
+\(C_\delta\max_i|r_i(C)-\rho|\) by the product formula. This goes to zero as \(C\to\infty\) by \eqref{e:39}.
 Thus each fixed block is close to the homogeneous product law uniformly over all later times in the iterated
 limit. This argument concerns fixed blocks and does not assert closeness in total variation on the entire
 ring.
 
-To pass from local laws to the current, average the instantaneous net rightward current over \(K d\) consecutive cuts. For fixed \(K\) it is a bounded local function. Under a product law in \eqref{e:39} its mean is
+To pass from local laws to the current, average the instantaneous net rightward current over \(K d\) consecutive cuts. For fixed \(K\) it is a bounded local function. Under a product law in \eqref{e:40} its mean is
 \[
        d^{-1}\sum_i r_i(u)(1-r_i(u))+O(\varepsilon_n)
                     =\chi-V(u)+O(\varepsilon_n),
@@ -3900,108 +4006,230 @@ proves \eqref{e:36} for the binary data. The mean and centering used for the per
 requested ones. Since \(V(0)>0\), every finite-\(\ell\) limit has \(D_\ell(t)>0\) for \(t>0\), proving
 necessity by subsequence extraction.
 
-We give the quantitative argument since \(n\varepsilon_n\to\infty\) can look like a sufficient mixing
-hypothesis. For either alternating example write \(\varepsilon=\varepsilon_n,\ M=n\varepsilon\to\infty\).
-Suppose \(M=O(\varepsilon^{-\alpha})\) for some fixed \(0<\alpha<1/15\). Then for every fixed
-\(T_1<\infty\),
+\paragraph{Two residues on longer intervals.}
+We prove \eqref{e:38}. By translating one site we may take the full
+residue to be even. By conservation the resulting change of the scaled
+integrated current is at most \(\varepsilon\). In this proof
+use slow time \(u=b_{\rm o}\varepsilon T\) and write \(B_z/b_{\rm o}\)
+for the slow rates in these units, so the odd rates sum to one.
+Start with independent flips of probability \(\gamma=\varepsilon^{1/5}\).
+A defect is an even hole or an odd particle. Under the moving product
+\(\nu_u\) the defect probability in either residue is
 \[
- \sup_{0\le t\le T_1}
- \left|\varepsilon\{H_{nt}(0)+nt/4\}
-                  -\frac{1-e^{-4Mt}}{16}\right|\ \longrightarrow\ 0
-                        \quad\text{in probability}.                  \tag{41}\label{e:41}
+ p=p(u)=\tfrac12-(\tfrac12-\gamma)e^{-2u},\qquad p'=1-2p .
 \]
-For example one may take \(\varepsilon_n=n^{-r}\) for \emph{every} \(15/16<r<1\). Here \(v=0\), and the
-error at time one is asymptotic in probability to \(1/(16\varepsilon_n)\), which is much larger than
-\(n^{1/3}\). In the second example the single walker can reach every site in both directions.
+Use \(K=\lfloor\varepsilon^{-2/5}\rfloor\). We first show
+\(\sup_{u\ge0}h(u)\le C\gamma\) on arbitrarily large rings. The constants
+below may depend on the two fixed arrays.
 
-\paragraph{Control of rare defects.} Take the independent initial flips with \(\gamma=\varepsilon^{1/15}\).
-On even sites, initially full before flipping, call a hole a defect. On odd sites call a particle a defect.
-The target product law \(\nu_u\) has common defect probability
-\[
-             p(u)=\tfrac12-(\tfrac12-\gamma)e^{-2u},
-                      \qquad p'=1-2p .
-\]
-On \emph{each} residue separately the actual defect configuration is dominated at time \(u\) by an independent Bernoulli product of parameter
-\(p_+(u)=1-(1-\gamma)e^{-u}\). Indeed the fast dynamics on that residue is ordinary directed exclusion of
-defects, with reversed direction for holes. A slow arrow attempting to create a defect there can be replaced
-by an unconditional birth at that site, and annihilations can be omitted. The incoming birth attempts for
-odd particles, respectively outgoing attempts for even holes, have independent rate one at each site in slow
-time within that residue. The directed fast maps preserve occupation order. The resulting upper process has
-the asserted law, since the homogeneous product curve solves the independent birth equation and is invariant
-for the fast generator at every parameter. This comparison requires no independence between the two upper
-processes.
+On each residue separately the defects under \(\mu_u\) are dominated
+by independent Bernoulli variables of mean \(p_+=1-(1-\gamma)e^{-u}\).
+Indeed replace every potential creation by a birth and ignore annihilations.
+These birth clocks have rate one and are independent within each residue.
+Jumps within a residue are order preserving for defects, with the direction
+reversed for holes, and preserve each homogeneous product law. The product
+curve therefore solves the upper process's forward equation. We never require
+independence between the upper processes. In particular \(p_+\le(1+2p)p\),
+as follows on putting \(s=e^{-u}\) and using \(1-s\le 2p\).
 
-Fix a small \(\eta>0\). On \(0\le u\le u_\eta\) with \(u_\eta>0\) sufficiently small and \(\gamma\) small we
-have \(p_+\le(1+\eta/2)p\), by the direct formulas. Let \(X,Y\) be the two empirical defect fractions minus
-\(p\) in a common block of length \(2K\), one average for each residue. The probability under the true law
-of \(\max(X,Y)>\eta p\) is at most \(2e^{-c_\eta Kp}\), by domination and the binomial tail bound. Under
-\(\nu_u\) truncate each deviation to zero if it exceeds \(\eta p\), denoting the results by \(\tilde
-X,\tilde Y\). The binomial relative entropy has second derivative \(1/(x(1-x))\ge1/((1+\eta)p)\) for
-\(0<x\le(1+\eta)p\). The binomial Chernoff inequality on both sides of \(p\), followed by integration of the
-tail and independence, gives
+\paragraph{Block fluctuations.}
+Write \(U_i,V_i\) for the centered defect indicators at \(2i,2i+1\)
+and \(X,Y\) for their respective averages over \(0\le i<K\).
+First suppose \(p\le p_0=1/64\), and set
+\(\eta=6p+\tfrac18\sqrt{\gamma/p}<1/4\).
+Thus \(p_+\le(1+\eta/2)p\). Truncate each of \(X,Y\) to zero if it
+exceeds \(\eta p\), obtaining \(\tilde X,\tilde Y\). The cost in second
+moments under \(\mu_u\) is at most \(C e^{-cK\gamma}\), by the binomial
+tail bound and \(Kp\eta^2\ge K\gamma/64\).
+The second derivative of binary relative entropy at \(x\) is
+\(1/(x(1-x))\ge1/((1+\eta)p)\) for \(0<x\le(1+\eta)p\).
+The two binomial tail bounds under \(\nu_u\) thus give
 \[
  E_{\nu_u}\exp\!\left(\frac{(1-\eta)K}{2(1+\eta)p}
-                      (\tilde X^2+\tilde Y^2)\right)\le C_\eta .
+                  (\tilde X^2+\tilde Y^2)\right)\le C\eta^{-2}
 \]
-Use the entropy bound \(2K h(u)\) for this block and restore the discarded tail under the true law. Thus
+by tail integration and independence. Using block entropy at most \(2Kh\)
+as in \eqref{e:41} yields
 \[
-       E_{\mu_u}(X^2+Y^2)\le
-       \frac{2(1+\eta)p}{(1-\eta)K}(2K h(u)+C_\eta)
-                                +C e^{-c_\eta Kp}.                   \tag{42}\label{e:42}
+ E_{\mu_u}(X^2+Y^2)\le
+ \frac{2(1+\eta)p}{(1-\eta)K}\{2Kh+C\log(C/\eta)\}
+            +C e^{-cK\gamma}.                                      \tag{42}\label{e:42}
 \]
-The factor of \(p\) gained over \eqref{e:40} is essential near time zero.
 
-\paragraph{Integration of the entropy estimate.} The two alternating slow bond coefficients of \(\xi_i\xi_j\), distinguished by the source parity, are
+We also use a rougher maximal bound. In an interval of \(m_*\asymp K\)
+consecutive representatives of either residue, let \(Z_*\) be the
+largest absolute centered sum over subintervals. Then for all \(u\)
 \[
-           -\frac{1-2p}{p^2},\qquad \frac{1-2p}{(1-p)^2}.
+ E_{\mu_u} Z_*^2\le C Kp(1+Kh)+C K^2 e^{-cK\gamma}.
 \]
-Each source has total slow rate one in either example. Both coefficients are bounded in absolute value by
-\(B(u)=(1-2p)/p^2\). Their \emph{sum} has absolute value at most \(B(u)\). In replacing both endpoints by
-the block averages choose the same box for every bond leaving a given two-site period. Each averaged product
-in occupation variables is then \(-XY\). There are two sites per period. Hence the contribution after
-replacement to the entropy derivative per site is at most
-\(B(u)E_{\mu_u}(X^2+Y^2)/4\).
-The integrated error of the replacement over any slow-time interval starting at zero is bounded by
-\[
-             C K\sqrt\varepsilon\,\|B\|_{L^2(0,\infty)}
-                   \le C K\sqrt\varepsilon\,\gamma^{-3/2}.
-\]
-Indeed the initial entropy against the fair product is at most \(J\log2\). The integrated squared Hellinger
-difference at each fast edge is therefore at most \(C\varepsilon\), uniformly in the horizon. Pair it with
-\(B\) by Cauchy--Schwarz, then telescope at most \(C K\) fast swaps of length two for the two
-representatives. Finally \(\int B^2\,du\le\int_\gamma^{1/2}p^{-4}\,dp\).
+Indeed the total number of defects there exceeds \(C Kp\) with probability
+at most \(C e^{-cKp}\) by the domination above. Truncate \(Z_*\) to zero
+on this exceptional set. The truncated variable is bounded by \(C' Kp\).
+Under the product law the untruncated tail at \(x\) is bounded by
+\(4\exp[-c x^2/(Kp+x)]\), by the exponential martingale inequality
+for the two signs of partial sums and subtraction of endpoints.
+The exponential moment of a sufficiently small multiple of the truncated
+square divided by \(Kp\) is therefore bounded. Apply the entropy inequality
+on an enclosing box of complete periods. Here and below take the ring
+size divisible by all box lengths in sites, or enlarge a box to such a
+length by a constant factor.
 
-On the early interval the coefficient of \(h\) in this inequality is at most
-\(\frac{1+\eta}{1-\eta}p'/p\) by \eqref{e:42}. The integrated free terms there are bounded by
-\(C_\eta\log(1/\gamma)/K+C\gamma^{-1}e^{-c_\eta K\gamma}\). On the rest of the interval use \eqref{e:40},
-since \(\int_{u_\eta}^\infty B\,du\le C_\eta\). With \(K=\lfloor\varepsilon^{-1/5}\rfloor\), Grönwall's
-inequality gives, for every \(\tau>0\), by first taking \(\eta\) sufficiently small,
-\[
- \sup_{u\ge0} h(u)\le
- C_\eta\,\gamma^{-(1+\eta)/(1-\eta)}
- \left(\frac{1+\log(1/\gamma)}{K}
-      +\gamma^{-1}e^{-c_\eta K\gamma}
-      + K\sqrt\varepsilon\,\gamma^{-3/2}\right)
-                        \le C_\tau \varepsilon^{2/15-\tau}.          \tag{43}\label{e:43}
-\]
-These bounds are uniform on sufficiently large rings divisible by the block sizes. The fast exchange estimate uses the fair product on the ring. The block entropy and centered tail estimates use the moving product.
+\paragraph{Exchange at a fixed relative displacement.}
+Let \(f=d\mu_u/d\nu_u\), let \(\sigma_i\) exchange the sites \(2i,2i+2\),
+and put \(\mathcal D=E_{\nu_u}(\sqrt{f\circ\sigma_0}-\sqrt f)^2\).
+The fast part of the entropy derivative per site is at most
+\(-c\mathcal D/\varepsilon\). Indeed it preserves \(\nu_u\), so the
+square-root inequality used for \eqref{e:40} applies at each \(u\).
+The fast graph connects these two sites by a fixed undirected path.
+The endpoint exchange is a product of the edge transpositions along
+the path and back. Each transposition preserves \(\nu_u\), so the
+triangle inequality in \(L^2(\nu_u)\), followed by periodicity and the
+factor-two removal of the jump indicator, gives the bound.
 
-\paragraph{The current on the longer interval.} Average over \(2K_0\) cuts with \(K_0=\lfloor\varepsilon^{-1/2}\rfloor\). For the instantaneous current \(J_0\) of this average, the product law gives
+For each fixed offset \(r\), we claim
 \[
-     E_{\nu_u}\exp\{c K_0(J_0-E_{\nu_u}J_0)^2\}\le C .
+ |E_{\mu_u}(U_0 V_r-XY)|
+ \le C\sqrt{\mathcal D}
+       \left\{Kp^2(1+Kh)+K^2 e^{-cK\gamma}\right\}^{1/2}.
+ \tag{43}\label{e:43}
 \]
-Indeed it involves \(O(K_0)\) independent bits and changing one bit changes its value by \(O(1/K_0)\).
-Expose the bits in succession and use the bounded-difference exponential inequality. The entropy of an
-enlarged containing block is at most \(C K_0 h\). Consequently
-\(E_{\mu_u}|J_0-E_{\nu_u}J_0|\le C(\sqrt{h(u)}+K_0^{-1/2})\).
-Pass to the line at fixed \(n\) for the finite interval in question. Both terms vanish even after
-multiplication by \(M\), by \eqref{e:43} with \(0<\tau<2(1/15-\alpha)\). The slow current correction is
-\(O(M\varepsilon)\). The scaled martingale maximal error is \(O_{L^2}(\varepsilon\sqrt n)=o(1)\) and the cut
-replacement error is \(O(\varepsilon K_0)=o(1)\). The expected scaled coupling cost for the initial flips at
-cut zero is \(O(M\gamma)=o(1)\). The integrated variance of the two densities on \([0,Mt]\) is
-\((1-2\gamma)^2(1-e^{-4Mt})/16\). This proves \eqref{e:41}. The exponent \(1/15\) is a sufficient range for
-the estimate. The sharp fluctuation threshold in the varying family \eqref{e:34} remains open.
-Theorem~\ref{thm:F} concerns fixed rates. \(\square\)
+In fact \(E_{\mu_u}XY\) averages \(C(j)=E_{\mu_u}U_0V_j\) at
+\(j=b-a\) for \(0\le a,b<K\). Write each difference as a sum of
+\(C(j)-C(j-1)=E_{\mu_u}(U_0-U_1)V_j\), with the appropriate sign.
+Thus the difference on the left before taking absolute values equals
+\[
+ K^{-1}\sum_{i=0}^{K-1}E_{\mu_u}[(U_i-U_{i+1})S_i],
+\]
+where, using oriented interval sums (\(\sum_{j=l+1}^r=-\sum_{j=r+1}^l\)
+for \(r<l\)),
+\[
+ S_i=K^{-2}\sum_{a,b=0}^{K-1}\sum_{j=b-a+1}^r V_{i+j}.
+\]
+All intervals lie in one box of \(O(K)\) periods. Under \(\sigma_i\) the integrand
+changes sign. Replace \(f\) in the integral against \(\nu_u\) by
+\((f-f\circ\sigma_i)/2\), factor the difference of squares and apply
+Cauchy--Schwarz in space and probability. The resulting bound is
+\[
+ C\sqrt{\mathcal D}
+ \left(E_{\mu_u}\left[ Z_*^2 K^{-1}\sum_{i=0}^{K-1}
+              \mathbf{1}_{\{U_i\ne U_{i+1}\}}\right]\right)^{1/2}
+\]
+with \(Z_*\) for the odd sites of this box. The average of indicators
+is at most twice the number of even defects in the enlarged block
+divided by \(K\), hence at most \(Cp\) except with probability
+\(C e^{-cKp}\). The maximal bound proves \eqref{e:43}. The averaging
+over \(i\) is what permits the second factor of \(p\) in the braces.
+
+\paragraph{Integration.}
+In the slow part of the entropy derivative, odd displacements give
+the two coefficients of \(\xi_i\xi_{i+z}\)
+\[
+       -\frac{1-2p}{p^2},\qquad \frac{1-2p}{(1-p)^2}
+\]
+according to the parity of the source. Even displacements contribute
+zero. Both the individual magnitudes and the magnitude of their sum
+are bounded by \(B=(1-2p)/p^2\). Replacing the centered occupation
+products by \(-XY\) using \eqref{e:43} gives the main term
+\((1-2p)^2 E_{\mu_u}(XY)/(2p^2(1-p)^2)\) per site.
+Absorbing the exchange error in \(\sqrt{\mathcal D}\) by the fast
+dissipation gives
+\[
+ h'\le \tfrac14 B E_{\mu_u}(X^2+Y^2)
+       + C\varepsilon B^2\{Kp^2(1+Kh)+K^2 e^{-cK\gamma}\}.
+\]
+The factor \(1/4\) uses two sites per period and \(2|XY|\le X^2+Y^2\).
+For \(p\le p_0\) the coefficient of \(h\) from \eqref{e:42} is at most
+\((1+C\eta)p'/p\). Both \(\int_\gamma^{p_0}\eta\,dp/p\) and
+\(\varepsilon K^2\int_0^\infty B^2p^2\,du\le C\varepsilon K^2/\gamma\)
+are bounded. For \(p>p_0\) use \eqref{e:41} and integrability of \(B\)
+on that part. Hence the Gronwall factor from any intermediate time
+to any later one is at most \(C/p\) at the intermediate time.
+Since \(h(0)=0\), using \(dp=p'\,du\) and
+\(\log(C/\eta)\le C(1+\log(p/\gamma))\) in the early range gives
+\[
+ \sup_{u\ge0}h(u)
+ \le C\left\{\frac1K\int_\gamma^{1/2}
+       \frac{1+\log(p/\gamma)}{p^2}\,dp
+       +\varepsilon K\int_\gamma^{1/2}\frac{dp}{p^3}
+       +e^{-c'K\gamma}\right\}
+ \le C\gamma .
+\]
+Polynomial factors in the exponential error are absorbed by decreasing
+\(c'\). These estimates pass to every finite block on the line by
+taking the ring limit for fixed \(n\).
+
+\paragraph{Time-integrated current.}
+Average over \(2K_0\) consecutive cuts at the origin, with
+\(K_0=\lfloor\varepsilon^{-9/10}\rfloor\). The cost of returning to
+one cut after multiplication by \(\varepsilon\) is \(O(\varepsilon K_0)\)
+by conservation. The scaled current martingale has maximal norm
+\(O(\varepsilon\sqrt n)\) in \(L^2\). Up to a uniform error
+\(O(\varepsilon+K_0^{-1})\), the instantaneous current is
+\[
+  \frac1{2K_0}\sum_{i=0}^{2K_0-1}\sum_z z A_z\,\eta_i(1-\eta_{i+z}).
+\]
+Only boundedly many boundary bonds need adjustment. Put
+\(m_i=E_{\nu_u}\eta_i\). The constant term in this expansion about
+\(m_i\) is \(p(1-p)\). The linear terms, after reindexing at the cost
+\(O(K_0^{-1})\), have coefficients \(1-2m_i\), of magnitude at most
+\(e^{-2u}\). Their mean absolute contribution to the scaled integral
+is \(O(\sqrt\gamma+K_0^{-1/2})\) by \eqref{e:41} on each residue.
+
+For the quadratic terms replace the two occupations by averages on
+disjoint blocks of \(k=\lceil\gamma^{-1}\rceil\) sites in their common
+residue, extending outward from the two endpoints, including the endpoints.
+Keep the same centering. The expected absolute value of each resulting
+centered product is at most \(C(\gamma+1/k)\) by \eqref{e:41}.
+Its scaled integral costs \(O(M\gamma)\). We justify the replacement
+for the signed time integral, including its maximum over end times.
+
+Let \(R\) denote the spatially averaged difference of the two quadratic
+expressions. The centerings cancel up to a bounded boundary error
+\(O(k/K_0)\) by translation within each residue. Write \(R_0\) for the
+uncentered difference. On a ring of even size \(J\asymp n\), with
+the fair product \(\pi\) and the original microscopic generator
+\(\mathcal G\), for real \(g\) with \(E_\pi g^2=1\) we have
+\[
+ |E_\pi R_0 g^2|\le C k K_0^{-1/2}
+                  \langle g,-\mathcal Gg\rangle_\pi^{1/2}.
+\]
+Indeed move one endpoint at a time by steps of two, keeping the other
+outside its path. Each change of the product is antisymmetric under
+the relevant transposition. Factoring the difference of the two squares
+as above costs at most a constant times the \(L^2(\pi)\) change of \(g\)
+under that swap. For fixed offsets and step number the swaps are translates
+as \(i\) varies. Cauchy--Schwarz over \(i\), followed by the fixed fast
+paths used above, gives the displayed bound on summing \(O(k)\) steps.
+Invariance of \(\pi\) expresses the generator form as half the sum of
+the rates times squared changes, also for directed jumps.
+
+Consequently, under stationary \(\pi\), for either sign and \(a>0\),
+\[
+ E_\pi\exp\left(\pm a\int_0^s R_0(\eta_T)\,dT\right)
+             \le \exp(C s a^2 k^2/K_0).
+\]
+This follows by differentiating the squared \(L^2(\pi)\) norm of
+the finite-state Feynman--Kac evolution with generator
+\(\mathcal G\pm aR_0\) applied to \(1\), and completing the square.
+Sum the exponential bounds over integer end times up to \(nT_1+1\).
+The path entropy from the flipped initial product relative to stationarity
+is at most \(J\log2\), since the transitions agree. The entropy inequality
+with \(a=\sqrt{K_0}/k\) bounds the expected maximum absolute integral by
+\(C n k/\sqrt{K_0}+O(1)\), including noninteger end times since \(R_0\)
+is bounded. Take the constant in \(J\asymp n\) large enough that the
+clock cone of the tested region stays inside the ring up to \(nT_1\)
+except with exponentially small probability. This transfers the estimate
+to the line, independently of the earlier block-entropy ring limit.
+After scaling the cost is \(O(M k/\sqrt{K_0}+\varepsilon)=o(1)\).
+The boundary costs vanish as well.
+
+Finally, removing the independent flips costs \(O(M\gamma)\) in
+expected scaled absolute crossings by the periodic Hamming comparison.
+Integrating \(1/4-p(1-p)\) in the original time gives, after scaling,
+\((1-2\gamma)^2(1-e^{-4b_{\rm o}Mt})/(16b_{\rm o})\).
+This proves \eqref{e:38}. The interval stated there is sufficient for
+this estimate. It does not identify a fluctuation threshold for
+\eqref{e:34}. \(\square\)
 
 \appendix
 \renewcommand{\theHsection}{appendix.\Alph{section}}
@@ -4012,7 +4240,9 @@ Theorem~\ref{thm:F} concerns fixed rates. \(\square\)
 \section{Identifying a kernel from finite maxima}\label{app:B}
 
 We derive the needed implication of \cite[Theorem~1.1]{DZ}, following the stationary exchange and
-concentration argument of Dauvergne and Zhang \cite[\S\S3--4]{DZ}. The inputs are the independent slab
+concentration argument of Dauvergne and Zhang \cite[\S\S3--4]{DZ}.
+For a direct kernel proof with finite spike inputs see also
+\cite[Theorem~1.1]{GRSZ}. The inputs are the independent slab
 increments, \eqref{e:13} and \eqref{e:14}. Write \(f\diamond K(y)=\sup_x(f(x)+K(x,y))\), with the analogous
 composition of kernels. Real constants may be approximated by rationals. The dense times can be chosen
 closed under rational convex combinations, so every rational subdivision used below is available.
@@ -4077,8 +4307,8 @@ index down, with constants removed. Each component is Brownian of its given drif
 the two-path law for its two drifts. The theorem also gives uniqueness for invariant pinned laws with these
 ordered asymptotic slopes.
 \item The pinned parabolic Airy top line on a compact interval has a bounded density relative to Brownian
-motion of variance two started at the left endpoint \cite[Corollary~1.3]{Dau}. Only a uniform \(L^p\) bound
-for some \(p>4\) is needed below after a drift change. See also Calvert, Hammond and Hegde \cite{CHH}. To
+motion of variance two started at the left endpoint \cite[Corollary~1.3]{Dau}.
+We use a uniform \(L^8\) bound after a drift change. See also Calvert, Hammond and Hegde \cite{CHH}. To
 apply the comparison to a column with length in \([\theta,1]\) near \(z\), restrict to a window of radius
 \(d\le1\). Scaling, reversal of the spatial coordinate if needed, and stationarity after parabolic
 correction give the comparison with a Brownian motion plus a linear drift of magnitude
@@ -4220,7 +4450,11 @@ random coefficients. Hence, also after multiplication by any measurable \(\psi(R
  \left|E\psi(R)\{\Phi(V(t))-\Phi(V(s))\}\right|
                   \le C_{\theta,\Phi} h^{7/6} L^{C_\theta}.            \tag{B6}\label{e:B6}
 \]
-The improvement over order one in \(h\) comes from \(2/3+1/2\). A linear cost on the bad event would give just \(1/3+1/2\), insufficient here.
+With an \(L^p\) bound in place of \(L^8\), Hölder's inequality
+and the same interval count give exponents \(2/3-4/(3p)\) in
+\eqref{e:B3} and \(4/3-4/(3p)\) in \eqref{e:B6}. Thus any \(p>4\)
+would suffice for summation.
+The improvement over order one in \(h\) here comes from \(2/3+1/2\). A linear cost on the bad event would give just \(1/3+1/2\), insufficient here.
 
 Sum on equal subdivisions of \([\theta,1-\theta]\) for rational \(\theta\). At either end compare the two
 choices for a middle slab of length \(\theta\) directly under independent coupling. The outside left profile
@@ -5102,7 +5336,11 @@ continuous-function spaces.
 
 \subsection{Identifying the flow without a maximum identity}\label{sec:F5}
 
-This step adapts the stationary exchange in Appendix~\ref{app:B}, due to Dauvergne and Zhang. The obstacle
+This step adapts the stationary exchange in Appendix~\ref{app:B},
+due to Dauvergne and Zhang. Compare the operator characterizations
+\cite[Theorem~1.3]{DZ} and \cite[Theorem~8.1]{GRSZ}, in particular
+the ordered expectation bound (8.4) there. Here the maps are first identified on continuous inputs,
+before the passage to spikes. The obstacle
 here is that a column of \(S\) is not yet defined. We put the genuine landscape on the \emph{left}. On the
 right we will need only the \emph{expected difference} between two ordered evaluations. That quantity is
 fixed by the two scalar laws. This permits the use of a fresh genuine column for a probability estimate,
@@ -5638,8 +5876,10 @@ shear calculation \eqref{e:33} are unchanged. This proves Theorem~\ref{thm:F}. \
 
 An exclusion jump over a site preserves the binary capacity at its endpoints. In a zero-range network the
 same displacement can bypass the last occupied server of an entire step. In this case the usual one-point
-hypograph can lose even the \emph{Euler} current. We compute the boundary exactly. The queue argument does
-not use a fluctuation theorem for either finite-range model.
+hypograph can lose even the \emph{Euler} current. We compute the boundary exactly. Levine, Mukamel and Schütz \cite{LMS} studied product equilibrium and
+boundary growth in open zero-range chains. Here the placement of sources
+and the skipped sites govern the current seen along a moving characteristic.
+The queue argument does not use a fluctuation theorem for either finite-range model.
 
 \subsection{Model and result}\label{sec:Q1}
 
@@ -5674,7 +5914,12 @@ finite deterministic stacks constructed in \ref{sec:Q5}. In particular at the ch
         s\{j(\rho)-j(d_\rho^*)-(\rho-d_\rho^*)j'(\rho)\}.             \tag{Q3}\label{e:Q3}
 \]
 For \(s>0\) this is strictly positive exactly when \(j(\rho)>c_J\), by strict concavity. This threshold is
-for the \emph{Euler error} of these steps. Equality to zero makes no claim about the fluctuation limit. At
+for the \emph{Euler error} of these steps. Even at equality
+\(j(\rho)=c_1\), finite stacks satisfying the deficit hypotheses
+of Proposition~Q.1 have a deterministic correction larger than the KPZ scale.
+For \(r-\min\{z:p_z>0\}<J<r\) and the power tails of
+Proposition~Q.2, at \(j(\rho)=c_J\) we find such a
+correction even for a permanently saturated source. At
 every density with \(j(\rho)>c_1\), the one-site and \(r\)-site inputs give the same ordinary narrow tip but
 different limits already in \eqref{e:Q3}. At fixed positive time the first therefore escapes to \(+\infty\)
 in KPZ units.
@@ -5741,7 +5986,7 @@ integer tests. These are Euler estimates.
 
 \subsection{A comparison for directed cuts using routing sequences}\label{sec:Q3}
 
-We give a separate comparison because exclusion's binary discrepancy proof would not apply at an unbounded queue. It also explains the role of an upper bound on the *lower trial's occupations*.
+We give a separate comparison because exclusion's binary discrepancy proof would not apply at an unbounded queue. It also explains the role of an upper bound on the \emph{lower trial's occupations}.
 
 On a finite string \(1,\ldots,m\) suppress all incoming arrows from outside. Record exiting jumps, including their crossed cuts. Suppose two initial heights \(A,B\) satisfy
 \[
@@ -5848,7 +6093,7 @@ induction bound, use a stationary homogeneous lower trial at the tip's minimizin
 plane shifted down by the previously used budget and another \(\delta b/2\). Pin the trial to the translated
 tangent at the tip's spatial coordinate on the base, rounded down. By \ref{sec:Q2}, except with
 superpolynomially small probability, its initial walk error on the string and centered error at the tip are
-at most \(\delta b/10\) each and its largest initial occupation is at most \(C_A\log n\). Consequently
+at most \(\delta b/10\) each and its largest initial occupation is at most \(\log^2 n\). Consequently
 \eqref{e:Q4} holds with margin at least \(\delta b/5\). \ref{sec:Q3} and the finite-influence comparison
 bound the conditional probability of a violation at the tested tip by a superpolynomially small quantity.
 Here the probability estimate is for the actual process given the base state. It follows by the pair
@@ -5866,7 +6111,8 @@ j'(\rho)\) gives \eqref{e:Q3}.
 
 \subsection{Finite stacks and the all-density criterion}\label{sec:Q5}
 
-For any fixed \(J\) take \(m_n=n^2\) particles at each site \(1-J,\ldots,0\), empty to the right. Pin \(H_0(0)=0\), so \(H_0(i)=m_n i\) on \([-J,0]\). For \(i<-J\) take
+For any fixed \(J\) take an integer \(m_n\) with \(m_n/n\to\infty\),
+for instance \(n^2\), and place \(m_n\) particles at each site \(1-J,\ldots,0\), empty to the right. Pin \(H_0(0)=0\), so \(H_0(i)=m_n i\) on \([-J,0]\). For \(i<-J\) take
 \[
                    H_0(i)=\min\{-Jm_n,\lfloor\rho i\rfloor\}.
 \]
@@ -5885,36 +6131,433 @@ arrays, with no missing sites and no reservoir convention.
 As an explicit example take \(g(k)=\mathbf1_{k>0}\), \(p_2=p_3=1/5\) and \(\rho=1\). Here \(j(d)=d/(1+d)\),
 \(v=1/4\), \(c_1=2/5\), \(d_1=2/3\). The one-site excess in \eqref{e:Q3} is \(s/60\), whereas the two-site
 excess is zero. Both inputs have all the same ordinary limiting hypograph data. Thus the discrepancy is of
-order \(n\) in the \emph{same noise}, without any statement about the two-site fluctuation law. In general
+order \(n\) in the \emph{same noise}, without any statement about the two-site fluctuation law. For a generating support
 the smallest saturated width that removes this Euler penalty at density \(\rho\) is precisely
 \[
              \min\{J\ge1:g_\infty\textstyle\sum_z p_z\min(J,z)
                                                        \ge j(\rho)\}. \tag{Q7}\label{e:Q7}
 \]
 
-If the support has gcd \(h>1\), fill one residue by independent products of mean \(h\rho\) and keep the
-other residues empty. This configuration is stationary in occupations and has mean slope \(\rho\) on
-average. Its mean flux over every cut is \(j(h\rho)/h<j(\rho)\). Indeed a length \(z\) contributes \(z/h\)
-eligible tails per cut, and the sublattice product is invariant by the same open-prefix argument. The actual
-current is Poisson with the indicated rate by the exit argument on that sublattice. Spatial product sums and
-this current give a strictly positive Euler excess on the reference characteristic, in probability. The
-initial centered walks have tight linear constants by the dyadic product maximal inequality and converge
-locally in law after scaling by the invariance principle on the occupied residue. This also yields a
-\emph{deterministic} obstruction: on each large \(n\) intersect a fixed compact set of initial scaled walks
-with a common linear bound of probability above \(3/4\) with the event that conditional probability of at
-least half the predicted Euler excess at time \(n\) tends to one. More precisely the latter event has
-probability tending to one with a deterministic vanishing tolerance by Markov applied to the conditional
-failure probability. Select one starting walk in the intersection and extract a locally uniformly convergent
-subsequence. If an array on every integer \(n\) is wanted, fill the gaps by rounding \(\rho i+a f_m(i/N)\)
-for piecewise linear approximations \(f_m\) of that continuous limit with a common linear bound, increasing
-\(m\) sufficiently slowly that slopes stay nonnegative. Failure on the chosen subsequence suffices. This
-completes the universal dichotomy in \ref{sec:Q1}.
+\paragraph{Separated residues.}
+If the support has gcd \(h>1\), the same deterministic stacks give
+an explicit formula. For each residue \(a\bmod h\) let \(J_a\)
+count its sites in the stack. In coordinates of that residue use
+the rates \(\tilde p_l=h p_{hl}\) and write
+\(\tilde d_j\) for \eqref{e:Q1} with these rates, including
+\(\tilde d_0=0\). Then the limit in \eqref{e:Q2} is
+\[
+ \frac1h\sum_{a\bmod h}\inf_{0\le d\le\tilde d_{J_a}}
+                            \{dx-sj(d)\}.
+\]
+Indeed the restricted heights, initially pinned at the last site of
+each residue at or to the left of zero, sum to the original height
+on the right, by counting crossed cuts. Each evolves on a generating
+lattice at time \(ns/h\), with observation index \(nx/h+O(1)\).
+The occupied residues have consecutive stacks ending at their pins.
+Empty residues stay empty on the relevant half-lines up to the
+negligible remote influence in the finite construction. Apply
+\eqref{e:Q2} at scale \(n/h\) and use continuity. For \(J=1\)
+each unoccupied residue contributes an excess
+\(s(j(\rho)-\rho j'(\rho))/h>0\) at the characteristic for \(s>0\),
+and the occupied one contributes a nonnegative excess. For \(J=r\)
+the excess vanishes in every residue. This proves the dichotomy with
+deterministic narrow tips also in the nongenerating case.
+
+For comparison, filling just one residue with its stationary product
+of mean \(h\rho\) gives current of rate \(j(h\rho)/h<j(\rho)\)
+at every cut. This follows by the same rescaling and the Poisson
+exit argument of Section~\ref{sec:Q2}.
+
+In particular the least width removing the Euler excess at density
+\(\rho\) is \(h\) times the least width from \eqref{e:Q7} for the
+reduced rates. The least populated residue has \(\lfloor J/h\rfloor\)
+sites and all excesses are nonnegative.
 
 The same counterexamples apply to any assertion for all priority inputs containing these one-color
 projections. A projection to a cumulative class in a zero-range network uses the same threshold service and
 destination, so one can also adjoin further classes without disturbing the example. No obstruction to every
-possible refined trace, or to every fixed density for every generating kernel, is inferred. In particular
-\eqref{e:Q7} is not a sufficient KPZ theorem. \(\square\)
+possible refined trace, or to every fixed density for every generating kernel, is inferred. Formula \eqref{e:Q7} concerns the Euler scale. \(\square\)
+
+\subsection{Finite stacks at the capacity threshold}\label{sec:Q6}
+
+A finite stack can approach saturation too slowly for the ordinary
+tip to give a tight centered field. The first-order change cancels at
+capacity, so the relevant quantity is the square of the supply deficit.
+
+\begin{criticalstack}[Finite supply at capacity]
+Assume generating support, \(r>1\), and the service assumptions of
+Section~\ref{sec:Q1}.
+Take the finite stacks of Section~\ref{sec:Q5}, with
+\(1\le J\le r-\min\{z:p_z>0\}\). Put
+\(a_J=c_J/g_\infty\), so \(a_1=a_0\). Fix
+\(j(\rho)=c_J\) and write \(v=j'(\rho)\),
+\(\lambda=-j''(\rho)\). Put \(\delta_n=g_\infty-g(m_n)>0\)
+and suppose
+\[
+ \frac{g_\infty-g(m_n\pm\lceil Cn\rceil)}{\delta_n}\longrightarrow1
+ \quad\text{for each fixed } C>0,\qquad
+ \frac{n\delta_n^6}{\log(2+n)}\longrightarrow\infty .
+\]
+For \(J=1\) only the minus sign is needed.
+Then, locally uniformly for \(s\ge0\), in probability,
+\[
+ \frac{H_{ns}(\lfloor vns\rfloor)-\rho\lfloor vns\rfloor+nsj(\rho)}
+      {n\delta_n^2}
+             \longrightarrow \frac{s\lambda a_J^2}{2v^2}.             \tag{Q8}\label{e:Q8}
+\]
+More generally, at \(i=\lfloor vns+x n\delta_n\rfloor\), with
+the same centering at \(i\), the limit is
+\[
+ \inf_{\ell\ge a_J/v}\{s\lambda\ell^2/2-x\ell\}
+\]
+locally uniformly for \(s>0,\ x\in\mathbb R\).
+\end{criticalstack}
+
+\begin{proof}
+For a source thinned by \(0<\theta\le1\), put \(c=\theta c_J\),
+\(d_c=j^{-1}(c)\) and \(D_c(u,i)=\inf_{0\le d\le d_c}(di-uj(d))\).
+With \(g(2)<2g(1)\) we claim, uniformly in the choice of \(\theta\), on bounded Euler boxes,
+\[
+ H_u(i)=D_c(u,i)+O_{\mathbb P}\big(n^{2/3}\log^{1/3}(2+n)\big).
+ \tag{Q9}\label{e:Q9}
+\]
+Uniformity here concerns probabilities for each choice of rate.
+
+First, \(\sup_{i\ge1}u_i<1\) in the traffic recurrence
+of Section~\ref{sec:Q2}. A first positive site with value one
+would need all its predecessors in the stack. Their span is at
+least \(J\), whereas the stack spans only \(J-1\).
+The limit is \(a_J<1\).
+Thus the stationary fugacities stay in a compact subset of
+\([0,g_\infty)\), even without thinning, and the error \(O(1)\)
+in the mean prefix mass is uniform. At each integer tip use the
+upper comparison of Section~\ref{sec:Q4} at the minimizing density,
+which lies in \([0,\rho]\). The product and Poisson bounds give
+simultaneous upper errors \(O(\sqrt{n\log(2+n)})\) by a polynomial
+union bound. The same error controls the external count throughout
+the horizon.
+
+First suppose \(g(2)<2g(1)\), so \(j''\) is strictly negative on \([0,\rho]\).
+At zero, expansion of the first three product weights gives
+\(j''(0)=2g(1)(1-2g(1)/g(2))\). Thus the clipped inverse of \(j'\)
+is uniformly Lipschitz. Put \(L=\log(2+n)\).
+On a dyadic band \(t\le u\le2t\) with \(t\ge C L\) take successive
+integer time steps of length at most
+\(b=\lceil t^{2/3} L^{1/3}\rceil\), shortening the last step only.
+For an intermediate or final tip with \(i>2C_* b\), the tangent error
+on the preceding base string of length \(\lceil C_*b\rceil\)
+is \(O(b^2/t)\), by the derivative formulas in Section~\ref{sec:Q4}.
+Take the constant in \(t\ge CL\) sufficiently large. The walk and
+current errors of the homogeneous tangent trial are
+\(O(\sqrt{bL})\) and its maximal initial occupation is \(O(L)\)
+with any prescribed polynomial reliability, uniformly in density.
+With the previous error budget and an additional
+\(C'(b^2/t+\sqrt{bL}+L)\) downward translation, the margin
+in \eqref{e:Q4} can therefore exceed any prescribed multiple of
+\(L\). Apply \eqref{e:Q6} and the finite-influence estimate,
+choosing constants before the polynomial union over tips.
+As in Section~\ref{sec:Q4}, this is a bound on conditional failure
+probability at a tip given the base, with one budget increment
+per step.
+
+At \(i\le2C_*b\) the boundary count alone suffices at cost
+\(O(\sqrt{nL}+b)\), since \(D_c(u,i)\le -cu+\rho i\).
+Reserve this once, with the largest \(b\), also covering the initial
+\(O(L)\) times. The additional costs on one band sum to at most
+\[
+ C(1+t/b)(b^2/t+\sqrt{bL}+L)\le C' t^{2/3}L^{1/3}.
+\]
+Summing geometrically and using time monotonicity between integer
+tests proves \eqref{e:Q9}.
+
+If \(g(2)=2g(1)\), we need \eqref{e:Q9} only for \(\theta\to1\)
+at \(i=vu+O(1)\) and for speeds tending to \(v\). The upper comparison is unchanged. For the
+lower comparison replace \(j\) in the shape by
+\[
+ \widehat j(d)=j(d)+\epsilon d(1-3d/\rho)_+^3 .
+\]
+For small fixed \(\epsilon>0\) this is increasing with uniformly
+negative second derivative on \([0,\rho]\). Indeed the perturbation
+has strictly negative second derivative near zero, and away from
+zero \(j''\) is bounded above by a negative constant. Since
+\(d_c>\rho/2\) eventually, the boundary value and the value at
+speed \(v\) are unchanged. The two shapes agree also for speeds
+near \(v\), since then both minimizers exceed \(\rho/3\). At any intermediate tangent of slope \(d\)
+the stationary trial loses \(j(d)\) per unit time in expectation,
+at most the prescribed loss \(\widehat j(d)\). Starting the trial
+at the new tangent's base height thus preserves the lower comparison,
+with the same error. This proves the required estimate also in this case.
+
+On a given horizon, except with probability tending to zero,
+there is no remote input and each stack occupation stays between
+\(m_n-\lceil Cn\rceil\) and \(m_n+\lceil Cn\rceil\) for a sufficiently
+large \(C\), by bounding attempted departures and arrivals. For
+\(J=1\) use \(m_n\) as the upper bound. Sandwich the arrivals
+into the right half-line by the two constant sources at these bounds. Occupation order and common threshold marks
+order the currents across every right cut. At either extreme
+\(j(\rho)-c=a_J\delta_n(1+o(1))\), hence
+\(\rho-d_c=(a_J/v)\delta_n(1+o(1))\).
+At speed \(v\) the minimizing density is \(d_c\), with a bounded
+rounding cost in height. The bracket in \eqref{e:Q3} is
+\(\tfrac12\lambda(\rho-d_c)^2+o((\rho-d_c)^2)\).
+The error in \eqref{e:Q9} is \(o(n\delta_n^2)\), proving \eqref{e:Q8}.
+For the displaced cut, the minimizing density has the form
+\(d=\rho-\delta_n\ell\), with \(\ell\) bounded on each indicated
+compact by the clipped inverse near \(v\). Its lower constraint
+is \((\rho-d_c)/\delta_n\to a_J/v\). Expansion of the objective,
+uniformly for bounded \(\ell\), gives the asserted infimum.
+For \(J=1\) the lower bound on the excess alone uses the faster source \(g(m_n)\),
+so it needs no ratio assumption on the deficits.
+\end{proof}
+
+For example \(g(k)=1-(1+k)^{-\alpha}\), \(0<\alpha<1/6\),
+satisfies \eqref{eq:36}, by integrating the first and second
+derivatives of this function over unit intervals. Take
+\(m_n=\lceil n^q\rceil\) with \(1<q<1/(6\alpha)\).
+The excess has order \(n^{1-2q\alpha}\) at each fixed positive time.
+Doubling the stack multiplies the leading term by \(2^{-2\alpha}\)
+without changing the initial hypograph. For these widths \eqref{e:Q9} gives only an error bound
+at permanent saturation. The remaining critical widths behave
+differently.
+
+\subsection{Critical queues downstream of the stack}\label{sec:Q7}
+
+There is a second source of delay, present even with permanent
+supply. Some queues on the initially empty side can themselves
+receive traffic at their full service rate. Their total occupation
+grows sublinearly. Only the early part of this growth reaches a
+characteristic observer to leading order.
+
+\begin{criticalnetwork}[Downstream delay at capacity]
+Let the support generate the integers, \(z_0=\min\{z:p_z>0\}\)
+and \(r-z_0<J<r\). Assume the service conditions of Section~\ref{sec:Q1},
+with the time unit chosen so that \(g_\infty=1\), and suppose
+\[
+  1-g(k)\sim A k^{-\alpha},\qquad A>0,\quad 0<\alpha<1/4,
+  \qquad j(\rho)=c_J .
+\]
+Use the permanently saturated step or the finite stacks of
+Section~\ref{sec:Q5}. Write \(v=j'(\rho)\), \(\lambda=-j''(\rho)\),
+\(\beta=1/(1+\alpha)\), \(b_n=n^{1/(2-\beta)}\) and
+\(a_n^*=b_n^\beta=b_n^2/n=n^{1/(1+2\alpha)}\).
+There is a constant \(K>0\), computed below, such that locally
+uniformly in \(s\ge0\), in probability,
+\[
+ \frac{H_{ns}(\lfloor vns\rfloor)-\rho\lfloor vns\rfloor+nsj(\rho)}
+      {a_n^*}
+ \longrightarrow
+ \max_{y\ge0}\left\{K y^\beta-\frac{v^2y^2}{2\lambda s}\right\}.
+ \tag{Q10}\label{e:Q10}
+\]
+The right side is zero at \(s=0\).
+More generally, at \(i=\lfloor vns+x b_n\rfloor\), with the same
+centering at \(i\), the limit locally uniformly for \(s>0,\ x\in\mathbb R\) is
+\[
+ \sup_{y\ge0}\left\{K y^\beta-
+                    \frac{(x+vy)_+^2}{2\lambda s}\right\}.
+ \tag{Q11}\label{e:Q11}
+\]
+\end{criticalnetwork}
+
+\begin{proof}
+\emph{The finite prefix.}
+Use \(u_i\) from Section~\ref{sec:Q2}. The set
+\(S=\{i\ge1:u_i=1\}\) is finite since \(u_i\to c_J<1\).
+Its first site is \(r-J+1\). Indeed all its predecessors lie
+in the stack, and every earlier positive site misses the predecessor
+at distance \(r\). Conversely, if \(J\le r-z_0\) a first such site
+would have to be both at least \(r-J+1\) and at most \(z_0\),
+which is impossible. Write \(m=\max S\).
+Each predecessor of a site in \(S\) belongs to \(S\) or to the stack.
+
+First allow the stack sites to emit at constant fraction \(1-\delta\),
+where \(0\le\delta=o(b_n/n)\). At \(i\le0\) set \(q_i=0\).
+For \(1\le i\le m\) put \(B_i=\sum_z p_z q_{i-z}\), in increasing
+order. If \(i\notin S\), set \(q_i=B_i/a_0\). Otherwise define
+\[
+ \beta (k_i+B_i)=a_0 A k_i^{-\alpha},\quad k_i>0,\qquad
+ q_i=A k_i^{-\alpha}/\beta,\qquad K=\sum_{h\in S}k_h .
+\]
+Each root exists and is unique by strict monotonicity. The sum
+defining \(K\) is taken after the recursion. For instance, when
+\(p_3=p_4=1/7,\ J=3\), one has \(S=\{2,3,6\}\). If
+\(k=k_2=k_3\), then \(B_6=k\) and \(z=k_6/k\) solves
+\(z+1=z^{-\alpha}\). Both the stored mass and the upstream deficit
+are cumulative quantities of order \(t^\beta\).
+
+Let \(D_{i,z}(t)\) count departures along an edge from \(i\) to
+\(i+z\), taking missing sources to give zero. Uniformly up to any
+fixed horizon \(nT\),
+\[
+ D_{i,z}(t)=p_z(u_i t-q_i t^\beta)+\mathcal E(t),
+ \qquad 1-J\le i\le m.                                             \tag{Q12}\label{e:Q12}
+\]
+Here \(\mathcal E\) denotes a possibly different error at each use.
+For every \(\epsilon>0\) its absolute value is bounded by
+\[
+ O_{\mathbb P}(\sqrt n)+C\delta t+\epsilon t^\beta
+\]
+simultaneously for \(0\le t\le nT\), with \(C\) fixed and the tight
+random coefficient allowed to depend on \(\epsilon,T\).
+This holds at the sources
+by the Poisson bound. At positive sites the compensated counts have
+maximal \(L^2\) norm \(O_T(\sqrt n)\) by bounded rates. For \(i\notin S\)
+the occupation over this horizon is \(O_{\mathbb P}(\log(2+n))\).
+Indeed replace every site of \(S\) by a permanent source and remove
+the thinning at the stack. On the remaining finite prefix the
+product of fugacities \(u_i<1\) is invariant by the traffic calculation.
+Threshold coupling dominates the actual occupations there.
+Conservation therefore gives the expansion of the total departures
+from \(i\) by adding the incoming counts. Each outgoing count equals
+its routing proportion of that total up to the martingale errors.
+
+At \(i\in S\), using the preceding expansions and writing \(X_i\)
+for its occupation gives
+\[
+ X_i(t)=a_0\int_0^t(1-g(X_i(l)))\,dl-B_i t^\beta+\mathcal E(t).
+\]
+Linearly interpolate \(g\) between integer arguments. The deterministic
+curve \(k_i t^\beta\) solves this equation up to a residual
+\(o(t^\beta)\) as \(t\to\infty\), hence up to an error of the
+allowed form. Indeed \(-\alpha\beta=\beta-1\), so the integral
+including its factor \(a_0\) is asymptotic to
+\(a_0 A k_i^{-\alpha}t^\beta/\beta=(k_i+B_i)t^\beta\).
+For a decreasing drift the difference on \([0,t]\) is bounded
+by twice the supremum of the additive errors there, including
+the initial difference. Indeed the integrated drift difference
+cannot increase above that supremum or decrease below its negative,
+by its derivative wherever it exceeds either bound in magnitude.
+This proves \(X_i(t)=k_i t^\beta+\mathcal E(t)\).
+Subtracting the occupation from the incoming count proves
+\eqref{e:Q12}, since \(a_0 q_i=B_i+k_i\).
+
+Write \(\Lambda_l,Q_l\) for the sums of \(p_z u_i,p_z q_i\)
+respectively over edges \(i\le m<i+z=m+l\), \(1\le l\le r\).
+Then \(\sum_l\Lambda_l=c_J,\ \sum_l Q_l=K\) by summing the two
+recursions, and \(Q_l=0\) if \(\Lambda_l=0\). Thus the cumulative
+input \(E_l(t)\) at \(m+l\) from this prefix is
+\(\Lambda_l t-Q_l t^\beta+\mathcal E(t)\).
+
+\emph{Lower bound.}
+For the faster unthinned source, fix \(0<\epsilon<K\).
+Uniformly in \(t\le nT\) we have
+\[
+ H_t(m)\ge -c_J t+(K-\epsilon)t^\beta-O_{\mathbb P}(\sqrt n).
+\]
+Fix \(y\ge0\) and restart at \(\tau=\lfloor b_n y\rfloor\).
+For \(t\ge\tau\), \(t^\beta\ge\tau^\beta\), and at time
+\(\tau\) every cut to the right of \(m\) is at least \(H_\tau(m)\).
+The lower-bound induction in \eqref{e:Q9}, translated to this
+space-time origin, gives on bounded Euler boxes
+\[
+ H_t(i)\ge -c_J\tau+(K-\epsilon)\tau^\beta+
+ D_{c_J}(t-\tau,i-m)-O_{\mathbb P}(n^{2/3}\log^{1/3}(2+n)),
+ \qquad i\ge m .
+\]
+Indeed the initial and near-boundary comparisons use just these two
+inequalities, reserving the uniform count error once. The interior
+tests use only homogeneous trials beyond the influence distance from
+the boundary. One takes the union of their conditional failure bounds
+before imposing the boundary event. For \(g(2)=2g(1)\) take the
+modified lower shape of Section~\ref{sec:Q6} in this inequality.
+
+At \(t=ns,\ i=\lfloor vt+x b_n\rfloor\), uniformly on compact
+subsets of \(s>0,\ x\in\mathbb R\), the minimizing slope tends to
+\(\rho\), so the modification does not affect the value. Write
+\(d=\rho-\ell b_n/n\) with \(\ell\ge0\). At the minimum \(\ell\)
+is bounded by the clipped inverse near \(v\). After subtracting
+\(\rho i-c_Jt\) and dividing by \(a_n^*\), the translated tangent
+cost in the infimum is
+\[
+ -\ell(x+vy)+s\lambda\ell^2/2+o(1).
+\]
+Minimizing gives the negative term in \eqref{e:Q11}. The remaining
+gain is \((K-\epsilon)y^\beta\) up to vanishing error, since
+\(n^{2/3}\log^{1/3}(2+n)=o(a_n^*)\). Taking \(y=x=0\) gives the
+zero lower bound up to a vanishing error also near \(s=0\), by the
+Lipschitz bound on the shape in space. For \(x=0,\ i<m\) the time
+is bounded.
+
+\emph{Upper bound.}
+Fix \(w>0,\ \eta=w b_n/n\). Set
+\(Q_l^\epsilon=Q_l+\epsilon\mathbf{1}_{\{\Lambda_l>0\}}\),
+\(K_\epsilon=\sum_l Q_l^\epsilon\). Feed the half-line beyond \(m\)
+by independent Poisson streams of rates
+\[
+ \Lambda'_l=\Lambda_l-\eta Q_l^\epsilon/K_\epsilon
+                 -C\delta\,\mathbf{1}_{\{\Lambda_l>0\}}.
+\]
+Take \(C\) larger than the error coefficients in \eqref{e:Q12}
+summed over entering edges. These rates are nonnegative eventually.
+For the new counts \(E'_l\), let
+\(e_l=\lceil\sup_{0\le t\le nT}(E'_l(t)-E_l(t))_+\rceil\).
+Then
+\[
+ \sum_l e_l\le a_n^* \sup_{y\ge0}(K_\epsilon y^\beta-wy)+O_{\mathbb P}(\sqrt n).
+ \tag{Q13}\label{e:Q13}
+\]
+Apply \eqref{e:Q12} with total tolerance \(\epsilon\) per entering
+site. Factor \(Q_l^\epsilon/K_\epsilon\) out of the resulting
+deterministic upper bound on the positive part and set \(t=b_n y\).
+If \(\Lambda_l=0\) both streams there vanish identically.
+
+Start this comparison process in its product equilibrium on the
+right. Its fugacities are bounded by \(u_i,\ i>m\), uniformly below
+one, by the traffic recurrence. They approach
+\(c'=\sum_l\Lambda'_l=c_J-\eta+O(\delta)\) exponentially with
+uniform constants by the same recurrence and conservation.
+With initial pin \(\sum_l e_l\) at \(m\) its height dominates the
+empty-start height throughout the horizon in a pair coupling.
+To see this condition on both incoming paths, independent of the
+interior clocks. Use \eqref{e:Q5} from the first site after \(m\)
+with these tokens \(e_l\) (zero beyond \(r\)), upper initial
+occupations from the product and lower occupations zero. All offsets
+are nonnegative. At contact in \eqref{e:Q6} the additional incoming
+difference is at most \(e_l\), so the occupation above is still at
+most that below. Across each cut, the internal current difference
+uses at most the upper initial mass through that cut plus the tokens
+through it. Direct arrivals beyond it cost at most the remaining
+tokens. This proves domination. The random pin only translates
+the upper height. The suffix lists still have the required conditional
+law since each offset uses only earlier sites and the conditioned data.
+
+By product concentration and the Poisson count estimate the upper
+height at \(i\ge m\) is at most
+\(\sum_l e_l-c't+j^{-1}(c')(i-m)+O_{\mathbb P}(\sqrt{n\log(2+n)})\)
+uniformly on the box, first at integer times and then by monotonicity.
+Write \(\Delta=c_J-c'=\eta+O(\delta)\). In the centered height,
+\[
+ j^{-1}(c')=\rho-\Delta/v+\lambda\Delta^2/(2v^3)+o(\Delta^2).
+\]
+The linear term times \(vt\) cancels the full \(t\Delta\) from
+the current, even if \(n\delta\) exceeds \(a_n^*\). Since
+\(\Delta n/b_n\to w\), we obtain the scaled upper bound
+\[
+ \sup_{y\ge0}(K_\epsilon y^\beta-wy)-wx/v
+           +s\lambda w^2/(2v^2)+o_{\mathbb P}(1).
+\]
+Let \(\epsilon\downarrow0\) in both bounds. For \(s>0\) the maximizer
+\(y_*\) in \eqref{e:Q11} is unique and \(y_*>0,\ x+vy_*>0\).
+Take \(w=v(x+vy_*)/(\lambda s)\). The first-order equation
+\(K\beta y_*^{\beta-1}=w\) makes the two bounds equal.
+On compact subsets of \(s>0,\ x\in\mathbb R\), the optimizing
+parameters vary continuously and stay in compact positive intervals.
+Finite meshes of \(y,w\) therefore suffice. For \(x=0\) near time
+zero first take \(w\) large,
+then the time interval small. This proves local uniform convergence.
+
+Finally the finite stacks are squeezed between the unthinned source
+and the source with \(\delta=1-g(\lfloor m_n/2\rfloor)
+=o(b_n/n)\) on the high-probability event of Section~\ref{sec:Q5}.
+The lower bound only used the former, and the upper bound applies
+to the latter. This proves \eqref{e:Q10} and \eqref{e:Q11} in both cases.
+\end{proof}
+
+For instance \(p_2=p_3=1/5,\ J=2\) gives \(S=\{2\}\),
+\(c_J=4/5\) and \(K=((1+\alpha)a_0 A)^\beta\).
+Here the two-site stack has zero Euler excess at \(j(\rho)=4/5\),
+but even permanent supply leaves a positive excess of order
+\(n^{1/(1+2\alpha)}\) at each fixed positive time.
 
 \clearpage
 \setcounter{section}{8}
@@ -5943,7 +6586,8 @@ to a closed half-space use local uniform topology away from \(r=u\).
 \begin{principal}[Information at the last start]\label{thm:I}
 Suppose the traces are tight, all subsequential limits are locally upper bounded and nonempty almost surely,
 and \eqref{e:30} is tight for each start. Then the tuples consisting of \(D_n\), all outputs and the whole
-absolute kernel are tight. The following two criteria hold.
+corrected kernel \(K_n^c\) in absolute time are tight. In both criteria
+the kernel always means \(K_n^c\). The following two criteria hold.
 
 \begin{enumerate}
 \item Joint convergence of this tuple is equivalent to convergence of \((D_n,P_n)\). The output of each
@@ -6114,15 +6758,19 @@ The positive-viscosity comparison in Section~\ref{sec:9} follows the
 strategy of Gräfner, Gubinelli and Perkowski \cite{GGP}.
 The bounds \eqref{eq:C1}--\eqref{eq:C8} give the viscous estimate \eqref{eq:C9}. Passing to the limit in that estimate and using the rectangle identity proves the finite-time selection implication used here.
 Section~\ref{sec:10} restores the vertical pin.
-We do not invoke the selection conclusion of \cite[Corollary~5.4]{GGP}.
+The proof uses neither the defect characterization in
+\cite[Theorem~5.3]{GGP} nor the conclusion of its Corollary~5.4.
+It yields the required direction for \eqref{eq:5}--\eqref{eq:7}
+and does not construct the full inviscid generator.
 
 \paragraph{Identification of the coupling.}
 Appendix~\ref{app:B} starts with independent slabs, the inequality
 \eqref{e:13} and the law of finite maxima \eqref{e:14}.
 Section~\ref{sec:F5} instead starts with the ordered maps on continuous
 tests. Both arguments adapt the stationary exchange and support
-construction of Dauvergne and Zhang \cite{DZ}. Individual row laws
-alone would give neither implication.
+construction of Dauvergne and Zhang \cite{DZ}. The ordered expectation bound in Section~\ref{sec:F5}
+also appears in \cite{GRSZ}. The argument requires more information
+than individual row laws.
 
 \paragraph{Equilibrium for long jumps.}
 Xuyang Peng \cite{XP} proved the finite-range equilibrium theorem and
@@ -6137,13 +6785,16 @@ The logarithmic order bound uses the actual arrows and is proved in
 Section~\ref{sec:F2}.
 
 \paragraph{Background and scope.}
-The positive-viscosity energy solution and its Cole--Hopf representation
-\cite{GP,GP20}, the scaling input for positive viscosity \cite{Wu}, the
+The arguments above use \cite{Obs,GGP,DZ,GRSZ,XP} for ideas and attribution.
+The finite-time implication, the two exchanges and the interpolation
+are proved here. The discussions of \cite{AC,ACH,QS,ABBS,Rah} are
+comparisons. The positive-viscosity energy solution and its Cole--Hopf representation
+\cite{GP}, the scaling input for positive viscosity \cite{Wu}, the
 directed landscape and its estimates \cite{DOV}, the fixed point and
 its variational representation \cite{MQR,NQR}, stationary horizon
 invariance \cite{BSS} and the Brownian comparison \cite{Dau,CHH} are
 external inputs. The derivation of the supply formula in
-Sections~\ref{sec:Q2}--\ref{sec:Q5} uses product balance, conservation,
+Sections~\ref{sec:Q2}--\ref{sec:Q7} uses product balance, conservation,
 Poisson propagation and a directed routing comparison. Only the
 sufficiency statement at unit jumps uses the zero-range convergence
 theorem.
@@ -6153,7 +6804,8 @@ theorem.
 The accompanying program \texttt{verify.py} checks finite examples and
 identities by exact arithmetic. These include block projections, color
 and tag couplings, rank matching, paths of allowed exchanges, routing
-offsets and examples of conditional information. No external data are
+offsets, the two-residue exchange identity, supply deficits and
+examples of conditional information. No external data are
 required. The comparison estimates, the passage to infinite volume,
 tightness and the identification of the limiting random fields are
 analytic arguments.
@@ -6162,9 +6814,19 @@ analytic arguments.
 \phantomsection\addcontentsline{toc}{section}{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{GP20}
+\begin{thebibliography}{GRSZ}
 \phantomsection\addcontentsline{toc}{section}{References}
 \small
+
+\bibitem[ABBS]{ABBS}
+G. Amir, C. Bahadoran, O. Busani and E. Saada.
+\href{https://arxiv.org/abs/2501.19355v2}{Hydrodynamics and relaxation limit for multilane exclusion process and related hyperbolic systems}.
+arXiv:2501.19355v2.
+
+\bibitem[AC]{AC}
+A. Aggarwal, I. Corwin and M. Hegde.
+\href{https://arxiv.org/abs/2403.01341v3}{Scaling limit of the colored ASEP and stochastic six-vertex models}.
+arXiv:2403.01341v3.
 
 \bibitem[ACH]{ACH}
 A. Aggarwal, I. Corwin and M. Hegde.
@@ -6193,8 +6855,8 @@ D. Dauvergne, J. Ortmann and B. Virág.
 
 \bibitem[DZ]{DZ}
 D. Dauvergne and L. Zhang.
-\href{https://arxiv.org/abs/2412.13032}{Characterization of the directed landscape from the KPZ fixed point}.
-arXiv:2412.13032.
+\href{https://arxiv.org/abs/2412.13032v4}{Characterization of the directed landscape from the KPZ fixed point}.
+arXiv:2412.13032v4.
 
 \bibitem[Dau]{Dau}
 D. Dauvergne.
@@ -6203,8 +6865,12 @@ D. Dauvergne.
 
 \bibitem[GGP]{GGP}
 L. Gräfner, M. Gubinelli and N. Perkowski.
-\href{https://arxiv.org/abs/2612.39570}{The infinitesimal generator of the KPZ fixed point}.
-arXiv:2612.39570.
+\href{https://arxiv.org/abs/2612.39570v1}{The infinitesimal generator of the KPZ fixed point}.
+arXiv:2612.39570v1.
+
+\bibitem[GRSZ]{GRSZ}
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/main/work/Groisman-Ramirez-Saglietti-Zaninovich/characterization-operators.pdf}{A characterization of the directed landscape from single-profile transition laws}.
+Research draft with operator extension, Groisman--Ramírez--Saglietti--Zaninovich collection, December 17, 2026.
 
 \bibitem[GP20]{GP20}
 M. Gubinelli and N. Perkowski.
@@ -6226,6 +6892,11 @@ T. Imamura and T. Sasamoto.
 \href{https://doi.org/10.1007/s00440-018-0868-3}{Fluctuations for stationary \(q\)-TASEP}.
 \emph{Probab. Theory Related Fields} \textbf{174} (2019), nos.~1--2, 647--730.
 
+\bibitem[LMS]{LMS}
+E. Levine, D. Mukamel and G. M. Schütz.
+\href{https://doi.org/10.1007/s10955-005-7000-7}{Zero-range process with open boundaries}.
+\emph{J. Stat. Phys.} \textbf{120} (2005), 759--778.
+
 \bibitem[MQR]{MQR}
 K. Matetski, J. Quastel and D. Remenik.
 \href{https://doi.org/10.4310/ACTA.2021.v227.n1.a3}{The KPZ fixed point}.
@@ -6236,10 +6907,21 @@ M. Nica, J. Quastel and D. Remenik.
 \href{https://doi.org/10.1017/fms.2020.56}{One-sided reflected Brownian motions and the KPZ fixed point}.
 \emph{Forum Math. Sigma} \textbf{8} (2020), e63.
 
+\bibitem[Obs]{Obs}
+\href{https://github.com/mgubi/math-well/blob/main/kpz-fixed-point/kpz-observables.pdf}{The KPZ fixed point from stochastic Burgers observables}.
+Research draft, \emph{math-well} collection, December 17, 2026.
+
 \bibitem[QS]{QS}
 J. Quastel and S. Sarkar.
 \href{https://arxiv.org/abs/2008.06584}{Convergence of exclusion processes and KPZ equation to the KPZ fixed point}.
-arXiv:2008.06584, withdrawn by the authors.
+\href{https://doi.org/10.1090/jams/999}{\emph{J. Amer. Math. Soc.} \textbf{36} (2023), 251--289}.
+\href{https://doi.org/10.1090/jams/1075}{Corrigendum}, \emph{ibid.} \textbf{39} (2026), 1213--1216.
+See also the authors' withdrawal notice at arXiv:2008.06584v7.
+
+\bibitem[Rah]{Rah}
+M. Rahman.
+\href{https://arxiv.org/abs/2612.22005v1}{The KPZ fixed point determines the directed landscape}.
+arXiv:2612.22005v1.
 
 \bibitem[Wu]{Wu}
 X. Wu.
@@ -6248,8 +6930,8 @@ X. Wu.
 
 \bibitem[XP]{XP}
 X. Peng.
-\href{https://hexagonmath.org/2612.02452}{The KPZ fixed point for finite-range asymmetric exclusion}.
-Hexagon 2612.02452 (2026).
+\href{https://hexagonmath.org/2612.02452v1}{The KPZ fixed point for finite-range asymmetric exclusion}.
+Hexagon 2612.02452v1 (2026).
 
 \bibitem[Yau]{Yau}
 H.-T. Yau.

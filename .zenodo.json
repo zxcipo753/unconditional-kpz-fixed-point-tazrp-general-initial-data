@@ -2,7 +2,7 @@
   "title": "The KPZ fixed point for totally asymmetric zero-range processes and finite-range exclusion",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "publication_date": "2026-12-27",
   "creators": [
     {
@@ -14,7 +14,7 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>We prove convergence to the KPZ fixed point for totally asymmetric nearest-neighbor zero-range processes with bounded concave service satisfying a subexponential condition on its increments, and for fixed finite-range exclusion with nonzero drift and generating support. The point-source kernels converge locally uniformly off the time diagonal under a common system of arrows. The limit acts on upper semicontinuous profiles by the directed landscape variational formula. Local hypograph convergence and tight upper tail bounds characterize convergence of the positive-time field.</p><p>For exclusion with overtaking we control violations of height order under the original arrows and obtain joint limits for cumulative priority fields. For changing nearest-neighbor bias we identify the cell trace and the correction for a single cut. For finite-range totally asymmetric zero-range processes we compute the current supplied by a saturated block and show why an ordinary cut hypograph can lose information at Euler scale. For several stopping times we distinguish joint convergence from convergence of the random conditional laws by the past kernel at the last observation.</p>",
+  "description": "<p>We prove convergence to the KPZ fixed point for totally asymmetric nearest-neighbor zero-range processes with bounded concave service satisfying the strict increment and subexponential bounds (S38), and for fixed finite-range exclusion with nonzero drift and generating support. The point-source kernels converge locally uniformly off the time diagonal under a common system of arrows. The limit acts on upper semicontinuous profiles by the directed landscape variational formula. For a start independent of future clocks, local hypograph convergence in law to a nonempty profile and tight upper excesses over every positive parabola on each Euler window characterize convergence of the positive-time field.</p><p>For exclusion with overtaking we control violations of height order under the original arrows and obtain joint limits for cumulative priority fields. For changing nearest-neighbor bias we identify the cell trace and the correction for a single cut. For finite-range totally asymmetric zero-range processes we compute the current supplied by a saturated block and show why an ordinary cut hypograph can lose information at Euler scale. At capacity we quantify a quadratic correction for finite stacks with slowly vanishing supply deficits. When the traffic saturates a downstream queue, we compute a different correction for power-law service deficits with exponent between zero and one quarter, even for permanent sources. For several stopping times we distinguish joint convergence from convergence of the random conditional laws by the past kernel at the last observation.</p>",
   "keywords": [
     "KPZ fixed point",
     "directed landscape",
@@ -25,7 +25,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.25680492",
+      "identifier": "10.5281/zenodo.25692150",
       "relation": "isNewVersionOf",
       "scheme": "doi",
       "resource_type": "publication-preprint"
